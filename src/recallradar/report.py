@@ -56,6 +56,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     date_gaps: dict | None = None,
                     lag_months: list[dict] | None = None,
                     archive_months: list[dict] | None = None,
+                    weekday_counts: list[dict] | None = None,
                     status_classes: list[dict] | None = None,
                     recurrence: dict | None = None,
                     theme_intervals: list[dict] | None = None,
@@ -179,6 +180,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Firm | Report months | Recalls |", "| --- | ---: | ---: |"]
         for r in recurrence["top"]:
             lines.append(f"| {r['firm']} | {r['months']} | {r['recalls']} |")
+    if weekday_counts and any(w["recalls"] for w in weekday_counts):
+        lines += ["", "## Report date by weekday", "",
+                  "openFDA publishes in batches, so a concentration on one weekday describes publication timing, "
+                  "not when recalls happen. Current window only.", "",
+                  "| Weekday | Recalls | Share |", "| --- | ---: | ---: |"]
+        for w in weekday_counts:
+            lines.append(f"| {w['weekday']} | {w['recalls']} | {w['share']:.1%} |")
     if archive_months:
         lines += ["", "Archive coverage by report month (whole archive; early months are partial because "
                   "the archive only holds recalls fetched since this project started):", "",

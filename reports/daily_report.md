@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-10-29 to 2026-11-28 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-28 12:07 UTC.
+Window: 2026-10-29 to 2026-11-28 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-28 15:04 UTC.
 
 **313 recalls** across 3 active days.
 
@@ -141,6 +141,20 @@ Firms recurring across report months in the archive: 12 of 176 firms appear in t
 | AVID MEDICAL, INC. | 2 | 4 |
 | HIKMA PHARMACEUTICALS USA INC. | 2 | 3 |
 | AMERICAN HEALTH PACKAGING | 2 | 2 |
+
+## Report date by weekday
+
+openFDA publishes in batches, so a concentration on one weekday describes publication timing, not when recalls happen. Current window only.
+
+| Weekday | Recalls | Share |
+| --- | ---: | ---: |
+| Monday | 0 | 0.0% |
+| Tuesday | 0 | 0.0% |
+| Wednesday | 313 | 100.0% |
+| Thursday | 0 | 0.0% |
+| Friday | 0 | 0.0% |
+| Saturday | 0 | 0.0% |
+| Sunday | 0 | 0.0% |
 
 Archive coverage by report month (whole archive; early months are partial because the archive only holds recalls fetched since this project started):
 

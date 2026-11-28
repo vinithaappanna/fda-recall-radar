@@ -113,6 +113,7 @@ def main() -> None:
                                firm_class_mix=analyze.class_mix_by_firm(records),
                                date_gaps=analyze.report_date_gaps(records),
                                lag_months=analyze.lag_by_report_month(records),
+                               weekday_counts=analyze.report_weekday_counts(records),
                                archive_months=analyze.archive_by_report_month(list(history.values())),
                                ongoing_intervals=analyze.ongoing_share_with_interval(records),
                                product_intervals=analyze.product_class_i_intervals(records),

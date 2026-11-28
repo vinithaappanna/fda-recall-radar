@@ -693,3 +693,19 @@ def ongoing_share_with_interval(records: list[dict], min_recalls: int = 10) -> l
         lo, hi = wilson_interval(k, n)
         out.append({"product_type": ptype, "recalls": n, "ongoing": k, "share": round(k / n, 4), "low": lo, "high": hi})
     return sorted(out, key=lambda r: (-r["share"], -r["recalls"], r["product_type"]))
+
+
+def report_weekday_counts(records: list[dict]) -> list[dict]:
+    """Recalls per weekday of report_date (Monday first, all seven days listed,
+    unparseable dates skipped). openFDA publishes in batches, so a concentration
+    on one weekday is a publication pattern, not when recalls happen."""
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    counts = [0] * 7
+    for rec in records:
+        try:
+            counts[parse_report_date(rec.get("report_date") or "").weekday()] += 1
+        except ValueError:
+            continue
+    total = sum(counts)
+    return [{"weekday": n, "recalls": c, "share": round(c / total, 4) if total else 0.0}
+            for n, c in zip(names, counts)]

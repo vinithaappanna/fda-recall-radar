@@ -722,3 +722,16 @@ def test_ongoing_share_with_interval_skips_small_sorts_and_renders():
     assert analyze.ongoing_share_with_interval([]) == []
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), ongoing_intervals=out)
     assert "| Drugs | 10 | 5 | 50.0% | 23.7% to 76.3% |" in md and "mixes status with recall age" in md
+
+
+def test_report_weekday_counts_lists_all_days_and_skips_bad_dates():
+    from recallradar import analyze, report
+    # 2026-11-04 is a Wednesday, 2026-11-09 a Monday
+    recs = [{"report_date": "20261104"}] * 3 + [{"report_date": "20261109"}] + [{"report_date": "bad"}, {}]
+    out = analyze.report_weekday_counts(recs)
+    assert [w["weekday"] for w in out][:3] == ["Monday", "Tuesday", "Wednesday"] and len(out) == 7
+    got = {w["weekday"]: (w["recalls"], w["share"]) for w in out}
+    assert got["Wednesday"] == (3, 0.75) and got["Monday"] == (1, 0.25) and got["Friday"] == (0, 0.0)
+    assert all(w["share"] == 0.0 for w in analyze.report_weekday_counts([]))
+    md = report.render_markdown(analyze.summarize(recs[:4]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), weekday_counts=out)
+    assert "| Wednesday | 3 | 75.0% |" in md and "publication timing" in md
