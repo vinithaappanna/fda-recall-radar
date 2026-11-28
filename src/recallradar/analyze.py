@@ -709,3 +709,27 @@ def report_weekday_counts(records: list[dict]) -> list[dict]:
     total = sum(counts)
     return [{"weekday": n, "recalls": c, "share": round(c / total, 4) if total else 0.0}
             for n, c in zip(names, counts)]
+
+
+def multi_record_events(records: list[dict], n: int = 5) -> dict:
+    """Recall numbers that look like one event: same firm (trimmed, upper-cased),
+    same reason text (trimmed, lower-cased), same report date and same
+    classification. Returns total events, how many hold two or more recall
+    numbers, the share of recalls inside those, and the n largest. This is a
+    heuristic grouping on exact text, not an FDA event id, so it undercounts
+    events whose wording differs."""
+    events: dict[tuple, int] = {}
+    for rec in records:
+        key = ((rec.get("recalling_firm") or "").strip().upper(),
+               (rec.get("reason_for_recall") or "").strip().lower(),
+               rec.get("report_date") or "", rec.get("classification") or "")
+        if not key[0] or not key[1]:
+            continue
+        events[key] = events.get(key, 0) + 1
+    multi = {k: v for k, v in events.items() if v >= 2}
+    total = sum(events.values())
+    top = sorted(multi.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
+    return {"events": len(events), "multi_events": len(multi),
+            "recalls_in_multi": sum(multi.values()),
+            "share_in_multi": round(sum(multi.values()) / total, 4) if total else 0.0,
+            "top": [{"firm": k[0], "classification": k[3], "recalls": v, "reason": k[1][:80]} for k, v in top]}

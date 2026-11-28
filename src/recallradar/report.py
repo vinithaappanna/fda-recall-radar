@@ -57,6 +57,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     lag_months: list[dict] | None = None,
                     archive_months: list[dict] | None = None,
                     weekday_counts: list[dict] | None = None,
+                    events: dict | None = None,
                     status_classes: list[dict] | None = None,
                     recurrence: dict | None = None,
                     theme_intervals: list[dict] | None = None,
@@ -187,6 +188,15 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Weekday | Recalls | Share |", "| --- | ---: | ---: |"]
         for w in weekday_counts:
             lines.append(f"| {w['weekday']} | {w['recalls']} | {w['share']:.1%} |")
+    if events and events.get("events"):
+        lines += ["", "## Recalls that look like one event", "",
+                  f"Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): "
+                  f"{events['multi_events']} of {events['events']} groups hold two or more recall numbers, "
+                  f"covering {events['share_in_multi']:.1%} of recalls.", ""]
+        if events["top"]:
+            lines += ["| Firm | Class | Recall numbers | Reason (start) |", "| --- | --- | ---: | --- |"]
+            for e in events["top"]:
+                lines.append(f"| {e['firm']} | {e['classification']} | {e['recalls']} | {e['reason']} |")
     if archive_months:
         lines += ["", "Archive coverage by report month (whole archive; early months are partial because "
                   "the archive only holds recalls fetched since this project started):", "",

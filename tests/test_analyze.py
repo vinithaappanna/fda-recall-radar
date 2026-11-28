@@ -735,3 +735,21 @@ def test_report_weekday_counts_lists_all_days_and_skips_bad_dates():
     assert all(w["share"] == 0.0 for w in analyze.report_weekday_counts([]))
     md = report.render_markdown(analyze.summarize(recs[:4]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), weekday_counts=out)
     assert "| Wednesday | 3 | 75.0% |" in md and "publication timing" in md
+
+
+def test_multi_record_events_groups_exact_text_and_reports_share():
+    from recallradar import analyze, report
+    def r(firm, reason, date="20261104", cls="Class II"):
+        return {"recalling_firm": firm, "reason_for_recall": reason, "report_date": date, "classification": cls}
+    recs = [r("Acme ", "Mislabel"), r("ACME", " mislabel "), r("Acme", "mislabel"),   # one event of 3
+            r("Acme", "mislabel", date="20261111"),                                # other date: separate
+            r("Beta", "Sterility", cls="Class I"), r("Beta", "Sterility", cls="Class I"),
+            r("Beta", "Sterility", cls="Class II"),                                # other class: separate
+            r("", "x"), r("Gamma", "")]                                            # skipped
+    out = analyze.multi_record_events(recs)
+    assert (out["events"], out["multi_events"], out["recalls_in_multi"]) == (4, 2, 5)
+    assert out["share_in_multi"] == round(5 / 7, 4)
+    assert [(e["firm"], e["recalls"]) for e in out["top"]] == [("ACME", 3), ("BETA", 2)]
+    assert analyze.multi_record_events([])["share_in_multi"] == 0.0
+    md = report.render_markdown(analyze.summarize(recs[:7]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), events=out)
+    assert "| ACME | Class II | 3 | mislabel |" in md and "not an FDA event id" in md

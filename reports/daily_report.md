@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-10-29 to 2026-11-28 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-28 15:04 UTC.
+Window: 2026-10-29 to 2026-11-28 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-28 20:04 UTC.
 
 **313 recalls** across 3 active days.
 
@@ -155,6 +155,18 @@ openFDA publishes in batches, so a concentration on one weekday describes public
 | Friday | 0 | 0.0% |
 | Saturday | 0 | 0.0% |
 | Sunday | 0 | 0.0% |
+
+## Recalls that look like one event
+
+Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 42 of 126 groups hold two or more recall numbers, covering 73.2% of recalls.
+
+| Firm | Class | Recall numbers | Reason (start) |
+| --- | --- | ---: | --- |
+| VICTORY MEDICAL CENTER PHARMACY | Class II | 42 | lack of processing controls |
+| ABC COMPOUNDING CO., INC. | Class II | 19 | cgmp deviations |
+| HENRY SCHEIN INC. | Class II | 13 | products lack 510(k) clearance. |
+| CARDINAL HEALTH 200, LLC | Class I | 11 | kits contain infusion sets which were recalled for performance issues. |
+| MEDLINE INDUSTRIES, LP | Class II | 10 | convenience kits contain additional product codes and lots of recalled cliniclea |
 
 Archive coverage by report month (whole archive; early months are partial because the archive only holds recalls fetched since this project started):
 
