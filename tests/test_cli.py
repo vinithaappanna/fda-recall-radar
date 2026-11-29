@@ -47,3 +47,21 @@ def test_main_exit_codes_and_json(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["classification"] == "Class I"
     assert cli.main(["firm", "zzz"], archive=p) == 1
     assert "no firm found" in capsys.readouterr().out
+
+
+def test_month_summary_counts_and_top_firms(tmp_path):
+    rows = cli.load_archive(archive(tmp_path))
+    m = cli.month_summary(rows, "2026-11")
+    assert m["recalls"] == 4 and m["by_class"] == {"Class I": 2, "Class II": 2}
+    assert m["top_firms"][0] == {"firm": "Acme Foods", "recalls": 1}  # ties break alphabetically
+
+
+def test_month_summary_rejects_bad_or_empty_month(tmp_path):
+    rows = cli.load_archive(archive(tmp_path))
+    assert cli.month_summary(rows, "nov") is None and cli.month_summary(rows, "2025-01") is None
+
+
+def test_month_command_prints_json_and_misses(tmp_path, capsys):
+    assert cli.main(["month", "2026-11"], archive=archive(tmp_path)) == 0
+    assert '"recalls": 4' in capsys.readouterr().out
+    assert cli.main(["month", "2020-01"], archive=archive(tmp_path)) == 1
