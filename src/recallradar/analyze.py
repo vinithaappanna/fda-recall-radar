@@ -733,3 +733,24 @@ def multi_record_events(records: list[dict], n: int = 5) -> dict:
             "recalls_in_multi": sum(multi.values()),
             "share_in_multi": round(sum(multi.values()) / total, 4) if total else 0.0,
             "top": [{"firm": k[0], "classification": k[3], "recalls": v, "reason": k[1][:80]} for k, v in top]}
+
+
+def slow_reported_share_by_class(records: list[dict], slow_days: int = 60) -> list[dict]:
+    """Per classification: recalls with a usable lag (same date rules as
+    reporting_lag_days) and how many took more than slow_days to be reported,
+    with the share. slow_days is an illustrative cut-off, not an FDA standard.
+    Classes with no usable lag are omitted; sorted by share, recalls, class."""
+    groups: dict[str, list[int]] = {}
+    for rec in records:
+        try:
+            lag = (parse_report_date(rec.get("report_date") or "")
+                   - parse_report_date(rec.get("recall_initiation_date") or "")).days
+        except ValueError:
+            continue
+        if lag < 0:
+            continue
+        g = groups.setdefault(rec.get("classification") or "Unknown", [0, 0])
+        g[0] += 1
+        g[1] += lag > slow_days
+    return sorted(({"classification": c, "recalls": n, "slow": k, "share": round(k / n, 4), "slow_days": slow_days}
+                   for c, (n, k) in groups.items()), key=lambda r: (-r["share"], -r["recalls"], r["classification"]))

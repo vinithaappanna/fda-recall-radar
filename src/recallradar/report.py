@@ -58,6 +58,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     archive_months: list[dict] | None = None,
                     weekday_counts: list[dict] | None = None,
                     events: dict | None = None,
+                    slow_share: list[dict] | None = None,
                     status_classes: list[dict] | None = None,
                     recurrence: dict | None = None,
                     theme_intervals: list[dict] | None = None,
@@ -209,6 +210,12 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| --- | ---: | ---: | ---: |"]
         for ptype, row in sorted(lag_by_product.items(), key=lambda kv: (-kv[1]["median"], kv[0])):
             lines.append(f"| {ptype} | {row['count']} | {row['median']:g} | {row['p90']} |")
+    if slow_share:
+        lines += ["", f"Recalls reported more than {slow_share[0]['slow_days']} days after initiation, by class "
+                  "(the cut-off is illustrative, not an FDA standard; long lags can also reflect date errors):", "",
+                  "| Class | Recalls with lag | Slow | Share |", "| --- | ---: | ---: | ---: |"]
+        for r in slow_share:
+            lines.append(f"| {r['classification']} | {r['recalls']} | {r['slow']} | {r['share']:.1%} |")
     if slowest:
         lines += ["", "Slowest to reach the enforcement report (dates as published by openFDA; very long lags may be old recalls newly classified or source date errors):", "",
                   "| Recall | Firm | Class | Lag (days) |", "| --- | --- | --- | ---: |"]

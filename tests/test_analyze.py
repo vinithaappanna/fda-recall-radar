@@ -753,3 +753,19 @@ def test_multi_record_events_groups_exact_text_and_reports_share():
     assert analyze.multi_record_events([])["share_in_multi"] == 0.0
     md = report.render_markdown(analyze.summarize(recs[:7]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), events=out)
     assert "| ACME | Class II | 3 | mislabel |" in md and "not an FDA event id" in md
+
+
+def test_slow_reported_share_by_class_uses_strict_cutoff_and_skips_bad_dates():
+    from recallradar import analyze, report
+    def r(cls, init, rep): return {"classification": cls, "recall_initiation_date": init, "report_date": rep}
+    recs = [r("Class I", "20260101", "20260302"),   # 60 days: not slow (strictly more than 60)
+            r("Class I", "20260101", "20260303"),   # 61 days: slow
+            r("Class II", "20260301", "20260305"),
+            r("Class II", "20260305", "20260301"),  # negative: skipped
+            r("Class III", "bad", "20260301")]      # unparseable: skipped
+    out = analyze.slow_reported_share_by_class(recs)
+    assert [(o["classification"], o["recalls"], o["slow"], o["share"]) for o in out] == [
+        ("Class I", 2, 1, 0.5), ("Class II", 1, 0, 0.0)]
+    assert analyze.slow_reported_share_by_class([]) == []
+    md = report.render_markdown(analyze.summarize(recs[:3]), [], dt.date(2026, 3, 1), dt.date(2026, 3, 10), slow_share=out)
+    assert "| Class I | 2 | 1 | 50.0% |" in md and "illustrative" in md
