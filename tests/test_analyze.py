@@ -769,3 +769,19 @@ def test_slow_reported_share_by_class_uses_strict_cutoff_and_skips_bad_dates():
     assert analyze.slow_reported_share_by_class([]) == []
     md = report.render_markdown(analyze.summarize(recs[:3]), [], dt.date(2026, 3, 1), dt.date(2026, 3, 10), slow_share=out)
     assert "| Class I | 2 | 1 | 50.0% |" in md and "illustrative" in md
+
+
+def test_lag_by_reason_theme_groups_sorts_and_applies_minimum():
+    from recallradar import analyze, report
+    def r(reason, init, rep): return {"reason_for_recall": reason, "recall_initiation_date": init, "report_date": rep,
+                                      "classification": "Class II"}
+    recs = ([r("Sterility assurance failure", "20260101", "20260111")] * 3        # 10 days
+            + [r("Mislabeled product", "20260101", "20260201")] * 3               # 31 days
+            + [r("Sterility assurance failure", "20260105", "20260101")]          # negative lag: ignored
+            + [r("Mislabeled product", "bad", "20260201")])                       # unparseable: ignored
+    out = analyze.lag_by_reason_theme(recs, min_recalls=3)
+    assert [(o["recalls"], o["median"]) for o in out] == [(3, 31), (3, 10)]
+    assert analyze.lag_by_reason_theme(recs, min_recalls=4) == []
+    assert analyze.lag_by_reason_theme([]) == []
+    md = report.render_markdown(analyze.summarize(recs[:6]), [], dt.date(2026, 1, 1), dt.date(2026, 2, 10), theme_lag=out)
+    assert "Reporting lag by reason theme" in md and "keyword heuristic" in md

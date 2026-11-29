@@ -59,6 +59,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     weekday_counts: list[dict] | None = None,
                     events: dict | None = None,
                     slow_share: list[dict] | None = None,
+                    theme_lag: list[dict] | None = None,
                     status_classes: list[dict] | None = None,
                     recurrence: dict | None = None,
                     theme_intervals: list[dict] | None = None,
@@ -210,6 +211,12 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| --- | ---: | ---: | ---: |"]
         for ptype, row in sorted(lag_by_product.items(), key=lambda kv: (-kv[1]["median"], kv[0])):
             lines.append(f"| {ptype} | {row['count']} | {row['median']:g} | {row['p90']} |")
+    if theme_lag:
+        lines += ["", "Reporting lag by reason theme (days, slowest median first; themes come from a keyword heuristic, "
+                  "not an FDA taxonomy, and long lags can reflect date errors):", "",
+                  "| Theme | Recalls with lag | Median lag | p90 |", "| --- | ---: | ---: | ---: |"]
+        for r in theme_lag:
+            lines.append(f"| {r['theme']} | {r['recalls']} | {r['median']:g} | {r['p90']} |")
     if slow_share:
         lines += ["", f"Recalls reported more than {slow_share[0]['slow_days']} days after initiation, by class "
                   "(the cut-off is illustrative, not an FDA standard; long lags can also reflect date errors):", "",

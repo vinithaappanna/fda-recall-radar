@@ -754,3 +754,19 @@ def slow_reported_share_by_class(records: list[dict], slow_days: int = 60) -> li
         g[1] += lag > slow_days
     return sorted(({"classification": c, "recalls": n, "slow": k, "share": round(k / n, 4), "slow_days": slow_days}
                    for c, (n, k) in groups.items()), key=lambda r: (-r["share"], -r["recalls"], r["classification"]))
+
+
+def lag_by_reason_theme(records: list[dict], min_recalls: int = 10) -> list[dict]:
+    """Reporting-lag summary per reason theme (same keyword heuristic as
+    reason_theme_counts, so it is a triage grouping, not an FDA taxonomy).
+    Themes with fewer than min_recalls usable lags are omitted. Slowest median
+    first, ties by recalls then theme."""
+    groups: dict[str, list[dict]] = {}
+    for rec in records:
+        groups.setdefault(reason_theme(rec.get("reason_for_recall") or ""), []).append(rec)
+    out = []
+    for theme, recs in groups.items():
+        summ = lag_summary(recs)
+        if summ["count"] >= min_recalls:
+            out.append({"theme": theme, "recalls": summ["count"], "median": summ["median"], "p90": summ["p90"]})
+    return sorted(out, key=lambda r: (-r["median"], -r["recalls"], r["theme"]))

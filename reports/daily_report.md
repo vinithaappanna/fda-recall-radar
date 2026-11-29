@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-10-30 to 2026-11-29 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-29 12:07 UTC.
+Window: 2026-10-30 to 2026-11-29 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-29 15:04 UTC.
 
 **313 recalls** across 3 active days.
 
@@ -182,6 +182,20 @@ Lag by product type (days, slowest first):
 | Devices | 173 | 51 | 187 |
 | Food | 38 | 36 | 87 |
 | Drugs | 102 | 23 | 43 |
+
+Reporting lag by reason theme (days, slowest median first; themes come from a keyword heuristic, not an FDA taxonomy, and long lags can reflect date errors):
+
+| Theme | Recalls with lag | Median lag | p90 |
+| --- | ---: | ---: | ---: |
+| Sterility | 17 | 55 | 63 |
+| Regulatory clearance | 14 | 55 | 55 |
+| Device defect / performance | 31 | 48 | 75 |
+| Other | 66 | 47 | 187 |
+| Software / cybersecurity | 33 | 41 | 917 |
+| Labeling / undeclared allergen | 32 | 41 | 167 |
+| Contamination / particulate | 40 | 37 | 55 |
+| Potency / dissolution / stability | 14 | 33 | 47 |
+| Manufacturing practice (CGMP) | 66 | 23 | 43 |
 
 Recalls reported more than 60 days after initiation, by class (the cut-off is illustrative, not an FDA standard; long lags can also reflect date errors):
 
