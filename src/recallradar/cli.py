@@ -4,6 +4,7 @@
   python scripts/query.py firm "par health"      # substring match, case-insensitive
   python scripts/query.py month 2026-11          # one report month at a glance
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
+  python scripts/query.py classi --days 30       # latest Class I recalls (relative to the archive's newest date)
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -15,7 +16,9 @@ import csv
 import json
 from pathlib import Path
 
-from .analyze import reason_theme
+import datetime as dt
+
+from .analyze import parse_report_date, reason_theme
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -99,13 +102,46 @@ def product_type_summary(rows: list[dict], product_type: str) -> dict | None:
             "top_themes": [{"theme": t, "recalls": n} for t, n in themes]}
 
 
+def class_i_recent(rows: list[dict], days: int = 30) -> dict | None:
+    """Class I recalls reported within `days` of the archive's latest report date
+    (not today's date, so the result is stable between runs), newest first, with
+    the keyword reason theme. Class I is FDA's most serious class, but the
+    archive says nothing about harm that actually occurred. Rows with an
+    unparseable report date are skipped. Returns None when the archive has no
+    parseable dates."""
+    dated = []
+    for r in rows:
+        try:
+            dated.append((parse_report_date(r.get("report_date") or ""), r))
+        except ValueError:
+            continue
+    if not dated:
+        return None
+    latest = max(d for d, _ in dated)
+    cutoff = latest - dt.timedelta(days=days)
+    hits = sorted(((d, r) for d, r in dated if d > cutoff and r.get("classification") == "Class I"),
+                  key=lambda x: (x[0], x[1].get("recall_number", "")), reverse=True)
+    return {"through": latest.isoformat(), "days": days, "class_i": len(hits),
+            "recalls": [{"recall_number": r.get("recall_number"), "report_date": d.isoformat(),
+                         "firm": r.get("recalling_firm"), "product_type": r.get("product_type"),
+                         "theme": reason_theme(r.get("reason_for_recall", ""))} for d, r in hits[:10]]}
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("recall", "firm", "theme", "month", "ptype"):
         sub.add_parser(name).add_argument("key")
+    sub.add_parser("classi").add_argument("--days", type=int, default=30)
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
+    if args.cmd == "classi":
+        result = class_i_recent(rows, args.days)
+        if result is None:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps(result, indent=2))
+        return 0
     handler = {"recall": find_recall, "firm": firm_summary, "theme": theme_summary, "month": month_summary, "ptype": product_type_summary}[args.cmd]
     result = handler(rows, args.key)
     if result is None:

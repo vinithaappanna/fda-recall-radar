@@ -90,3 +90,24 @@ def test_ptype_command_prints_and_misses(tmp_path, capsys):
         w.writerow(["D-1", "20261101", "Class I", "A", "Particulate matter", "Drugs", "Ongoing"])
     assert cli.main(["ptype", "Drugs"], archive=p) == 0 and '"recalls": 1' in capsys.readouterr().out
     assert cli.main(["ptype", "Devices"], archive=p) == 1
+
+
+def test_class_i_recent_window_is_relative_to_archive_latest_date():
+    rows = [
+        {"recall_number": "D-1", "report_date": "20261101", "classification": "Class I", "recalling_firm": "A", "product_type": "Drugs", "reason_for_recall": "Particulate matter"},
+        {"recall_number": "D-2", "report_date": "20261120", "classification": "Class I", "recalling_firm": "B", "product_type": "Drugs", "reason_for_recall": "CGMP Deviations"},
+        {"recall_number": "D-3", "report_date": "20261125", "classification": "Class II", "recalling_firm": "C", "product_type": "Food", "reason_for_recall": "Milk"},
+        {"recall_number": "D-4", "report_date": "bad", "classification": "Class I", "recalling_firm": "D", "product_type": "Drugs", "reason_for_recall": "x"},
+    ]
+    out = cli.class_i_recent(rows, days=10)
+    assert out["through"] == "2026-11-25" and out["class_i"] == 1 and out["recalls"][0]["recall_number"] == "D-2"
+    assert cli.class_i_recent(rows, days=30)["class_i"] == 2          # D-1 now inside the window; bad date skipped
+    assert cli.class_i_recent([{"report_date": "bad"}]) is None
+
+
+def test_classi_command_json_and_empty(tmp_path, capsys):
+    assert cli.main(["classi", "--days", "30"], archive=archive(tmp_path)) == 0
+    assert '"class_i": 2' in capsys.readouterr().out
+    empty = tmp_path / "e.csv"
+    empty.write_text("recall_number,report_date,classification\n")
+    assert cli.main(["classi"], archive=empty) == 1
