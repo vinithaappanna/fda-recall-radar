@@ -5,6 +5,7 @@
   python scripts/query.py month 2026-11          # one report month at a glance
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
   python scripts/query.py classi --days 30       # latest Class I recalls (relative to the archive's newest date)
+  python scripts/query.py compare 2026-10 2026-11 # change in counts, Class I and top theme shifts
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -127,14 +128,49 @@ def class_i_recent(rows: list[dict], days: int = 30) -> dict | None:
                          "theme": reason_theme(r.get("reason_for_recall", ""))} for d, r in hits[:10]]}
 
 
+def compare_months(rows: list[dict], a: str, b: str, top: int = 5) -> dict | None:
+    """Change in recall counts from month `a` to month `b` (YYYY-MM): totals,
+    Class I counts and the keyword reason themes that changed most (by absolute
+    change, ties by theme). Returns None if either month is malformed or has no
+    rows, so a partial or missing month is never compared silently. Report dates
+    reflect when openFDA published a record; a partial latest month will look
+    like a drop. Themes are a heuristic, not an FDA taxonomy."""
+    ma, mb = month_summary(rows, a), month_summary(rows, b)
+    if ma is None or mb is None:
+        return None
+    def themes(month):
+        key = month.replace("-", "")
+        out: dict[str, int] = {}
+        for r in rows:
+            if (r.get("report_date") or "").replace("-", "").startswith(key):
+                t = reason_theme(r.get("reason_for_recall", ""))
+                out[t] = out.get(t, 0) + 1
+        return out
+    ta, tb = themes(a), themes(b)
+    changes = sorted(((t, tb.get(t, 0) - ta.get(t, 0), ta.get(t, 0), tb.get(t, 0)) for t in set(ta) | set(tb)),
+                     key=lambda x: (-abs(x[1]), x[0]))[:top]
+    return {"from": ma["month"], "to": mb["month"], "recalls": [ma["recalls"], mb["recalls"]],
+            "change": mb["recalls"] - ma["recalls"],
+            "class_i": [ma["by_class"].get("Class I", 0), mb["by_class"].get("Class I", 0)],
+            "theme_changes": [{"theme": t, "from": x, "to": y, "change": d} for t, d, x, y in changes]}
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("recall", "firm", "theme", "month", "ptype"):
         sub.add_parser(name).add_argument("key")
+    cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
     sub.add_parser("classi").add_argument("--days", type=int, default=30)
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
+    if args.cmd == "compare":
+        result = compare_months(rows, args.month_a, args.month_b)
+        if result is None:
+            print("need two months (YYYY-MM) that both have recalls in the archive")
+            return 1
+        print(json.dumps(result, indent=2))
+        return 0
     if args.cmd == "classi":
         result = class_i_recent(rows, args.days)
         if result is None:

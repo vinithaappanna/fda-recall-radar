@@ -111,3 +111,34 @@ def test_classi_command_json_and_empty(tmp_path, capsys):
     empty = tmp_path / "e.csv"
     empty.write_text("recall_number,report_date,classification\n")
     assert cli.main(["classi"], archive=empty) == 1
+
+
+def _cmp_rows():
+    mk = lambda n, d, c, r: {"recall_number": n, "report_date": d, "classification": c, "product_type": "Drugs",
+                             "recalling_firm": "F", "reason_for_recall": r}
+    return [mk("1", "20261003", "Class I", "Particulate matter"), mk("2", "20261010", "Class II", "CGMP Deviations"),
+            mk("3", "20261104", "Class II", "CGMP Deviations"), mk("4", "20261105", "Class II", "CGMP Deviations"),
+            mk("5", "20261106", "Class I", "Particulate matter"), mk("6", "20261107", "Class II", "CGMP Deviations")]
+
+
+def test_compare_months_counts_and_theme_changes():
+    out = cli.compare_months(_cmp_rows(), "2026-10", "2026-11")
+    assert out["recalls"] == [2, 4] and out["change"] == 2 and out["class_i"] == [1, 1]
+    top = out["theme_changes"][0]
+    assert top["change"] == 2 and top["from"] == 1 and top["to"] == 3
+
+
+def test_compare_months_missing_or_malformed_is_none():
+    assert cli.compare_months(_cmp_rows(), "2026-10", "2026-12") is None
+    assert cli.compare_months(_cmp_rows(), "oct", "2026-11") is None
+
+
+def test_compare_command(tmp_path, capsys):
+    p = tmp_path / "c.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["recall_number", "report_date", "classification", "product_type", "recalling_firm", "reason_for_recall"])
+        for r in _cmp_rows():
+            w.writerow([r["recall_number"], r["report_date"], r["classification"], r["product_type"], r["recalling_firm"], r["reason_for_recall"]])
+    assert cli.main(["compare", "2026-10", "2026-11"], archive=p) == 0 and '"change": 2' in capsys.readouterr().out
+    assert cli.main(["compare", "2026-10", "2027-01"], archive=p) == 1

@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-10-31 to 2026-11-30 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-30 15:03 UTC.
+Window: 2026-10-31 to 2026-11-30 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-30 20:03 UTC.
 
 **313 recalls** across 3 active days.
 
