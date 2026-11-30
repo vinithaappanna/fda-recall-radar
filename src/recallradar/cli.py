@@ -3,6 +3,7 @@
   python scripts/query.py recall D-0082-2027
   python scripts/query.py firm "par health"      # substring match, case-insensitive
   python scripts/query.py month 2026-11          # one report month at a glance
+  python scripts/query.py ptype Drugs            # class, status and top themes for one product type
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -78,14 +79,34 @@ def month_summary(rows: list[dict], month: str) -> dict | None:
             "by_product_type": tally("product_type"), "top_firms": [{"firm": f, "recalls": n} for f, n in top]}
 
 
+def product_type_summary(rows: list[dict], product_type: str) -> dict | None:
+    """Archive rows for one product type (case-insensitive exact match): counts
+    by class and status, plus the three most common keyword reason themes.
+    Themes are a heuristic, not an FDA taxonomy."""
+    hits = [r for r in rows if (r.get("product_type") or "").lower() == product_type.lower()]
+    if not hits:
+        return None
+    def tally(field, fn=lambda v: v):
+        out: dict[str, int] = {}
+        for r in hits:
+            k = fn(r.get(field) or "") or "Unknown"
+            out[k] = out.get(k, 0) + 1
+        return out
+    themes = sorted(tally("reason_for_recall", reason_theme).items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+    return {"product_type": hits[0].get("product_type"), "recalls": len(hits),
+            "by_class": dict(sorted(tally("classification").items())),
+            "by_status": dict(sorted(tally("status").items())),
+            "top_themes": [{"theme": t, "recalls": n} for t, n in themes]}
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("recall", "firm", "theme", "month"):
+    for name in ("recall", "firm", "theme", "month", "ptype"):
         sub.add_parser(name).add_argument("key")
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
-    handler = {"recall": find_recall, "firm": firm_summary, "theme": theme_summary, "month": month_summary}[args.cmd]
+    handler = {"recall": find_recall, "firm": firm_summary, "theme": theme_summary, "month": month_summary, "ptype": product_type_summary}[args.cmd]
     result = handler(rows, args.key)
     if result is None:
         print(f"no {args.cmd} found for {args.key!r}")

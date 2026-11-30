@@ -65,3 +65,28 @@ def test_month_command_prints_json_and_misses(tmp_path, capsys):
     assert cli.main(["month", "2026-11"], archive=archive(tmp_path)) == 0
     assert '"recalls": 4' in capsys.readouterr().out
     assert cli.main(["month", "2020-01"], archive=archive(tmp_path)) == 1
+
+
+def test_product_type_summary_counts_and_case_insensitive(tmp_path):
+    p = tmp_path / "p.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(FIELDS + ["product_type", "status"])
+        w.writerow(["D-1", "20261101", "Class I", "A", "Particulate matter in solution", "Drugs", "Ongoing"])
+        w.writerow(["D-2", "20261102", "Class II", "B", "CGMP Deviations", "Drugs", "Terminated"])
+        w.writerow(["F-3", "20261103", "Class II", "C", "Undeclared milk allergen", "Food", "Ongoing"])
+    rows = cli.load_archive(p)
+    out = cli.product_type_summary(rows, "drugs")
+    assert out["recalls"] == 2 and out["by_class"] == {"Class I": 1, "Class II": 1}
+    assert out["by_status"] == {"Ongoing": 1, "Terminated": 1} and len(out["top_themes"]) == 2
+    assert cli.product_type_summary(rows, "Devices") is None
+
+
+def test_ptype_command_prints_and_misses(tmp_path, capsys):
+    p = tmp_path / "p2.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(FIELDS + ["product_type", "status"])
+        w.writerow(["D-1", "20261101", "Class I", "A", "Particulate matter", "Drugs", "Ongoing"])
+    assert cli.main(["ptype", "Drugs"], archive=p) == 0 and '"recalls": 1' in capsys.readouterr().out
+    assert cli.main(["ptype", "Devices"], archive=p) == 1

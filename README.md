@@ -35,7 +35,7 @@ reports/            generated daily report and chart
 pip install -r requirements.txt
 python scripts/daily_update.py   # fetch, archive, regenerate report
 python scripts/query.py month 2026-11      # one report month at a glance
-python scripts/query.py firm "par health"   # read-only archive lookups: recall, firm, theme, month
+python scripts/query.py firm "par health"   # read-only archive lookups: recall, firm, theme, month, ptype (product type)
 python -m pytest                 # run the test suite
 ```
 
