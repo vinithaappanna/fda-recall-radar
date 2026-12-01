@@ -7,6 +7,7 @@
   python scripts/query.py classi --days 30       # latest Class I recalls (relative to the archive's newest date)
   python scripts/query.py compare 2026-10 2026-11 # change in counts, Class I and top theme shifts
   python scripts/query.py topfirms --n 5          # firms with the most recalls in the archive
+  python scripts/query.py unusualweeks            # weeks outside a rough median band (screening only)
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import parse_report_date, reason_theme
+from .analyze import parse_report_date, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -188,9 +189,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         sub.add_parser(name).add_argument("key")
     cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
+    sub.add_parser("unusualweeks")
     sub.add_parser("classi").add_argument("--days", type=int, default=30)
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
+    if args.cmd == "unusualweeks":
+        print(json.dumps({**unusual_weeks(rows), "note": "heuristic band (median +/- 2*sqrt(median)); "
+                          "report-date counts reflect FDA posting batches, so flags are prompts to look, not findings"}, indent=2))
+        return 0
     if args.cmd == "topfirms":
         print(json.dumps(top_firms(rows, args.n), indent=2))
         return 0

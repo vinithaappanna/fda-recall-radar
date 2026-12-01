@@ -202,6 +202,26 @@ def weekly_counts(records: list[dict]) -> list[dict]:
     return [weeks[k] for k in sorted(weeks)]
 
 
+def unusual_weeks(records: list[dict], min_weeks: int = 6) -> dict:
+    """Flag weeks whose recall count is high or low against the typical week.
+    Typical is the median of weekly counts; the band is median +/- 2*sqrt(median),
+    a rough Poisson-style band that is a screening heuristic, not a test. The
+    first and last weeks may be partial, so both edge weeks are always excluded. Returns no flags
+    when there are fewer than `min_weeks` interior weeks."""
+    weeks = weekly_counts(records)[1:-1]
+    if len(weeks) < min_weeks:
+        return {"weeks": len(weeks), "median": None, "band": None, "flagged": []}
+    counts = sorted(w["recalls"] for w in weeks)
+    mid = len(counts) // 2
+    median = counts[mid] if len(counts) % 2 else (counts[mid - 1] + counts[mid]) / 2
+    half = 2 * median ** 0.5
+    lo, hi = round(median - half, 1), round(median + half, 1)
+    flagged = [{"week_start": w["week_start"].isoformat(), "recalls": w["recalls"],
+                "direction": "high" if w["recalls"] > hi else "low"}
+               for w in weeks if w["recalls"] > hi or w["recalls"] < lo]
+    return {"weeks": len(weeks), "median": median, "band": [lo, hi], "flagged": flagged}
+
+
 REASON_THEMES = [
     ("Contamination / particulate", ("particulate", "contaminat", "foreign", "glass", "metal", "mold", "microbial", "bacteria", "listeria", "salmonella", "e. coli")),
     ("Sterility", ("steril", "endotoxin", "lack of assurance")),

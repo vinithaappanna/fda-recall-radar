@@ -785,3 +785,26 @@ def test_lag_by_reason_theme_groups_sorts_and_applies_minimum():
     assert analyze.lag_by_reason_theme([]) == []
     md = report.render_markdown(analyze.summarize(recs[:6]), [], dt.date(2026, 1, 1), dt.date(2026, 2, 10), theme_lag=out)
     assert "Reporting lag by reason theme" in md and "keyword heuristic" in md
+
+
+def test_unusual_weeks_flags_spike_and_skips_edges():
+    def week(day, n):
+        return [{"report_date": f"202611{day:02d}", "classification": "Class II"} for _ in range(n)]
+    # the first week (50) is an edge week and must be ignored
+    recs = week(2, 50) + week(9, 10) + week(16, 10) + week(23, 10)
+    recs += [{"report_date": f"20261130", "classification": "Class I"} for _ in range(10)]
+    recs += [{"report_date": f"20261207", "classification": "Class I"} for _ in range(10)]
+    recs += [{"report_date": f"20261214", "classification": "Class I"} for _ in range(40)]
+    recs += [{"report_date": f"20261221", "classification": "Class I"} for _ in range(10)]
+    recs += [{"report_date": f"20261228", "classification": "Class I"} for _ in range(5)]
+    out = analyze.unusual_weeks(recs)
+    # interior weeks: Nov 9,16,23,30, Dec 7,14,21 -> counts 10,10,10,10,10,40,10 -> median 10
+    assert out["weeks"] == 7 and out["median"] == 10
+    assert out["band"] == [round(10 - 2 * 10 ** 0.5, 1), round(10 + 2 * 10 ** 0.5, 1)]
+    assert out["flagged"] == [{"week_start": "2026-12-14", "recalls": 40, "direction": "high"}]
+
+
+def test_unusual_weeks_too_few_weeks_gives_no_flags():
+    out = analyze.unusual_weeks([{"report_date": "20261102"}, {"report_date": "20261109"}])
+    assert out["median"] is None and out["flagged"] == []
+    assert analyze.unusual_weeks([])["flagged"] == []
