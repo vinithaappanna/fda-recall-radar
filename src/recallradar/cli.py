@@ -6,6 +6,7 @@
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
   python scripts/query.py classi --days 30       # latest Class I recalls (relative to the archive's newest date)
   python scripts/query.py compare 2026-10 2026-11 # change in counts, Class I and top theme shifts
+  python scripts/query.py topfirms --n 5          # firms with the most recalls in the archive
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -155,15 +156,44 @@ def compare_months(rows: list[dict], a: str, b: str, top: int = 5) -> dict | Non
             "theme_changes": [{"theme": t, "from": x, "to": y, "change": d} for t, d, x, y in changes]}
 
 
+def top_firms(rows: list[dict], n: int = 5, min_recalls: int = 1) -> dict:
+    """Firms with the most recalls in the archive: recalls, Class I recalls,
+    distinct report months and the share of all archive recalls. Names are
+    matched after trimming and upper-casing only, so spelling variants stay
+    separate (a lower bound on any one firm). Blank names are skipped. A firm
+    with many recalls is not necessarily a worse actor: large firms sell more
+    products. Ties break on name."""
+    firms: dict[str, dict] = {}
+    for r in rows:
+        name = (r.get("recalling_firm") or "").strip().upper()
+        if not name:
+            continue
+        f = firms.setdefault(name, {"recalls": 0, "class_i": 0, "months": set()})
+        f["recalls"] += 1
+        f["class_i"] += r.get("classification") == "Class I"
+        f["months"].add((r.get("report_date") or "")[:6])
+    total = sum(f["recalls"] for f in firms.values())
+    ranked = sorted(((k, v) for k, v in firms.items() if v["recalls"] >= min_recalls),
+                    key=lambda kv: (-kv[1]["recalls"], kv[0]))[:max(n, 0)]
+    return {"firms": len(firms), "recalls": total,
+            "top": [{"firm": k, "recalls": v["recalls"], "class_i": v["class_i"],
+                     "months": len(v["months"] - {""}), "share": round(v["recalls"] / total, 4)}
+                    for k, v in ranked]}
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("recall", "firm", "theme", "month", "ptype"):
         sub.add_parser(name).add_argument("key")
     cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
+    tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
     sub.add_parser("classi").add_argument("--days", type=int, default=30)
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
+    if args.cmd == "topfirms":
+        print(json.dumps(top_firms(rows, args.n), indent=2))
+        return 0
     if args.cmd == "compare":
         result = compare_months(rows, args.month_a, args.month_b)
         if result is None:

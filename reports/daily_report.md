@@ -1,75 +1,75 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-10-31 to 2026-11-30 (by report date). openFDA last_updated by endpoint: device 2026-11-18, drug 2026-11-18, food 2026-11-18. Generated 2026-11-30 20:03 UTC.
+Window: 2026-11-01 to 2026-12-01 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-01 12:03 UTC.
 
-**313 recalls** across 3 active days.
-
-> **Stale upstream data:** openFDA has not published for over 7 days (device 12 days, drug 12 days, food 12 days). Recent days may be missing here until it does.
+**379 recalls** across 4 active days.
 
 ## By severity
 
 | Classification | Recalls |
 | --- | ---: |
-| Class I | 43 |
-| Class II | 262 |
+| Class I | 55 |
+| Class II | 316 |
 | Class III | 6 |
 
 ## By product area
 
 | Product type | Recalls |
 | --- | ---: |
-| Devices | 173 |
-| Drugs | 102 |
-| Food | 38 |
+| Devices | 213 |
+| Drugs | 110 |
+| Food | 56 |
 
 ## Reporting lag
 
-Days from recall initiation to the enforcement report, over the 313 recalls in the window with both dates: median **42**, p90 68, longest 1713.
+Days from recall initiation to the enforcement report, over the 379 recalls in the window with both dates: median **43**, p90 68, longest 1713.
 
 | Classification | Recalls | Median lag | p90 |
 | --- | ---: | ---: | ---: |
-| Class I | 43 | 48 | 87 |
-| Class II | 262 | 41.5 | 68 |
+| Class I | 55 | 47 | 87 |
+| Class II | 316 | 43.0 | 68 |
 | Class III | 6 | 24.0 | 41 |
 
 Lag distribution (recalls with both dates):
 
 | Lag | Recalls | Share |
 | --- | ---: | ---: |
-| 0-14 days | 3 | 1.0% |
-| 15-30 days | 103 | 32.9% |
-| 31-60 days | 165 | 52.7% |
-| 61-90 days | 18 | 5.8% |
-| over 90 days | 24 | 7.7% |
+| 0-14 days | 4 | 1.1% |
+| 15-30 days | 117 | 30.9% |
+| 31-60 days | 208 | 54.9% |
+| 61-90 days | 24 | 6.3% |
+| over 90 days | 26 | 6.9% |
 
 Firms with the highest Class I share (3+ recalls in the window; small counts are noisy):
 
 | Firm | Recalls | Class I | Class I share |
 | --- | ---: | ---: | ---: |
-| Cardinal Health 200, LLC | 13 | 13 | 100.0% |
 | Abiomed, Inc. | 3 | 3 | 100.0% |
+| Frutas y Hortalizas del Sur S.A. | 3 | 3 | 100.0% |
 | GF Blends Inc | 3 | 3 | 100.0% |
 | Oliva on Main | 3 | 3 | 100.0% |
+| Cardinal Health 200, LLC | 31 | 13 | 41.9% |
 
-Publication rhythm: recalls in the window carry 3 distinct report dates, median gap 7 days. openFDA publishes in batches. Longest gaps:
+Publication rhythm: recalls in the window carry 4 distinct report dates, median gap 7 days. openFDA publishes in batches. Longest gaps:
 
 | From | To | Days |
 | --- | --- | ---: |
 | 2026-11-04 | 2026-11-11 | 7 |
 | 2026-11-11 | 2026-11-18 | 7 |
+| 2026-11-18 | 2026-11-25 | 7 |
 
 Median lag by report month (months with 10+ recalls; reflects openFDA batch timing):
 
 | Report month | Recalls | Median lag (days) |
 | --- | ---: | ---: |
-| 2026-11 | 313 | 42 |
+| 2026-11 | 379 | 43 |
 
 Recall status by classification (current window; Ongoing means FDA has not yet terminated the recall, not that products remain on shelves):
 
 | Classification | Recalls | Ongoing | Ongoing share |
 | --- | ---: | ---: | ---: |
-| Class I | 43 | 41 | 95.3% |
-| Class II | 262 | 262 | 100.0% |
+| Class I | 55 | 52 | 94.5% |
+| Class II | 316 | 316 | 100.0% |
 | Class III | 6 | 6 | 100.0% |
 | Not Yet Classified | 2 | 2 | 100.0% |
 
@@ -77,25 +77,25 @@ Ongoing share by product type with 95% Wilson intervals (types under 10 recalls 
 
 | Product type | Recalls | Ongoing | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| Devices | 173 | 173 | 100.0% | 97.8% to 100.0% |
-| Drugs | 102 | 102 | 100.0% | 96.4% to 100.0% |
-| Food | 38 | 36 | 94.7% | 82.7% to 98.5% |
+| Devices | 213 | 213 | 100.0% | 98.2% to 100.0% |
+| Drugs | 110 | 110 | 100.0% | 96.6% to 100.0% |
+| Food | 56 | 53 | 94.6% | 85.4% to 98.2% |
 
 Class I share by product type with 95% Wilson intervals (types under 10 recalls skipped; overlapping intervals are weak evidence of a real difference):
 
 | Product type | Recalls | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| Food | 38 | 23 | 60.5% | 44.7% to 74.4% |
-| Devices | 173 | 19 | 11.0% | 7.1% to 16.5% |
-| Drugs | 102 | 1 | 1.0% | 0.2% to 5.3% |
+| Food | 56 | 34 | 60.7% | 47.6% to 72.4% |
+| Devices | 213 | 20 | 9.4% | 6.2% to 14.1% |
+| Drugs | 110 | 1 | 0.9% | 0.2% to 5.0% |
 
-Class I concentration: 43 Class I recalls from 24 firms; the top 3 firms hold 44.2% (window only, exact firm names):
+Class I concentration: 55 Class I recalls from 33 firms; the top 3 firms hold 34.5% (window only, exact firm names):
 
 | Firm | Class I recalls |
 | --- | ---: |
 | Cardinal Health 200, LLC | 13 |
 | Abiomed, Inc. | 3 |
-| GF Blends Inc | 3 |
+| Frutas y Hortalizas del Sur S.A. | 3 |
 
 Recalls by initiation month vs report month (window recalls with both dates; the latest initiation months are incomplete because reports arrive late, and old initiations appear only once reported):
 
@@ -104,43 +104,43 @@ Recalls by initiation month vs report month (window recalls with both dates; the
 | 2026-01 | 1 | 0 |
 | 2026-02 | 1 | 0 |
 | 2026-04 | 2 | 0 |
-| 2026-05 | 5 | 0 |
-| 2026-08 | 7 | 0 |
-| 2026-09 | 127 | 0 |
-| 2026-10 | 155 | 0 |
-| 2026-11 | 1 | 313 |
+| 2026-05 | 4 | 0 |
+| 2026-08 | 9 | 0 |
+| 2026-09 | 132 | 0 |
+| 2026-10 | 204 | 0 |
+| 2026-11 | 10 | 379 |
 
 Open recalls by product type (Ongoing status, age since initiation; open means FDA has not terminated the recall, not that product is still on shelves):
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 173 | 67 | 1725 | 23 |
-| Drugs | 102 | 45 | 222 | 2 |
-| Food | 36 | 52 | 278 | 4 |
+| Devices | 213 | 68 | 1726 | 26 |
+| Drugs | 110 | 43 | 223 | 1 |
+| Food | 53 | 49 | 279 | 4 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
 | Theme | Recalls | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| Device defect / performance | 31 | 13 | 41.9% | 26.4% to 59.2% |
-| Labeling / undeclared allergen | 32 | 13 | 40.6% | 25.5% to 57.7% |
-| Contamination / particulate | 40 | 11 | 27.5% | 16.1% to 42.8% |
-| Potency / dissolution / stability | 14 | 3 | 21.4% | 7.6% to 47.6% |
-| Other | 66 | 3 | 4.5% | 1.6% to 12.5% |
-| Manufacturing practice (CGMP) | 66 | 0 | 0.0% | 0.0% to 5.5% |
-| Software / cybersecurity | 33 | 0 | 0.0% | 0.0% to 10.4% |
-| Sterility | 17 | 0 | 0.0% | 0.0% to 18.4% |
+| Labeling / undeclared allergen | 41 | 19 | 46.3% | 32.1% to 61.3% |
+| Device defect / performance | 34 | 14 | 41.2% | 26.4% to 57.8% |
+| Contamination / particulate | 47 | 15 | 31.9% | 20.4% to 46.2% |
+| Potency / dissolution / stability | 16 | 3 | 18.8% | 6.6% to 43.0% |
+| Other | 104 | 4 | 3.9% | 1.5% to 9.5% |
+| Manufacturing practice (CGMP) | 68 | 0 | 0.0% | 0.0% to 5.3% |
+| Software / cybersecurity | 35 | 0 | 0.0% | 0.0% to 9.9% |
+| Sterility | 20 | 0 | 0.0% | 0.0% to 16.1% |
 | Regulatory clearance | 14 | 0 | 0.0% | 0.0% to 21.5% |
 
-Firms recurring across report months in the archive: 12 of 176 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
+Firms recurring across report months in the archive: 14 of 200 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
 
 | Firm | Report months | Recalls |
 | --- | ---: | ---: |
 | MEDLINE INDUSTRIES, LP | 2 | 42 |
-| BAXTER HEALTHCARE CORPORATION | 2 | 8 |
+| BAXTER HEALTHCARE CORPORATION | 2 | 9 |
 | AVID MEDICAL, INC. | 2 | 4 |
-| HIKMA PHARMACEUTICALS USA INC. | 2 | 3 |
-| AMERICAN HEALTH PACKAGING | 2 | 2 |
+| PHILIPS ULTRASOUND, LLC | 2 | 4 |
+| B BRAUN MEDICAL INC | 2 | 3 |
 
 ## Report date by weekday
 
@@ -150,7 +150,7 @@ openFDA publishes in batches, so a concentration on one weekday describes public
 | --- | ---: | ---: |
 | Monday | 0 | 0.0% |
 | Tuesday | 0 | 0.0% |
-| Wednesday | 313 | 100.0% |
+| Wednesday | 379 | 100.0% |
 | Thursday | 0 | 0.0% |
 | Friday | 0 | 0.0% |
 | Saturday | 0 | 0.0% |
@@ -158,52 +158,52 @@ openFDA publishes in batches, so a concentration on one weekday describes public
 
 ## Recalls that look like one event
 
-Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 42 of 126 groups hold two or more recall numbers, covering 73.2% of recalls.
+Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 48 of 161 groups hold two or more recall numbers, covering 70.2% of recalls.
 
 | Firm | Class | Recall numbers | Reason (start) |
 | --- | --- | ---: | --- |
 | VICTORY MEDICAL CENTER PHARMACY | Class II | 42 | lack of processing controls |
 | ABC COMPOUNDING CO., INC. | Class II | 19 | cgmp deviations |
+| CARDINAL HEALTH 200, LLC | Class II | 18 | kits include extension tubing sets recalled by supplier welmed. affected tubing  |
 | HENRY SCHEIN INC. | Class II | 13 | products lack 510(k) clearance. |
 | CARDINAL HEALTH 200, LLC | Class I | 11 | kits contain infusion sets which were recalled for performance issues. |
-| MEDLINE INDUSTRIES, LP | Class II | 10 | convenience kits contain additional product codes and lots of recalled cliniclea |
 
 Archive coverage by report month (whole archive; early months are partial because the archive only holds recalls fetched since this project started):
 
 | Report month | Archived | Class I | Class I share |
 | --- | ---: | ---: | ---: |
 | 2026-10 | 266 | 29 | 10.9% |
-| 2026-11 | 311 | 43 | 13.8% |
+| 2026-11 | 377 | 55 | 14.6% |
 
 Lag by product type (days, slowest first):
 
 | Product type | Recalls | Median lag | p90 |
 | --- | ---: | ---: | ---: |
-| Devices | 173 | 51 | 187 |
-| Food | 38 | 36 | 87 |
-| Drugs | 102 | 23 | 43 |
+| Devices | 213 | 51 | 90 |
+| Food | 56 | 36 | 79 |
+| Drugs | 110 | 23 | 43 |
 
 Reporting lag by reason theme (days, slowest median first; themes come from a keyword heuristic, not an FDA taxonomy, and long lags can reflect date errors):
 
 | Theme | Recalls with lag | Median lag | p90 |
 | --- | ---: | ---: | ---: |
-| Sterility | 17 | 55 | 63 |
+| Sterility | 20 | 55 | 64 |
 | Regulatory clearance | 14 | 55 | 55 |
-| Device defect / performance | 31 | 48 | 75 |
-| Other | 66 | 47 | 187 |
-| Software / cybersecurity | 33 | 41 | 917 |
-| Labeling / undeclared allergen | 32 | 41 | 167 |
-| Contamination / particulate | 40 | 37 | 55 |
-| Potency / dissolution / stability | 14 | 33 | 47 |
-| Manufacturing practice (CGMP) | 66 | 23 | 43 |
+| Other | 104 | 49.5 | 92 |
+| Device defect / performance | 34 | 48 | 75 |
+| Software / cybersecurity | 35 | 41 | 917 |
+| Labeling / undeclared allergen | 41 | 40 | 167 |
+| Contamination / particulate | 47 | 37 | 55 |
+| Potency / dissolution / stability | 16 | 31 | 47 |
+| Manufacturing practice (CGMP) | 68 | 23 | 43 |
 
 Recalls reported more than 60 days after initiation, by class (the cut-off is illustrative, not an FDA standard; long lags can also reflect date errors):
 
 | Class | Recalls with lag | Slow | Share |
 | --- | ---: | ---: | ---: |
-| Not Yet Classified | 2 | 2 | 100.0% |
-| Class II | 262 | 35 | 13.4% |
-| Class I | 43 | 5 | 11.6% |
+| Not Yet Classified | 2 | 1 | 50.0% |
+| Class II | 316 | 42 | 13.3% |
+| Class I | 55 | 7 | 12.7% |
 | Class III | 6 | 0 | 0.0% |
 
 Slowest to reach the enforcement report (dates as published by openFDA; very long lags may be old recalls newly classified or source date errors):
@@ -211,31 +211,31 @@ Slowest to reach the enforcement report (dates as published by openFDA; very lon
 | Recall | Firm | Class | Lag (days) |
 | --- | --- | --- | ---: |
 | Z-0428-2027 | Philips Ultrasound, LLC | Class II | 1713 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 1070 |
 | Z-0320-2027 | Illumina, Inc. | Class II | 917 |
 | Z-0321-2027 | Illumina, Inc. | Class II | 917 |
 | Z-0322-2027 | Illumina, Inc. | Class II | 917 |
-| Z-0323-2027 | Illumina, Inc. | Class II | 917 |
 
 ## Top recalling firms
 
 - Victory Medical Center Pharmacy (42)
+- Cardinal Health 200, LLC (31)
 - ABC Compounding Co., Inc. (19)
 - Henry Schein Inc. (13)
-- Cardinal Health 200, LLC (13)
+- PHILIPS MEDICAL SYSTEMS NEDERLAND B.V. (11)
 - Physitemp Instruments, LLC (10)
 - TransMedics, Inc. (10)
-- PHILIPS MEDICAL SYSTEMS NEDERLAND B.V. (10)
 - Medline Industries, LP (10)
-- Siemens Medical Solutions USA, Inc (8)
-- Medtronic, Inc. (7)
+- RAYSEARCH LABORATORIES AB (9)
+- Baxter Healthcare Corporation (8)
 
 ## Severity by product area
 
 | Product type | Class I | Class II | Class III | Class I share |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 19 | 153 | 1 | 11% |
-| Drugs | 1 | 96 | 4 | 1% |
-| Food | 23 | 13 | 1 | 62% |
+| Devices | 20 | 192 | 1 | 9% |
+| Drugs | 1 | 104 | 4 | 1% |
+| Food | 34 | 20 | 1 | 62% |
 
 ## Recalls by week
 
@@ -243,7 +243,8 @@ Slowest to reach the enforcement report (dates as published by openFDA; very lon
 | --- | ---: | ---: |
 | 2026-11-02 | 79 | 12 |
 | 2026-11-09 | 126 | 23 |
-| 2026-11-16 | 108 | 8 |
+| 2026-11-16 | 107 | 8 |
+| 2026-11-23 | 67 | 12 |
 
 ## Recall reason themes
 
@@ -253,45 +254,44 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 | Theme | Recalls | Class I |
 | --- | ---: | ---: |
-| Manufacturing practice (CGMP) | 66 | 0 |
-| Other | 66 | 3 |
-| Contamination / particulate | 40 | 11 |
-| Software / cybersecurity | 33 | 0 |
-| Labeling / undeclared allergen | 32 | 13 |
-| Device defect / performance | 31 | 13 |
-| Sterility | 17 | 0 |
-| Potency / dissolution / stability | 14 | 3 |
+| Other | 104 | 4 |
+| Manufacturing practice (CGMP) | 68 | 0 |
+| Contamination / particulate | 47 | 15 |
+| Labeling / undeclared allergen | 41 | 19 |
+| Software / cybersecurity | 35 | 0 |
+| Device defect / performance | 34 | 14 |
+| Sterility | 20 | 0 |
+| Potency / dissolution / stability | 16 | 3 |
 | Regulatory clearance | 14 | 0 |
 
 ## Top reason theme by product area
 
 | Product area | Recalls | Top theme | Share of area |
 | --- | ---: | --- | ---: |
-| Devices | 173 | Other | 34% |
-| Drugs | 102 | Manufacturing practice (CGMP) | 65% |
-| Food | 38 | Labeling / undeclared allergen | 42% |
+| Devices | 213 | Other | 42% |
+| Drugs | 110 | Manufacturing practice (CGMP) | 62% |
+| Food | 56 | Labeling / undeclared allergen | 43% |
 
 ## Top recalling firms by product area
 
 | Product area | Firm | Recalls | Class I |
 | --- | --- | ---: | ---: |
-| Devices | Cardinal Health 200, LLC | 13 | 13 |
+| Devices | Cardinal Health 200, LLC | 31 | 13 |
 | Devices | Henry Schein Inc. | 13 | 0 |
-| Devices | Medline Industries, LP | 10 | 0 |
+| Devices | PHILIPS MEDICAL SYSTEMS NEDERLAND B.V. | 11 | 0 |
 | Drugs | Victory Medical Center Pharmacy | 42 | 0 |
 | Drugs | ABC Compounding Co., Inc. | 19 | 0 |
 | Drugs | ORL Labs LLC | 6 | 0 |
+| Food | Smith Teamaker, LLC | 4 | 0 |
 | Food | Snack Right Super Foods, Inc. | 4 | 0 |
-| Food | GF Blends Inc | 3 | 3 |
-| Food | Oliva on Main | 3 | 3 |
+| Food | Frutas y Hortalizas del Sur S.A. | 3 | 3 |
 
 ## Recall status
 
 | Status | Recalls | Share |
 | --- | ---: | ---: |
-| Ongoing | 311 | 99% |
-| Completed | 1 | 0% |
-| Terminated | 1 | 0% |
+| Ongoing | 376 | 99% |
+| Terminated | 3 | 1% |
 
 ## Age of open recalls
 
@@ -299,18 +299,18 @@ Days since initiation for recalls still marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 41 | 67 | 278 | 4 |
-| Class II | 262 | 59.5 | 1725 | 24 |
-| Class III | 6 | 50 | 53 | 0 |
-| Not Yet Classified | 2 | 147 | 206 | 1 |
+| Class I | 52 | 62 | 279 | 4 |
+| Class II | 316 | 60 | 1726 | 27 |
+| Class III | 6 | 51 | 54 | 0 |
+| Not Yet Classified | 2 | 46.5 | 69 | 0 |
 
 ## Reason themes by month
 
 Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report month.
 
-| Month | Manufacturing practice (CGMP) | Other | Contamination / particulate | Software / cybersecurity | Other themes |
+| Month | Other | Manufacturing practice (CGMP) | Contamination / particulate | Labeling / undeclared allergen | Other themes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-11 | 66 | 66 | 40 | 33 | 108 |
+| 2026-11 | 104 | 68 | 47 | 41 | 119 |
 
 ## Class I share by month
 
@@ -318,19 +318,19 @@ Share of recalls classed as Class I (most serious) by report month. Recent month
 
 | Month | Recalls | Class I | Share |
 | --- | ---: | ---: | ---: |
-| 2026-11 | 313 | 43 | 14% |
+| 2026-11 | 379 | 55 | 15% |
 
 ![Top recalling firms](top_firms.png)
 
 ## Firm concentration
 
-112 distinct firms have 313 recall records in the window. The top 5 firms account for 31% of recalls and 30% of Class I recalls.
+139 distinct firms have 379 recall records in the window. The top 5 firms account for 31% of recalls and 24% of Class I recalls.
 
 - Victory Medical Center Pharmacy: 42
+- Cardinal Health 200, LLC: 31
 - ABC Compounding Co., Inc.: 19
-- Cardinal Health 200, LLC: 13
 - Henry Schein Inc.: 13
-- Medline Industries, LP: 10
+- PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.: 11
 
 ## Oldest open recalls
 
@@ -338,15 +338,15 @@ Longest-open recalls still marked Ongoing, by days since initiation.
 
 | Recall | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1725 |
-| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 936 |
-| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 936 |
-| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 936 |
-| Z-0322-2027 | Illumina, Inc. | Class II | 2024-05-08 | 936 |
+| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1726 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1076 |
+| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
+| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
+| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
 
 ## Source data notes
 
-Scope: the 313 recalls with a report date in the rolling window 2026-10-31 to 2026-11-30, not the whole archive (577 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 313: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 379 recalls with a report date in the rolling window 2026-11-01 to 2026-12-01, not the whole archive (643 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 379: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
 _Window total includes 2 recalls with no recall_number; they are reported here but cannot be keyed into the archive._
 
@@ -357,18 +357,18 @@ Firms with 3+ recalls in the window (a supplier-risk signal).
 | Firm | Recalls | Class I |
 | --- | ---: | ---: |
 | Victory Medical Center Pharmacy | 42 | 0 |
+| Cardinal Health 200, LLC | 31 | 13 |
 | ABC Compounding Co., Inc. | 19 | 0 |
-| Cardinal Health 200, LLC | 13 | 13 |
 | Henry Schein Inc. | 13 | 0 |
-| Medline Industries, LP | 10 | 0 |
+| PHILIPS MEDICAL SYSTEMS NEDERLAND B.V. | 11 | 0 |
 
 ## Highest-severity recalls in the window
 
-- **Class I** (20261118): IBeautiStore.com - Marketed without approved NDA/ANDA- FDA laboratory analysis found product to be tainted with undeclared ingredients: Dexamethasone, Diclofenac and Omeprazole.
-- **Class I** (20261118): Country Creek LLC - Products contain seed recalled from the supplier and may be contaminated with E. coli and/or Salmonella
-- **Class I** (20261118): D & M Smoked Fish, Inc. - May be contaminated with Clostridium botulinum
-- **Class I** (20261118): Fresh & Ready Foods LLC - Possible Listeria monocytogenes contamination.
-- **Class I** (20261118): Francisco Family Foods - Potential E. coli and Salmonella contamination
+- **Class I** (20261125): Frutas y Hortalizas del Sur S.A. - Potential E. coli O145:H28 Contamination
+- **Class I** (20261125): Eros Apothecary - Undeclared tadalafil
+- **Class I** (20261125): Frutas y Hortalizas del Sur S.A. - Potential E. coli O145:H28 Contamination
+- **Class I** (20261125): Ever Fresh Fruit Company LLC - undeclared sesame.
+- **Class I** (20261125): BioQuad LLC - Dietary supplement contains undeclared Milk
 
 ![Recalls per day](recalls_last_30d.png)
 

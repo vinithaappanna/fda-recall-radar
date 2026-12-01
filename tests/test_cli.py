@@ -142,3 +142,21 @@ def test_compare_command(tmp_path, capsys):
             w.writerow([r["recall_number"], r["report_date"], r["classification"], r["product_type"], r["recalling_firm"], r["reason_for_recall"]])
     assert cli.main(["compare", "2026-10", "2026-11"], archive=p) == 0 and '"change": 2' in capsys.readouterr().out
     assert cli.main(["compare", "2026-10", "2027-01"], archive=p) == 1
+
+
+def test_top_firms_counts_shares_ties_and_blanks():
+    mk = lambda firm, cls, d: {"recalling_firm": firm, "classification": cls, "report_date": d}
+    rows = [mk("Acme", "Class I", "20261001"), mk(" ACME ", "Class II", "20261105"), mk("Beta", "Class II", "20261001"),
+            mk("Alpha", "Class II", "20261001"), mk("", "Class I", "20261001"), mk(None, "Class I", "20261001")]
+    out = cli.top_firms(rows, n=3)
+    assert out["firms"] == 3 and out["recalls"] == 4                       # blanks skipped
+    assert out["top"][0] == {"firm": "ACME", "recalls": 2, "class_i": 1, "months": 2, "share": 0.5}
+    assert [f["firm"] for f in out["top"][1:]] == ["ALPHA", "BETA"]        # tie: name order
+    assert cli.top_firms(rows, n=1)["top"][0]["firm"] == "ACME" and cli.top_firms(rows, n=0)["top"] == []
+    assert cli.top_firms(rows, n=3, min_recalls=2)["top"][0]["firm"] == "ACME" and len(cli.top_firms(rows, min_recalls=2)["top"]) == 1
+
+
+def test_topfirms_command_and_empty(tmp_path, capsys):
+    assert cli.main(["topfirms", "--n", "2"], archive=archive(tmp_path)) == 0
+    assert '"firms": 4' in capsys.readouterr().out   # two Par Health spellings stay separate
+    assert cli.top_firms([]) == {"firms": 0, "recalls": 0, "top": []}
