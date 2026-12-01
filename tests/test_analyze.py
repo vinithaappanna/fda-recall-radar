@@ -808,3 +808,21 @@ def test_unusual_weeks_too_few_weeks_gives_no_flags():
     out = analyze.unusual_weeks([{"report_date": "20261102"}, {"report_date": "20261109"}])
     assert out["median"] is None and out["flagged"] == []
     assert analyze.unusual_weeks([])["flagged"] == []
+
+
+def test_new_firms_uses_archive_window_and_orders_deterministically():
+    recs = [
+        {"recalling_firm": "Old Co", "report_date": "20260101", "classification": "Class II"},
+        {"recalling_firm": "Old Co", "report_date": "20261120", "classification": "Class I"},   # old firm, recent recall
+        {"recalling_firm": "Fresh B", "report_date": "20261110", "classification": "Class I"},
+        {"recalling_firm": "Fresh B", "report_date": "20261120", "classification": "Class II"},
+        {"recalling_firm": "Fresh A", "report_date": "20261115", "classification": "Class II"},
+        {"recalling_firm": "Edge", "report_date": "20261021", "classification": "Class II"},    # exactly 30 days back: not new
+        {"recalling_firm": "", "report_date": "20261120"}, {"recalling_firm": "X", "report_date": "bad"},
+    ]
+    out = analyze.new_firms(recs, days=30)
+    assert out["newest_report_date"] == "2026-11-20" and out["firms_in_archive"] == 4 and out["new_firms"] == 2
+    assert [f["firm"] for f in out["top"]] == ["Fresh B", "Fresh A"]
+    assert out["top"][0] == {"firm": "Fresh B", "first_seen": "2026-11-10", "recalls": 2, "class_i": 1}
+    assert analyze.new_firms(recs, days=30, n=1)["top"][0]["firm"] == "Fresh B"
+    assert analyze.new_firms([])["new_firms"] == 0

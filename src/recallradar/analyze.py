@@ -790,3 +790,38 @@ def lag_by_reason_theme(records: list[dict], min_recalls: int = 10) -> list[dict
         if summ["count"] >= min_recalls:
             out.append({"theme": theme, "recalls": summ["count"], "median": summ["median"], "p90": summ["p90"]})
     return sorted(out, key=lambda r: (-r["median"], -r["recalls"], r["theme"]))
+
+
+def new_firms(records: list[dict], days: int = 30, n: int = 5) -> dict:
+    """Firms whose first appearance in the archive falls within the last `days`
+    days of it (measured back from the newest report date, so the answer does not
+    depend on today's date). Each firm shows its recall count and Class I count.
+    "New" means new to this archive, which only starts when tracking began, so
+    early on most firms look new; it does not mean the firm is new to FDA.
+    Top `n` by recalls, then Class I, then name. Records without a usable
+    report_date or firm are skipped."""
+    first: dict[str, dt.date] = {}
+    stats: dict[str, list[int]] = {}
+    newest = None
+    for rec in records:
+        firm = (rec.get("recalling_firm") or "").strip()
+        try:
+            day = parse_report_date(rec.get("report_date") or "")
+        except ValueError:
+            continue
+        if not firm:
+            continue
+        newest = day if newest is None or day > newest else newest
+        if firm not in first or day < first[firm]:
+            first[firm] = day
+        c = stats.setdefault(firm, [0, 0])
+        c[0] += 1
+        c[1] += rec.get("classification") == "Class I"
+    if newest is None:
+        return {"window_days": days, "firms_in_archive": 0, "new_firms": 0, "top": []}
+    cutoff = newest - dt.timedelta(days=days)
+    fresh = [f for f, d in first.items() if d > cutoff]
+    ranked = sorted(fresh, key=lambda f: (-stats[f][0], -stats[f][1], f))[:n]
+    return {"window_days": days, "newest_report_date": newest.isoformat(), "firms_in_archive": len(first),
+            "new_firms": len(fresh),
+            "top": [{"firm": f, "first_seen": first[f].isoformat(), "recalls": stats[f][0], "class_i": stats[f][1]} for f in ranked]}
