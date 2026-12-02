@@ -826,3 +826,17 @@ def test_new_firms_uses_archive_window_and_orders_deterministically():
     assert out["top"][0] == {"firm": "Fresh B", "first_seen": "2026-11-10", "recalls": 2, "class_i": 1}
     assert analyze.new_firms(recs, days=30, n=1)["top"][0]["firm"] == "Fresh B"
     assert analyze.new_firms([])["new_firms"] == 0
+
+
+def test_firm_theme_focus_share_ties_and_minimum():
+    def rec(firm, reason):
+        return {"recalling_firm": firm, "reason_for_recall": reason}
+    recs = ([rec("A", "Lack of sterility assurance")] * 4 + [rec("A", "Undeclared allergen: milk")] +
+            [rec("B", "Undeclared allergen")] * 3 + [rec("B", "Lack of sterility assurance")] * 3 +
+            [rec("C", "Lack of sterility assurance")] * 2 + [rec("", "Lack of sterility assurance")] * 9)
+    out = analyze.firm_theme_focus(recs, min_recalls=5)
+    assert [r["firm"] for r in out] == ["A", "B"]                 # C under the minimum, blank firm skipped
+    assert out[0] == {"firm": "A", "recalls": 5, "top_theme": "Sterility", "theme_recalls": 4, "share": 0.8}
+    assert out[1]["share"] == 0.5 and out[1]["top_theme"] == "Labeling / undeclared allergen"   # tie broken by theme name
+    assert analyze.firm_theme_focus(recs, min_recalls=5, n=1)[0]["firm"] == "A"
+    assert analyze.firm_theme_focus([]) == []

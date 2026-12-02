@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-01 to 2026-12-01 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-01 20:03 UTC.
+Window: 2026-11-02 to 2026-12-02 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-02 12:03 UTC.
 
 **379 recalls** across 4 active days.
 
@@ -114,9 +114,9 @@ Open recalls by product type (Ongoing status, age since initiation; open means F
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 213 | 68 | 1726 | 26 |
-| Drugs | 110 | 43 | 223 | 1 |
-| Food | 53 | 49 | 279 | 4 |
+| Devices | 213 | 69 | 1727 | 27 |
+| Drugs | 110 | 44 | 224 | 1 |
+| Food | 53 | 50 | 280 | 5 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -299,10 +299,10 @@ Days since initiation for recalls still marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 52 | 62 | 279 | 4 |
-| Class II | 316 | 60 | 1726 | 27 |
-| Class III | 6 | 51 | 54 | 0 |
-| Not Yet Classified | 2 | 46.5 | 69 | 0 |
+| Class I | 52 | 63 | 280 | 4 |
+| Class II | 316 | 61 | 1727 | 29 |
+| Class III | 6 | 52 | 55 | 0 |
+| Not Yet Classified | 2 | 47.5 | 70 | 0 |
 
 ## Reason themes by month
 
@@ -338,15 +338,15 @@ Longest-open recalls still marked Ongoing, by days since initiation.
 
 | Recall | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1726 |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1076 |
-| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
-| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
-| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 937 |
+| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1727 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1077 |
+| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 938 |
+| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 938 |
+| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 938 |
 
 ## Source data notes
 
-Scope: the 379 recalls with a report date in the rolling window 2026-11-01 to 2026-12-01, not the whole archive (643 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 379: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 379 recalls with a report date in the rolling window 2026-11-02 to 2026-12-02, not the whole archive (643 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 379: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
 _Window total includes 2 recalls with no recall_number; they are reported here but cannot be keyed into the archive._
 

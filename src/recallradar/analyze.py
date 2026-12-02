@@ -825,3 +825,28 @@ def new_firms(records: list[dict], days: int = 30, n: int = 5) -> dict:
     return {"window_days": days, "newest_report_date": newest.isoformat(), "firms_in_archive": len(first),
             "new_firms": len(fresh),
             "top": [{"firm": f, "first_seen": first[f].isoformat(), "recalls": stats[f][0], "class_i": stats[f][1]} for f in ranked]}
+
+
+def firm_theme_focus(records: list[dict], min_recalls: int = 5, n: int = 5) -> list[dict]:
+    """For firms with at least `min_recalls` recalls: the reason theme they recall
+    for most often and how much of their recalls it covers. A high share means
+    repeated recalls for the same kind of problem. Themes come from the same
+    keyword heuristic as reason_theme, so this is a triage view, not an FDA
+    finding and not a judgment about the firm. Ties break by theme name. Sorted
+    by share, then recalls, then firm; top `n`."""
+    per: dict[str, dict[str, int]] = {}
+    for rec in records:
+        firm = (rec.get("recalling_firm") or "").strip()
+        if not firm:
+            continue
+        t = reason_theme(rec.get("reason_for_recall") or "")
+        d = per.setdefault(firm, {})
+        d[t] = d.get(t, 0) + 1
+    out = []
+    for firm, themes in per.items():
+        total = sum(themes.values())
+        if total < min_recalls:
+            continue
+        theme, k = sorted(themes.items(), key=lambda kv: (-kv[1], kv[0]))[0]
+        out.append({"firm": firm, "recalls": total, "top_theme": theme, "theme_recalls": k, "share": round(k / total, 4)})
+    return sorted(out, key=lambda r: (-r["share"], -r["recalls"], r["firm"]))[:n]
