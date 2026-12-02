@@ -184,11 +184,27 @@ def top_firms(rows: list[dict], n: int = 5, min_recalls: int = 1) -> dict:
                     for k, v in ranked]}
 
 
+def archive_coverage(rows: list[dict]) -> dict:
+    """What period the local archive covers: first and last report date, number
+    of distinct report dates and rows. Every query here describes this sample
+    only, which began when tracking started and is not the full FDA database.
+    Counts of rows per date, week or month can reflect how and when records
+    were collected as much as real recall activity."""
+    dates = sorted({(r.get("report_date") or "").strip() for r in rows if len((r.get("report_date") or "").strip()) == 8})
+    return {"first_report_date": dates[0] if dates else None, "last_report_date": dates[-1] if dates else None,
+            "report_dates": len(dates), "rows": len(rows),
+            "limitation": "limited sample: this archive covers only the period shown, not the full FDA record; "
+                          "with few report dates, patterns may reflect collection and posting timing, "
+                          "so none of these outputs establish real surges, trends or FDA posting practice"}
+
+
 def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
     """How recalls arrive by report_date: number of report dates, median and
     largest batch, the share of all recalls in the largest `top` dates, and the
-    batch dates themselves. FDA posts enforcement reports in weekly batches, so
-    per-day or per-week counts mostly measure posting, not recall events. Rows
+    batch dates themselves. The archive's few report dates show concentration
+    in this sample; on their own they do not establish FDA posting behavior, so
+    per-day or per-week counts may reflect posting or collection timing as much
+    as recall events. Rows
     without a parseable report_date are skipped and counted."""
     import statistics
     from collections import Counter
@@ -226,15 +242,17 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     rows = load_archive(archive or DEFAULT_ARCHIVE)
     if args.cmd == "themefocus":
         print(json.dumps({"firms": firm_theme_focus(rows, args.min), "note": "themes are a keyword heuristic, not an FDA "
-                          "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior"}, indent=2))
+                          "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "batches":
         result = posting_batches(rows, args.top)
         if result is None:
             print("no dated recalls in the archive")
             return 1
-        print(json.dumps({**result, "note": "descriptive; FDA posts enforcement reports in batches, so a large batch is "
-                          "a posting event and not evidence of a surge in recalls"}, indent=2))
+        print(json.dumps({**result, "note": "descriptive; recalls in this archive are concentrated on few report dates, which may reflect "
+                          "posting or collection timing (not confirmed here), so a large batch is not evidence of a surge in recalls",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "newfirms":
         print(json.dumps({**new_firms(rows, args.days), "note": "new to this archive, which only covers the period tracked; "
@@ -242,7 +260,8 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         return 0
     if args.cmd == "unusualweeks":
         print(json.dumps({**unusual_weeks(rows), "note": "heuristic band (median +/- 2*sqrt(median)); "
-                          "report-date counts reflect FDA posting batches, so flags are prompts to look, not findings"}, indent=2))
+                          "report-date counts may reflect posting or collection timing, so flags are prompts to look, not findings",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "topfirms":
         print(json.dumps(top_firms(rows, args.n), indent=2))
@@ -252,7 +271,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         if result is None:
             print("need two months (YYYY-MM) that both have recalls in the archive")
             return 1
-        print(json.dumps(result, indent=2))
+        print(json.dumps({**result, "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "classi":
         result = class_i_recent(rows, args.days)

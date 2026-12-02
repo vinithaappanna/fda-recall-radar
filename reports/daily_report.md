@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-02 to 2026-12-02 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-02 15:03 UTC.
+Window: 2026-11-02 to 2026-12-02 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-02 15:07 UTC.
 
 **379 recalls** across 4 active days.
 
@@ -50,7 +50,7 @@ Firms with the highest Class I share (3+ recalls in the window; small counts are
 | Oliva on Main | 3 | 3 | 100.0% |
 | Cardinal Health 200, LLC | 31 | 13 | 41.9% |
 
-Publication rhythm: recalls in the window carry 4 distinct report dates, median gap 7 days. openFDA publishes in batches. Longest gaps:
+Publication rhythm: recalls in the window carry 4 distinct report dates, median gap 7 days. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice). Longest gaps:
 
 | From | To | Days |
 | --- | --- | ---: |
@@ -144,7 +144,7 @@ Firms recurring across report months in the archive: 14 of 200 firms appear in t
 
 ## Report date by weekday
 
-openFDA publishes in batches, so a concentration on one weekday describes publication timing, not when recalls happen. Current window only.
+records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, not when recalls happen. Current window only.
 
 | Weekday | Recalls | Share |
 | --- | ---: | ---: |
@@ -314,7 +314,7 @@ Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report mo
 
 ## Class I share by month
 
-Share of recalls classed as Class I (most serious) by report month. Recent months can be partial because openFDA publishes in batches.
+Share of recalls classed as Class I (most serious) by report month. Recent months can be partial because records in this limited sample appear to arrive in batches (not confirmed as openFDA practice).
 
 | Month | Recalls | Class I | Share |
 | --- | ---: | ---: | ---: |

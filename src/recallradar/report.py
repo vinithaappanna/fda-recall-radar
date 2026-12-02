@@ -125,7 +125,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {f['firm']} | {f['recalls']} | {f['class_i']} | {f['class_i_share']:.1%} |")
     if date_gaps and date_gaps.get("report_dates", 0) > 1:
         lines += ["", f"Publication rhythm: recalls in the window carry {date_gaps['report_dates']} distinct report dates, "
-                  f"median gap {date_gaps['median_gap_days']:g} days. openFDA publishes in batches. Longest gaps:", "",
+                  f"median gap {date_gaps['median_gap_days']:g} days. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice). Longest gaps:", "",
                   "| From | To | Days |", "| --- | --- | ---: |"]
         for g in date_gaps["longest"]:
             lines.append(f"| {g['from']} | {g['to']} | {g['days']} |")
@@ -185,7 +185,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {r['firm']} | {r['months']} | {r['recalls']} |")
     if weekday_counts and any(w["recalls"] for w in weekday_counts):
         lines += ["", "## Report date by weekday", "",
-                  "openFDA publishes in batches, so a concentration on one weekday describes publication timing, "
+                  "records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, "
                   "not when recalls happen. Current window only.", "",
                   "| Weekday | Recalls | Share |", "| --- | ---: | ---: |"]
         for w in weekday_counts:
@@ -286,7 +286,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
     if class_one_months:
         lines += ["", "## Class I share by month", "",
                   "Share of recalls classed as Class I (most serious) by report month. "
-                  "Recent months can be partial because openFDA publishes in batches.", "",
+                  "Recent months can be partial because records in this limited sample appear to arrive in batches (not confirmed as openFDA practice).", "",
                   "| Month | Recalls | Class I | Share |", "| --- | ---: | ---: | ---: |"]
         for m in class_one_months:
             lines.append(f"| {m['month']} | {m['recalls']} | {m['class_i']} | {m['share']:.0%} |")

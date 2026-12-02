@@ -490,7 +490,7 @@ def class_mix_by_firm(records: list[dict], min_recalls: int = 3, n: int = 5) -> 
 def report_date_gaps(records: list[dict], n: int = 3) -> dict:
     """Publication rhythm from distinct report dates: how many distinct dates,
     the longest gaps between consecutive dates (days, with the dates either
-    side) and the median gap. openFDA publishes in batches, so long gaps are
+    side) and the median gap. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so long gaps are
     expected; this shows how lumpy the feed is. Unparseable dates skipped."""
     days = set()
     for rec in records:
@@ -513,7 +513,7 @@ def report_date_gaps(records: list[dict], n: int = 3) -> dict:
 def lag_by_report_month(records: list[dict], min_recalls: int = 10) -> list[dict]:
     """Median reporting lag (days from initiation to enforcement report) per
     report month, oldest first. Months with fewer than min_recalls usable
-    lags are skipped. openFDA publishes in batches, so a month's lag mostly
+    lags are skipped. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a month's lag mostly
     reflects what was published when; informational only."""
     by_month: dict[str, list[int]] = {}
     for rec in records:
@@ -717,7 +717,7 @@ def ongoing_share_with_interval(records: list[dict], min_recalls: int = 10) -> l
 
 def report_weekday_counts(records: list[dict]) -> list[dict]:
     """Recalls per weekday of report_date (Monday first, all seven days listed,
-    unparseable dates skipped). openFDA publishes in batches, so a concentration
+    unparseable dates skipped). records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration
     on one weekday is a publication pattern, not when recalls happen."""
     names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     counts = [0] * 7

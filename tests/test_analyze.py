@@ -734,7 +734,7 @@ def test_report_weekday_counts_lists_all_days_and_skips_bad_dates():
     assert got["Wednesday"] == (3, 0.75) and got["Monday"] == (1, 0.25) and got["Friday"] == (0, 0.0)
     assert all(w["share"] == 0.0 for w in analyze.report_weekday_counts([]))
     md = report.render_markdown(analyze.summarize(recs[:4]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), weekday_counts=out)
-    assert "| Wednesday | 3 | 75.0% |" in md and "publication timing" in md
+    assert "| Wednesday | 3 | 75.0% |" in md and "publication or collection timing" in md
 
 
 def test_multi_record_events_groups_exact_text_and_reports_share():

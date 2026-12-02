@@ -177,4 +177,19 @@ def test_batches_cli_prints_posting_caveat(tmp_path, capsys):
     a = tmp_path / "a.csv"
     a.write_text("recall_number,report_date\nD-1,20261028\nD-2,20261028\n")
     assert main(["batches"], archive=a) == 0
-    assert "posting event" in capsys.readouterr().out
+    out = json.loads(capsys.readouterr().out)
+    assert "not evidence of a surge" in out["note"] and "not confirmed" in out["note"]
+    assert out["coverage"]["report_dates"] == 1 and "limited sample" in out["coverage"]["limitation"]
+
+
+def test_unusualweeks_themefocus_compare_carry_coverage_limitations(tmp_path, capsys):
+    rows = ["recall_number,report_date,classification,reason_for_recall,recalling_firm"]
+    rows += [f"D-{i},2026{m}{d},Class II,CGMP Deviations,Firm {i % 3}" for i, (m, d) in enumerate(
+        [("10", "07"), ("10", "14"), ("11", "04"), ("11", "11")] * 3)]
+    a = tmp_path / "a.csv"
+    a.write_text("\n".join(rows) + "\n")
+    for argv in (["unusualweeks"], ["themefocus", "--min", "1"], ["compare", "2026-10", "2026-11"], ["batches"]):
+        assert cli.main(argv, archive=a) == 0
+        out = json.loads(capsys.readouterr().out)
+        assert out["coverage"]["first_report_date"] == "20261007" and out["coverage"]["report_dates"] == 4
+        assert "does not" not in out["coverage"]["limitation"] and "limited sample" in out["coverage"]["limitation"]
