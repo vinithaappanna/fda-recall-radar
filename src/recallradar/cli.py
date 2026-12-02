@@ -184,6 +184,32 @@ def top_firms(rows: list[dict], n: int = 5, min_recalls: int = 1) -> dict:
                     for k, v in ranked]}
 
 
+def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
+    """How recalls arrive by report_date: number of report dates, median and
+    largest batch, the share of all recalls in the largest `top` dates, and the
+    batch dates themselves. FDA posts enforcement reports in weekly batches, so
+    per-day or per-week counts mostly measure posting, not recall events. Rows
+    without a parseable report_date are skipped and counted."""
+    import statistics
+    from collections import Counter
+    counts: Counter = Counter()
+    skipped = 0
+    for r in rows:
+        d = (r.get("report_date") or "").strip()
+        if len(d) == 8 and d.isdigit():
+            counts[d] += 1
+        else:
+            skipped += 1
+    if not counts:
+        return None
+    total = sum(counts.values())
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:max(top, 0)]
+    return {"report_dates": len(counts), "recalls": total, "skipped_no_date": skipped,
+            "median_batch": statistics.median(counts.values()), "largest_batch": ranked[0][1] if ranked else 0,
+            "top_share": round(sum(n for _, n in ranked) / total, 4),
+            "top": [{"report_date": d, "recalls": n} for d, n in ranked]}
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -192,6 +218,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
     sub.add_parser("unusualweeks")
+    pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
     sub.add_parser("newfirms").add_argument("--days", type=int, default=30)
     sub.add_parser("classi").add_argument("--days", type=int, default=30)
@@ -200,6 +227,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     if args.cmd == "themefocus":
         print(json.dumps({"firms": firm_theme_focus(rows, args.min), "note": "themes are a keyword heuristic, not an FDA "
                           "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior"}, indent=2))
+        return 0
+    if args.cmd == "batches":
+        result = posting_batches(rows, args.top)
+        if result is None:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "descriptive; FDA posts enforcement reports in batches, so a large batch is "
+                          "a posting event and not evidence of a surge in recalls"}, indent=2))
         return 0
     if args.cmd == "newfirms":
         print(json.dumps({**new_firms(rows, args.days), "note": "new to this archive, which only covers the period tracked; "

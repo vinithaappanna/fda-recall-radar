@@ -35,7 +35,7 @@ reports/            generated daily report and chart
 pip install -r requirements.txt
 python scripts/daily_update.py   # fetch, archive, regenerate report
 python scripts/query.py month 2026-11      # one report month at a glance
-python scripts/query.py firm "par health"   # read-only archive lookups: recall, firm, theme, month, ptype (product type), classi (recent Class I), compare (month vs month), topfirms, themefocus (repeat reason themes), newfirms (firms first seen recently), unusualweeks (weeks outside a rough median band)
+python scripts/query.py firm "par health"   # read-only archive lookups: recall, firm, theme, month, ptype (product type), classi (recent Class I), compare (month vs month), topfirms, themefocus (repeat reason themes), newfirms (firms first seen recently), unusualweeks (weeks outside a rough median band), batches (how recalls cluster on report dates)
 python -m pytest                 # run the test suite
 ```
 

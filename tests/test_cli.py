@@ -160,3 +160,21 @@ def test_topfirms_command_and_empty(tmp_path, capsys):
     assert cli.main(["topfirms", "--n", "2"], archive=archive(tmp_path)) == 0
     assert '"firms": 4' in capsys.readouterr().out   # two Par Health spellings stay separate
     assert cli.top_firms([]) == {"firms": 0, "recalls": 0, "top": []}
+
+
+def test_posting_batches_counts_report_dates_and_skips_bad_dates():
+    from recallradar.cli import posting_batches
+    rows = [{"report_date": "20261028"}] * 3 + [{"report_date": "20261104"}] + [{"report_date": ""}, {}]
+    out = posting_batches(rows, top=1)
+    assert out["report_dates"] == 2 and out["recalls"] == 4 and out["skipped_no_date"] == 2
+    assert out["median_batch"] == 2.0 and out["largest_batch"] == 3 and out["top_share"] == 0.75
+    assert out["top"] == [{"report_date": "20261028", "recalls": 3}]
+    assert posting_batches([{"report_date": "bad"}]) is None
+
+
+def test_batches_cli_prints_posting_caveat(tmp_path, capsys):
+    from recallradar.cli import main
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date\nD-1,20261028\nD-2,20261028\n")
+    assert main(["batches"], archive=a) == 0
+    assert "posting event" in capsys.readouterr().out
