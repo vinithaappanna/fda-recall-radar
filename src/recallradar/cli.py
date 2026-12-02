@@ -198,6 +198,23 @@ def archive_coverage(rows: list[dict]) -> dict:
                           "so none of these outputs establish real surges, trends or FDA posting practice"}
 
 
+def coverage_detail(rows: list[dict], today: dt.date | None = None) -> dict:
+    """archive_coverage plus what a reader needs to judge freshness: the weekday
+    of each report date, the gaps in days between consecutive report dates, and
+    how many days old the newest report date is (against `today`, default the
+    current date). Gaps and weekdays are descriptive of this archive's collection
+    and say nothing certain about how FDA publishes."""
+    base = archive_coverage(rows)
+    if not base["report_dates"]:
+        return base
+    ds = sorted({(r.get("report_date") or "").strip() for r in rows if len((r.get("report_date") or "").strip()) == 8})
+    parsed = [parse_report_date(d) for d in ds]
+    return {**base,
+            "weekdays": sorted({d.strftime("%A") for d in parsed}),
+            "gaps_days": [(b - a).days for a, b in zip(parsed, parsed[1:])],
+            "newest_report_date_age_days": ((today or dt.date.today()) - parsed[-1]).days}
+
+
 def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
     """How recalls arrive by report_date: number of report dates, median and
     largest batch, the share of all recalls in the largest `top` dates, and the
@@ -234,6 +251,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
     sub.add_parser("unusualweeks")
+    sub.add_parser("coverage")
     pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
     sub.add_parser("newfirms").add_argument("--days", type=int, default=30)
@@ -244,6 +262,9 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         print(json.dumps({"firms": firm_theme_focus(rows, args.min), "note": "themes are a keyword heuristic, not an FDA "
                           "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior",
                           "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "coverage":
+        print(json.dumps(coverage_detail(rows), indent=2))
         return 0
     if args.cmd == "batches":
         result = posting_batches(rows, args.top)

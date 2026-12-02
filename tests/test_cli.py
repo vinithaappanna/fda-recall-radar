@@ -193,3 +193,19 @@ def test_unusualweeks_themefocus_compare_carry_coverage_limitations(tmp_path, ca
         out = json.loads(capsys.readouterr().out)
         assert out["coverage"]["first_report_date"] == "20261007" and out["coverage"]["report_dates"] == 4
         assert "does not" not in out["coverage"]["limitation"] and "limited sample" in out["coverage"]["limitation"]
+
+
+def test_coverage_detail_reports_weekdays_gaps_and_age():
+    rows = [{"report_date": "20261028"}, {"report_date": "20261104"}, {"report_date": "20261118"}, {"report_date": "x"}]
+    out = cli.coverage_detail(rows, today=__import__("datetime").date(2026, 11, 25))
+    assert out["first_report_date"] == "20261028" and out["last_report_date"] == "20261118"
+    assert out["report_dates"] == 3 and out["weekdays"] == ["Wednesday"] and out["gaps_days"] == [7, 14]
+    assert out["newest_report_date_age_days"] == 7 and "limited sample" in out["limitation"]
+    assert cli.coverage_detail([], today=__import__("datetime").date(2026, 1, 1))["report_dates"] == 0
+
+
+def test_coverage_cli_prints_json(tmp_path, capsys):
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date\nD-1,20261028\n")
+    assert cli.main(["coverage"], archive=a) == 0
+    assert json.loads(capsys.readouterr().out)["report_dates"] == 1
