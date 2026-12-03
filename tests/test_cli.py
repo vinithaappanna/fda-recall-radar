@@ -209,3 +209,26 @@ def test_coverage_cli_prints_json(tmp_path, capsys):
     a.write_text("recall_number,report_date\nD-1,20261028\n")
     assert cli.main(["coverage"], archive=a) == 0
     assert json.loads(capsys.readouterr().out)["report_dates"] == 1
+
+
+def test_recall_id_check_flags_format_year_and_mixed_letters():
+    rows = [{"recall_number": "D-0001-2027", "report_date": "20261028", "product_type": "Drugs"},
+            {"recall_number": "D-0002-2027", "report_date": "20261104", "product_type": "Drugs"},
+            {"recall_number": "D-0003-2026", "report_date": "20261104", "product_type": "Drugs"},   # year mismatch
+            {"recall_number": "Z-0004-2026", "report_date": "20260915", "product_type": "Devices"},  # Sept: same year
+            {"recall_number": "D-0005-2027", "report_date": "20261104", "product_type": "Devices"},  # letter D now mixed
+            {"recall_number": "bad", "report_date": "20261104"}, {"report_date": "20261104"}]
+    out = cli.recall_id_check(rows)
+    assert out["bad_format"] == 2 and out["bad_format_examples"] == ["bad", "(blank)"]
+    assert out["year_suffix_matches_report_year_oct_rolled"] == 4 and out["year_mismatch_examples"] == ["D-0003-2026"]
+    assert out["prefix_to_product_type"]["D"] == {"Devices": 1, "Drugs": 3}
+    assert out["letters_with_mixed_product_types"] == ["D"] and "hypothesis" in out["note"]
+
+
+def test_idcheck_cli_exit_status(tmp_path, capsys):
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date,product_type\nD-1-2027,20261028,Drugs\n")
+    assert cli.main(["idcheck"], archive=a) == 0
+    assert json.loads(capsys.readouterr().out)["year_suffix_mismatch"] == 0
+    a.write_text("recall_number,report_date,product_type\nbad,20261028,Drugs\n")
+    assert cli.main(["idcheck"], archive=a) == 1

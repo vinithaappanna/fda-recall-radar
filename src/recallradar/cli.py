@@ -215,6 +215,40 @@ def coverage_detail(rows: list[dict], today: dt.date | None = None) -> dict:
             "newest_report_date_age_days": ((today or dt.date.today()) - parsed[-1]).days}
 
 
+def recall_id_check(rows: list[dict], examples: int = 3) -> dict:
+    """Empirical consistency of recall numbers (letter-digits-year) with other
+    fields, as a data-quality screen: how many match the pattern, how many have a
+    year suffix equal to the year of the report date with October rolled forward
+    (a guess at a fiscal-year convention, checked here against the data and not
+    taken from FDA documentation), and whether each prefix letter maps to one
+    product type in this archive. Mismatches are listed as examples; a mismatch
+    is a prompt to look at the record, not proof it is wrong."""
+    import re
+    pat = re.compile(r"^([A-Z])-(\d+)-(\d{4})$")
+    bad_format, year_ok, year_bad, letters = [], 0, [], {}
+    for r in rows:
+        num = (r.get("recall_number") or "").strip()
+        m = pat.match(num)
+        if not m:
+            bad_format.append(num or "(blank)")
+            continue
+        letters.setdefault(m.group(1), {}).setdefault((r.get("product_type") or "").strip() or "(blank)", 0)
+        letters[m.group(1)][(r.get("product_type") or "").strip() or "(blank)"] += 1
+        d = (r.get("report_date") or "").strip()
+        if len(d) == 8 and d.isdigit():
+            fy = int(d[:4]) + (1 if int(d[4:6]) >= 10 else 0)
+            if int(m.group(3)) == fy:
+                year_ok += 1
+            else:
+                year_bad.append(num)
+    return {"rows": len(rows), "bad_format": len(bad_format), "bad_format_examples": bad_format[:examples],
+            "year_suffix_matches_report_year_oct_rolled": year_ok, "year_suffix_mismatch": len(year_bad),
+            "year_mismatch_examples": year_bad[:examples],
+            "prefix_to_product_type": {k: dict(sorted(v.items())) for k, v in sorted(letters.items())},
+            "letters_with_mixed_product_types": sorted(k for k, v in letters.items() if len(v) > 1),
+            "note": "empirical screen on a limited sample; the year rule is a hypothesis checked against these rows, not an FDA definition"}
+
+
 def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
     """How recalls arrive by report_date: number of report dates, median and
     largest batch, the share of all recalls in the largest `top` dates, and the
@@ -252,6 +286,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
+    sub.add_parser("idcheck")
     pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
     sub.add_parser("newfirms").add_argument("--days", type=int, default=30)
@@ -263,6 +298,10 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
                           "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
+    if args.cmd == "idcheck":
+        out = recall_id_check(rows)
+        print(json.dumps({**out, "coverage": archive_coverage(rows)}, indent=2))
+        return 0 if not (out["bad_format"] or out["letters_with_mixed_product_types"]) else 1
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))
         return 0
