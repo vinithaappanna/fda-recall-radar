@@ -215,6 +215,31 @@ def coverage_detail(rows: list[dict], today: dt.date | None = None) -> dict:
             "newest_report_date_age_days": ((today or dt.date.today()) - parsed[-1]).days}
 
 
+def reason_search(rows: list[dict], keyword: str, top: int = 3) -> dict | None:
+    """Case-insensitive keyword search over reason_for_recall: matches, share of
+    the archive, counts by classification and product type, the firms with the
+    most matches and example recall numbers. A plain substring match, so
+    "listeria" also finds longer words and misses misspellings and synonyms.
+    Matching records are not a count of events (one event can have many
+    records). Returns None for a blank keyword."""
+    kw = (keyword or "").strip().lower()
+    if not kw:
+        return None
+    hits = [r for r in rows if kw in (r.get("reason_for_recall") or "").lower()]
+    def tally(field):
+        out: dict[str, int] = {}
+        for r in hits:
+            k = (r.get(field) or "").strip() or "(blank)"
+            out[k] = out.get(k, 0) + 1
+        return dict(sorted(out.items(), key=lambda kv: (-kv[1], kv[0])))
+    firms = list(tally("recalling_firm").items())[:max(top, 0)]
+    return {"keyword": kw, "matches": len(hits), "archive_rows": len(rows),
+            "share": round(len(hits) / len(rows), 4) if rows else 0.0,
+            "by_classification": tally("classification"), "by_product_type": tally("product_type"),
+            "top_firms": [{"firm": f, "matches": n} for f, n in firms],
+            "examples": sorted(r.get("recall_number") or "" for r in hits)[:top]}
+
+
 def recall_id_check(rows: list[dict], examples: int = 3) -> dict:
     """Empirical consistency of recall numbers (letter-digits-year) with other
     fields, as a data-quality screen: how many match the pattern, how many have a
@@ -287,6 +312,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("idcheck")
+    sub.add_parser("reasonsearch").add_argument("keyword")
     pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
     sub.add_parser("newfirms").add_argument("--days", type=int, default=30)
@@ -297,6 +323,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         print(json.dumps({"firms": firm_theme_focus(rows, args.min), "note": "themes are a keyword heuristic, not an FDA "
                           "taxonomy; a high share is a triage prompt and no judgment about the firm; many records can come from one recall event, so counts can overstate repeat behavior",
                           "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "reasonsearch":
+        result = reason_search(rows, args.keyword)
+        if result is None:
+            print("need a non-blank keyword")
+            return 1
+        print(json.dumps({**result, "note": "substring match on the recall reason text; records are not events, and the "
+                          "archive is a limited sample", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "idcheck":
         out = recall_id_check(rows)

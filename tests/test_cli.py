@@ -232,3 +232,24 @@ def test_idcheck_cli_exit_status(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["year_suffix_mismatch"] == 0
     a.write_text("recall_number,report_date,product_type\nbad,20261028,Drugs\n")
     assert cli.main(["idcheck"], archive=a) == 1
+
+
+def test_reason_search_counts_by_class_product_and_firm():
+    rows = [{"recall_number": "D-3", "classification": "Class I", "product_type": "Drugs", "recalling_firm": "A", "reason_for_recall": "Particulate matter in vial"},
+            {"recall_number": "D-1", "classification": "Class II", "product_type": "Drugs", "recalling_firm": "A", "reason_for_recall": "PARTICULATE found"},
+            {"recall_number": "H-2", "classification": "Class II", "product_type": "Food", "recalling_firm": "B", "reason_for_recall": "Undeclared milk"},
+            {"recall_number": "Z-9", "reason_for_recall": None}]
+    out = cli.reason_search(rows, " Particulate ")
+    assert out["keyword"] == "particulate" and out["matches"] == 2 and out["share"] == 0.5
+    assert out["by_classification"] == {"Class I": 1, "Class II": 1} and out["by_product_type"] == {"Drugs": 2}
+    assert out["top_firms"] == [{"firm": "A", "matches": 2}] and out["examples"] == ["D-1", "D-3"]
+    assert cli.reason_search(rows, "zzz")["matches"] == 0 and cli.reason_search(rows, "  ") is None
+    assert cli.reason_search([], "x")["share"] == 0.0
+
+
+def test_reasonsearch_cli(tmp_path, capsys):
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date,reason_for_recall\nD-1,20261028,Listeria found\n")
+    assert cli.main(["reasonsearch", "listeria"], archive=a) == 0
+    assert json.loads(capsys.readouterr().out)["matches"] == 1
+    assert cli.main(["reasonsearch", " "], archive=a) == 1
