@@ -253,3 +253,21 @@ def test_reasonsearch_cli(tmp_path, capsys):
     assert cli.main(["reasonsearch", "listeria"], archive=a) == 0
     assert json.loads(capsys.readouterr().out)["matches"] == 1
     assert cli.main(["reasonsearch", " "], archive=a) == 1
+
+
+def test_firm_name_variants_groups_exact_normalization_only():
+    rows = [{"recalling_firm": n} for n in ["Acme Inc.", "ACME, INC", "Acme Inc.", "Acme Labs", "Zed LLC", ""]]
+    out = cli.firm_name_variants(rows)
+    assert out["distinct_names"] == 4 and out["distinct_after_normalizing"] == 3   # Acme Inc., ACME INC, Acme Labs, Zed LLC; blank skipped
+    assert out["groups_with_variants"] == 1
+    g = out["groups"][0]
+    assert g["normalized"] == "acme" and g["recalls"] == 3 and g["spellings"] == {"ACME, INC": 1, "Acme Inc.": 2}
+    assert cli.firm_name_variants([]) == {"distinct_names": 0, "distinct_after_normalizing": 0, "groups_with_variants": 0, "groups": []}
+
+
+def test_firmvariants_cli_and_real_archive_runs(tmp_path, capsys):
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date,recalling_firm\nD-1,20261028,Acme Inc\nD-2,20261028,ACME LLC\n")
+    assert cli.main(["firmvariants"], archive=a) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["groups_with_variants"] == 1 and "cannot tell" in out["note"]

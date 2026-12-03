@@ -10,6 +10,7 @@
   python scripts/query.py themefocus --min 5      # firms recalling repeatedly for the same kind of reason
   python scripts/query.py newfirms --days 30     # firms first seen in the archive recently
   python scripts/query.py unusualweeks            # weeks outside a rough median band (screening only)
+  python scripts/query.py firmvariants           # firm names that differ only by case, punctuation or legal suffix
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -34,6 +35,33 @@ def load_archive(path) -> list[dict]:
         return []
     with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+_SUFFIXES = {"inc", "incorporated", "llc", "ltd", "limited", "co", "corp", "corporation", "company", "pvt", "private", "plc", "lp", "llp", "gmbh", "sa", "the"}
+
+
+def _firm_key(name: str) -> str:
+    import re
+    words = [w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split() if w not in _SUFFIXES]
+    return " ".join(words)
+
+
+def firm_name_variants(rows: list[dict]) -> dict:
+    """Firm names that differ only by case, punctuation or a legal suffix (Inc, LLC, Ltd...)
+    and would be counted as separate firms by topfirms. Exact normalization only: no fuzzy
+    matching, so related names that are spelled differently stay separate."""
+    groups: dict[str, dict[str, int]] = {}
+    for r in rows:
+        name = (r.get("recalling_firm") or "").strip()
+        k = _firm_key(name)
+        if k:
+            groups.setdefault(k, {})
+            groups[k][name] = groups[k].get(name, 0) + 1
+    multi = [{"normalized": k, "spellings": dict(sorted(v.items())), "recalls": sum(v.values())}
+             for k, v in groups.items() if len(v) > 1]
+    multi.sort(key=lambda g: (-g["recalls"], g["normalized"]))
+    return {"distinct_names": sum(len(v) for v in groups.values()), "distinct_after_normalizing": len(groups),
+            "groups_with_variants": len(multi), "groups": multi[:10]}
 
 
 def find_recall(rows: list[dict], number: str) -> dict | None:
@@ -312,6 +340,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("idcheck")
+    sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
     pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
@@ -331,6 +360,11 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "substring match on the recall reason text; records are not events, and the "
                           "archive is a limited sample", "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "firmvariants":
+        print(json.dumps({**firm_name_variants(rows), "note": "exact normalization only (case, punctuation, legal suffixes such as Inc or LLC); "
+                          "it cannot tell whether differently spelled names are the same company, so topfirms counts may still split or merge firms",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "idcheck":
         out = recall_id_check(rows)
