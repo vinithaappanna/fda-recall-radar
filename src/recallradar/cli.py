@@ -334,22 +334,34 @@ def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
             "top": [{"report_date": d, "recalls": n} for d, n in ranked]}
 
 
+def _positive_int(text: str) -> int:
+    """argparse type: a whole number >= 1. A zero or negative --n/--top/--min/--days used to return an
+    empty or meaningless result without saying why."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a whole number") from None
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be 1 or more, got {value}")
+    return value
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("recall", "firm", "theme", "month", "ptype"):
         sub.add_parser(name).add_argument("key")
     cmp_ = sub.add_parser("compare"); cmp_.add_argument("month_a"); cmp_.add_argument("month_b")
-    tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=int, default=5)
+    tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
-    pb = sub.add_parser("batches"); pb.add_argument("--top", type=int, default=5)
-    tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=int, default=5)
-    sub.add_parser("newfirms").add_argument("--days", type=int, default=30)
-    sub.add_parser("classi").add_argument("--days", type=int, default=30)
+    pb = sub.add_parser("batches"); pb.add_argument("--top", type=_positive_int, default=5)
+    tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=_positive_int, default=5)
+    sub.add_parser("newfirms").add_argument("--days", type=_positive_int, default=30)
+    sub.add_parser("classi").add_argument("--days", type=_positive_int, default=30)
     args = ap.parse_args(argv)
     rows = load_archive(archive or DEFAULT_ARCHIVE)
     if args.cmd == "themefocus":

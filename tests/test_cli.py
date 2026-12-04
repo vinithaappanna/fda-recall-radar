@@ -309,3 +309,17 @@ def test_every_command_survives_empty_and_single_recall_archives(tmp_path, capsy
             except SystemExit as e:
                 raise AssertionError(f"{c} exited {e.code} on {arch.name}")
             assert capsys.readouterr().out.strip(), f"{c} printed nothing on {arch.name} (rc {rc})"
+
+
+import pytest as _pytest
+
+
+@_pytest.mark.parametrize("argv", [["topfirms", "--n=0"], ["topfirms", "--n=-3"], ["batches", "--top=0"],
+                                   ["themefocus", "--min=-1"], ["newfirms", "--days=0"], ["classi", "--days=-1"],
+                                   ["classi", "--days=abc"]])
+def test_count_and_window_options_reject_zero_negative_and_non_numbers(argv, capsys):
+    """Regression: these used to run and print an empty or meaningless result with exit 0."""
+    with _pytest.raises(SystemExit) as e:
+        cli.main(argv)
+    assert e.value.code == 2
+    assert "usage" in capsys.readouterr().err
