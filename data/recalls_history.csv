@@ -396,7 +396,7 @@ D-0165-2027,20261111,20261020,Class II,Drugs,Hikma Pharmaceuticals USA INC.,CGMP
 D-0118-2027,20261111,20261019,Class II,Drugs,Victory Medical Center Pharmacy,Lack of Processing Controls,Ongoing,drug
 D-0139-2027,20261111,20261019,Class II,Drugs,Victory Medical Center Pharmacy,Lack of Processing Controls,Ongoing,drug
 D-0136-2027,20261111,20261019,Class II,Drugs,Victory Medical Center Pharmacy,Lack of Processing Controls,Ongoing,drug
-H-0197-2027,20261111,20261014,Class I,Food,"Family Farmstead Dairy, LLC",Potential contamination with E. coli (pathogenic non-O157 STEC).,Completed,food
+H-0197-2027,20261111,20261014,Class I,Food,"Family Farmstead Dairy, LLC",Potential contamination with E. coli (pathogenic non-O157 STEC).,Terminated,food
 H-0192-2027,20261111,20261006,Class I,Food,Krasnyi Oktyabr Inc,Contaminated with Listeria monocytogenes,Ongoing,food
 H-0191-2027,20261111,20261006,Class I,Food,Krasnyi Oktyabr Inc,Contaminated with Listeria monocytogenes,Ongoing,food
 H-0189-2027,20261111,20260824,Class II,Food,Crystal Temptations,"Product packaging mix-up.  Product containing whey (milk), were distributed in packaging that did not reveal the presence of milk.",Ongoing,food
@@ -487,7 +487,7 @@ H-0198-2027,20261118,20261026,Class I,Food,"D & M Smoked Fish, Inc.",May be cont
 H-0229-2027,20261118,20261106,Class I,Food,Fresh & Ready Foods LLC,Possible Listeria monocytogenes contamination.,Ongoing,food
 H-0207-2027,20261118,20261013,Class II,Food,"Snack Right Super Foods, Inc.",Products may contain elevated levels of thallium,Ongoing,food
 H-0227-2027,20261111,20261023,Class II,Food,"Sunny Sky Products, LLC","Sunny Sky Products has identified that analytical results for certain lots of 7-Eleven Horchata may not conform to established product requirements. Specifically, finished-product water activity results were identified to be slightly above the established specification.",Ongoing,food
-H-0199-2027,20261118,20260823,Class I,Food,Francisco Family Foods,Potential E. coli and Salmonella contamination,Completed,food
+H-0199-2027,20261118,20260823,Class I,Food,Francisco Family Foods,Potential E. coli and Salmonella contamination,Terminated,food
 Z-0443-2027,20261118,20261016,Class II,Devices,IMRIS Imaging Inc,Operating suite contains TruSystem Surgical Tables which are being recalled by Baxter.,Ongoing,device
 Z-0409-2027,20261118,20261008,Class I,Devices,"3B Medical, Inc.",The configured IPAP value is recorded and transmitted instead of the actual delivered inspiratory pressure when Targeted VT is enabled.,Ongoing,device
 Z-0405-2027,20261118,20260928,Class II,Devices,"Physitemp Instruments, LLC",Temperature monitors and associated probes have not been reviewed for safety and effectiveness for intended use.,Ongoing,device

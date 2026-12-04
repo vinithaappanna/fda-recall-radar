@@ -840,3 +840,16 @@ def test_firm_theme_focus_share_ties_and_minimum():
     assert out[1]["share"] == 0.5 and out[1]["top_theme"] == "Labeling / undeclared allergen"   # tie broken by theme name
     assert analyze.firm_theme_focus(recs, min_recalls=5, n=1)[0]["firm"] == "A"
     assert analyze.firm_theme_focus([]) == []
+
+
+def test_refresh_fields_overwrites_changed_values_and_logs_them():
+    from recallradar.analyze import refresh_fields
+    archived = {"status": "Ongoing", "classification": "Class II", "recall_initiation_date": "20260910"}
+    out = refresh_fields(archived, {"status": "Completed", "classification": "Class II"}, ["status", "classification"])
+    assert out == [{"field": "status", "old": "Ongoing", "new": "Completed"}]
+    assert archived["status"] == "Completed" and archived["classification"] == "Class II"
+    assert refresh_fields(archived, {"status": "Completed"}, ["status"]) == []              # no change, no log
+    assert refresh_fields(archived, {"status": "", "classification": None}, ["status", "classification"]) == []
+    assert archived["status"] == "Completed"                                                 # a blank never erases
+    out = refresh_fields(archived, {"classification": "Class I"}, ["classification"])       # reclassification is logged
+    assert out == [{"field": "classification", "old": "Class II", "new": "Class I"}]

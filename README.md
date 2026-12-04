@@ -56,3 +56,5 @@ learning and portfolio purposes.
 ## Committing
 
 `scripts/safe_commit.sh "message"` runs the test suite and commits only if it passes (fail-closed: a failing test, a collection error or no passing tests blocks the commit). It does not push.
+
+**Status refresh.** FDA changes a recall's status (for example Ongoing to Completed) after it is first reported. Each daily update now refreshes `status` and `classification` on archived recalls that appear again in the 30-day fetch window and logs every change in `data/field_changes.csv` (date seen, recall number, field, old, new). Recalls older than the window are not refetched, so their status can be out of date, and the open-recall views (age, oldest open, ongoing share) describe the archive's last known status, not FDA's current one.

@@ -105,6 +105,21 @@ def backfill_fields(existing: dict, fresh: dict, fields: list[str]) -> bool:
     return changed
 
 
+def refresh_fields(existing: dict, fresh: dict, fields: list[str]) -> list[dict]:
+    """Update archived fields that FDA has since changed (status Ongoing -> Completed, a
+    reclassification). Unlike backfill_fields, a non-blank fresh value replaces a different
+    archived one; a blank fresh value never erases anything. Returns one change record per
+    field changed ({field, old, new}) so every overwrite is logged, not silent."""
+    changes = []
+    for name in fields:
+        new = (fresh.get(name) or "").strip()
+        old = existing.get(name, "")
+        if new and new != old:
+            existing[name] = new
+            changes.append({"field": name, "old": old, "new": new})
+    return changes
+
+
 def reporting_lag_days(records: list[dict]) -> list[int]:
     """Days from recall initiation to the enforcement report, per record.
 

@@ -65,6 +65,7 @@ def main() -> None:
     history = load_history(history_path)
     new = 0
     enriched = 0
+    status_changes: list[dict] = []
     for rec in records:
         key = rec.get("recall_number")
         if not key:
@@ -72,14 +73,26 @@ def main() -> None:
         if key not in history:
             history[key] = {name: rec.get(name, "") for name in FIELDNAMES}
             new += 1
-        elif analyze.backfill_fields(history[key], rec, ["recall_initiation_date"]):
-            enriched += 1
+        else:
+            if analyze.backfill_fields(history[key], rec, ["recall_initiation_date"]):
+                enriched += 1
+            for ch in analyze.refresh_fields(history[key], rec, ["status", "classification"]):
+                status_changes.append({"seen_on": end.isoformat(), "recall_number": key, **ch})
     if enriched:
         print(f"backfilled recall_initiation_date on {enriched} archived recalls")
     with history_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
         writer.writeheader()
         writer.writerows(history.values())
+    if status_changes:
+        log_path = DATA / "field_changes.csv"
+        fresh_log = not log_path.exists()
+        with log_path.open("a", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["seen_on", "recall_number", "field", "old", "new"])
+            if fresh_log:
+                w.writeheader()
+            w.writerows(status_changes)
+        print(f"updated {len(status_changes)} archived fields that FDA changed (status or classification); logged in data/field_changes.csv")
     unkeyed = sum(1 for rec in records if not rec.get("recall_number"))
     if unkeyed:
         print(f"note: {unkeyed} recalls have no recall_number: reported, not archived")
