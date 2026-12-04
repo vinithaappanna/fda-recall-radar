@@ -271,3 +271,41 @@ def test_firmvariants_cli_and_real_archive_runs(tmp_path, capsys):
     assert cli.main(["firmvariants"], archive=a) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["groups_with_variants"] == 1 and "cannot tell" in out["note"]
+
+
+KEYED = {"recall": ["D-1"], "firm": ["acme"], "month": ["2026-10"], "ptype": ["Drugs"], "theme": ["Sterility"],
+         "reasonsearch": ["cgmp"], "compare": ["2026-10", "2026-11"]}
+
+
+def _command_names():
+    import re
+    from pathlib import Path
+    src = Path(cli.__file__).read_text()
+    names = set(re.findall(r'add_parser\("(\w+)"\)', src))
+    for block in re.findall(r'for name in \(([^)]*)\)', src):
+        names |= set(re.findall(r'"(\w+)"', block))
+    return sorted(names)
+
+
+def test_every_command_is_in_the_docstring_and_readme():
+    """Doc-drift guard: a command added to the CLI must be documented."""
+    from pathlib import Path
+    readme = (Path(cli.__file__).resolve().parents[2] / "README.md").read_text()
+    names = _command_names()
+    assert len(names) >= 15
+    assert not [c for c in names if f"query.py {c}" not in cli.__doc__], "missing from cli.py docstring"
+    assert not [c for c in names if c not in readme], "missing from README"
+
+
+def test_every_command_survives_empty_and_single_recall_archives(tmp_path, capsys):
+    head = "recall_number,report_date,recall_initiation_date,classification,product_type,recalling_firm,reason_for_recall,status,source_endpoint\n"
+    empty, one = tmp_path / "e.csv", tmp_path / "o.csv"
+    empty.write_text(head)
+    one.write_text(head + "D-1,20261028,20260910,Class II,Drugs,ACME,CGMP,Ongoing,drug\n")
+    for arch in (empty, one):
+        for c in _command_names():
+            try:
+                rc = cli.main([c] + KEYED.get(c, []), archive=arch)
+            except SystemExit as e:
+                raise AssertionError(f"{c} exited {e.code} on {arch.name}")
+            assert capsys.readouterr().out.strip(), f"{c} printed nothing on {arch.name} (rc {rc})"

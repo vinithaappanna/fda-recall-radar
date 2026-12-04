@@ -11,6 +11,10 @@
   python scripts/query.py newfirms --days 30     # firms first seen in the archive recently
   python scripts/query.py unusualweeks            # weeks outside a rough median band (screening only)
   python scripts/query.py firmvariants           # firm names that differ only by case, punctuation or legal suffix
+  python scripts/query.py coverage                # report-date span, gaps and age of the newest date (limited sample)
+  python scripts/query.py batches --top 5         # how recalls cluster on report dates
+  python scripts/query.py idcheck                 # recall-number format vs report year and product type
+  python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
