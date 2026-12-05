@@ -75,6 +75,9 @@ def find_recall(rows: list[dict], number: str) -> dict | None:
 def firm_summary(rows: list[dict], name: str) -> dict | None:
     """Recalls whose firm name contains `name` (case-insensitive). Several firm
     spellings can match, so the matched names are listed."""
+    name = name.strip()
+    if not name:        # a blank name is a substring of every firm and used to list the whole archive
+        return None
     hits = [r for r in rows if name.lower() in (r.get("recalling_firm") or "").lower()]
     if not hits:
         return None
@@ -425,7 +428,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         print(json.dumps(result, indent=2))
         return 0
     handler = {"recall": find_recall, "firm": firm_summary, "theme": theme_summary, "month": month_summary, "ptype": product_type_summary}[args.cmd]
-    result = handler(rows, args.key)
+    result = handler(rows, args.key.strip())     # stray spaces are not part of an id, month or name
     if result is None:
         print(f"no {args.cmd} found for {args.key!r}")
         return 1

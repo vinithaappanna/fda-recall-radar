@@ -323,3 +323,17 @@ def test_count_and_window_options_reject_zero_negative_and_non_numbers(argv, cap
         cli.main(argv)
     assert e.value.code == 2
     assert "usage" in capsys.readouterr().err
+
+
+def test_blank_firm_matches_nothing_and_keys_are_trimmed(tmp_path, capsys):
+    """Regression: `firm ''` matched every firm and printed the whole archive; padded keys failed."""
+    path = tmp_path / "a.csv"
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(FIELDS); w.writerows(ROWS)
+    for blank in ("", "   "):
+        assert cli.main(["firm", blank], archive=path) == 1
+        assert "no firm found" in capsys.readouterr().out
+    assert cli.main(["firm", " acme "], archive=path) == 0
+    assert "Acme Foods" in capsys.readouterr().out
+    assert cli.main(["recall", " d-1 "], archive=path) == 0
+    assert json.loads(capsys.readouterr().out)["recall_number"] == "D-1"
