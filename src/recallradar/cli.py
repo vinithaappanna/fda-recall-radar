@@ -16,6 +16,7 @@
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
+  python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -360,6 +361,43 @@ def posting_batches(rows: list[dict], top: int = 5) -> dict | None:
             "top": [{"report_date": d, "recalls": n} for d, n in ranked]}
 
 
+def initiation_lag(rows: list[dict]) -> dict | None:
+    """Days between recall_initiation_date and report_date on each record.
+
+    Both are fields on the record: initiation is the date the firm began the
+    recall, report_date is the date on the report row in this archive. A
+    positive number means the report row is dated after the recorded
+    initiation; what drives any gap is not in this data. Negative lags
+    (report date before initiation) and missing or unparseable dates are
+    counted, not hidden.
+    """
+    import statistics
+    lags: list[int] = []
+    by_class: dict[str, list[int]] = {}
+    missing = invalid = negative = 0
+    for r in rows:
+        rd = (r.get("report_date") or "").strip()
+        ini = (r.get("recall_initiation_date") or "").strip()
+        if not rd or not ini:
+            missing += 1
+            continue
+        try:
+            lag = (parse_report_date(rd) - parse_report_date(ini)).days
+        except ValueError:
+            invalid += 1
+            continue
+        lags.append(lag)
+        by_class.setdefault(r.get("classification") or "Unknown", []).append(lag)
+        if lag < 0:
+            negative += 1
+    if not lags:
+        return None
+    return {"records_with_both_dates": len(lags), "missing_a_date": missing, "unparseable_dates": invalid,
+            "median_lag_days": statistics.median(lags), "min_lag_days": min(lags), "max_lag_days": max(lags),
+            "negative_lags": negative,
+            "median_lag_by_class": {k: statistics.median(v) for k, v in sorted(by_class.items())}}
+
+
 def _positive_int(text: str) -> int:
     """argparse type: a whole number >= 1. A zero or negative --n/--top/--min/--days used to return an
     empty or meaningless result without saying why."""
@@ -382,6 +420,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("changes")
+    sub.add_parser("initlag")
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
@@ -420,6 +459,15 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "initlag":
+        result = initiation_lag(rows)
+        if result is None:
+            print("no records carry both an initiation and a report date")
+            return 1
+        print(json.dumps({**result, "note": "both dates are record fields; this data does not say what drives a gap "
+                          "between them, and the archive is a limited sample",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))

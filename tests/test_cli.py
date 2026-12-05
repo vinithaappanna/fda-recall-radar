@@ -354,3 +354,37 @@ def test_changes_command_groups_transitions_and_joins_the_archive(tmp_path, caps
     assert "lower bound" in out["note"]
     (tmp_path / "field_changes.csv").unlink()
     assert cli.main(["changes"], archive=a) == 1
+
+
+def _lag_archive(tmp_path, rows):
+    p = tmp_path / "lag.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["recall_number", "report_date", "recall_initiation_date", "classification"])
+        w.writerows(rows)
+    return p
+
+
+def test_initiation_lag_median_classes_and_negative_count(tmp_path):
+    p = _lag_archive(tmp_path, [
+        ["R-1", "20261110", "20261101", "Class II"],   # lag 9
+        ["R-2", "20261110", "20261112", "Class I"],    # lag -2: report row predates initiation
+        ["R-3", "", "20261101", "Class II"],           # missing report date
+        ["R-4", "20261110", "baddate", "Class II"],    # unparseable
+    ])
+    out = cli.initiation_lag(cli.load_archive(p))
+    assert out["records_with_both_dates"] == 2
+    assert out["median_lag_days"] == 3.5 and out["min_lag_days"] == -2 and out["max_lag_days"] == 9
+    assert out["negative_lags"] == 1 and out["missing_a_date"] == 1 and out["unparseable_dates"] == 1
+    assert out["median_lag_by_class"] == {"Class I": -2, "Class II": 9}
+
+
+def test_initiation_lag_empty_and_main_wiring(tmp_path, capsys):
+    assert cli.initiation_lag([]) is None
+    p = _lag_archive(tmp_path, [["R-1", "20261110", "20261101", "Class II"]])
+    assert cli.main(["initlag"], archive=p) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["median_lag_days"] == 9 and "note" in out and "coverage" in out
+    p2 = tmp_path / "none.csv"
+    assert cli.main(["initlag"], archive=p2) == 1
+    assert "no records" in capsys.readouterr().out
