@@ -15,6 +15,7 @@
   python scripts/query.py batches --top 5         # how recalls cluster on report dates
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
+  python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -39,6 +40,28 @@ def load_archive(path) -> list[dict]:
         return []
     with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def summarize_changes(changes: list[dict], rows: list[dict]) -> dict:
+    """Group the change log by field and old -> new value, and attach product type and firm from the
+    archive for each logged recall. The log only records changes the daily update saw, and only for
+    recalls still inside the fetch window, so it is a lower bound on what FDA changed."""
+    by_recall = {r.get("recall_number"): r for r in rows}
+    transitions: dict[tuple[str, str, str], int] = {}
+    detail = []
+    for c in changes:
+        key = (c.get("field", ""), c.get("old", ""), c.get("new", ""))
+        transitions[key] = transitions.get(key, 0) + 1
+        rec = by_recall.get(c.get("recall_number"), {})
+        detail.append({"seen_on": c.get("seen_on"), "recall_number": c.get("recall_number"), "field": key[0],
+                       "old": key[1], "new": key[2], "product_type": rec.get("product_type") or "not in archive",
+                       "firm": rec.get("recalling_firm") or "not in archive"})
+    ordered = sorted(transitions.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {"changes_logged": len(changes), "recalls_changed": len({c.get("recall_number") for c in changes}),
+            "transitions": [{"field": f, "old": o, "new": n, "count": k} for (f, o, n), k in ordered],
+            "detail": sorted(detail, key=lambda d: (d["seen_on"] or "", d["recall_number"] or ""), reverse=True)[:20],
+            "note": "lower bound: only changes the daily update observed, only for recalls inside the 30-day fetch window; "
+                    "a status change is FDA's record update, not a judgment about the firm"}
 
 
 _SUFFIXES = {"inc", "incorporated", "llc", "ltd", "limited", "co", "corp", "corporation", "company", "pvt", "private", "plc", "lp", "llp", "gmbh", "sa", "the"}
@@ -358,6 +381,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
+    sub.add_parser("changes")
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
@@ -389,6 +413,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         out = recall_id_check(rows)
         print(json.dumps({**out, "coverage": archive_coverage(rows)}, indent=2))
         return 0 if not (out["bad_format"] or out["letters_with_mixed_product_types"]) else 1
+    if args.cmd == "changes":
+        log = (archive or DEFAULT_ARCHIVE).parent / "field_changes.csv"
+        changes = load_archive(log)
+        if not changes:
+            print("no status or classification changes logged yet")
+            return 1
+        print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))
         return 0

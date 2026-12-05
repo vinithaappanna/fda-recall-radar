@@ -337,3 +337,20 @@ def test_blank_firm_matches_nothing_and_keys_are_trimmed(tmp_path, capsys):
     assert "Acme Foods" in capsys.readouterr().out
     assert cli.main(["recall", " d-1 "], archive=path) == 0
     assert json.loads(capsys.readouterr().out)["recall_number"] == "D-1"
+
+
+def test_changes_command_groups_transitions_and_joins_the_archive(tmp_path, capsys):
+    a = tmp_path / "a.csv"
+    a.write_text("recall_number,report_date,recalling_firm,product_type\nD-1,20261028,Acme Inc,Drugs\nD-2,20261028,Beta Co,Devices\n")
+    (tmp_path / "field_changes.csv").write_text(
+        "seen_on,recall_number,field,old,new\n2026-12-04,D-1,status,Completed,Terminated\n"
+        "2026-12-04,D-2,status,Completed,Terminated\n2026-12-05,D-9,classification,Class II,Class I\n")
+    assert cli.main(["changes"], archive=a) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["changes_logged"] == 3 and out["recalls_changed"] == 3
+    assert out["transitions"][0] == {"field": "status", "old": "Completed", "new": "Terminated", "count": 2}
+    assert out["detail"][0]["recall_number"] == "D-9" and out["detail"][0]["firm"] == "not in archive"
+    assert {d["product_type"] for d in out["detail"]} == {"Drugs", "Devices", "not in archive"}
+    assert "lower bound" in out["note"]
+    (tmp_path / "field_changes.csv").unlink()
+    assert cli.main(["changes"], archive=a) == 1
