@@ -411,3 +411,21 @@ def test_firm_status_mix_order_shares_and_empty(tmp_path, capsys):
     assert cli.main(["firmstatus"], archive=p) == 0
     printed = json.loads(capsys.readouterr().out)
     assert printed["firms"][0]["firm"] == "Zeta Corp" and "note" in printed and "coverage" in printed
+
+
+def test_type_class_mix_shares_order_and_empty(tmp_path, capsys):
+    p = tmp_path / "t.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["recall_number", "report_date", "product_type", "classification"])
+        w.writerows([["1", "20261101", "Drugs", "Class I"], ["2", "20261101", "Drugs", "Class II"],
+                     ["3", "20261101", "Drugs", "Class II"], ["4", "20261101", "Food", "Class I"],
+                     ["5", "20261101", "", "Class III"]])
+    out = cli.type_class_mix(cli.load_archive(p))
+    assert [t["product_type"] for t in out["types"]] == ["Drugs", "Food", "Unknown"]
+    assert out["types"][0]["by_class"] == {"Class I": 1, "Class II": 2}
+    assert out["types"][0]["class_i_share"] == round(1 / 3, 4) and out["types"][1]["class_i_share"] == 1.0
+    assert out["types"][2]["class_i_share"] == 0.0
+    assert cli.type_class_mix([]) is None
+    assert cli.main(["typeclass"], archive=p) == 0
+    assert "note" in json.loads(capsys.readouterr().out)

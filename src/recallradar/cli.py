@@ -18,6 +18,7 @@
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
+  python scripts/query.py typeclass                 # classification mix side by side for every product type
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -422,6 +423,26 @@ def firm_status_mix(rows: list[dict], n: int = 5) -> dict | None:
     return {"firms": firms}
 
 
+def type_class_mix(rows: list[dict]) -> dict | None:
+    """Classification mix for every product type side by side: recalls, count
+    per class and the Class I share. Counts are records in a limited sample,
+    not events, and a type with few records has a noisy share, so the record
+    count sits next to every share. No judgment about a product type."""
+    mix: dict[str, dict[str, int]] = {}
+    for r in rows:
+        t = r.get("product_type") or "Unknown"
+        c = r.get("classification") or "Unknown"
+        mix.setdefault(t, {})[c] = mix.get(t, {}).get(c, 0) + 1
+    if not mix:
+        return None
+    out = []
+    for t, by in sorted(mix.items(), key=lambda kv: (-sum(kv[1].values()), kv[0])):
+        n = sum(by.values())
+        out.append({"product_type": t, "recalls": n, "by_class": dict(sorted(by.items())),
+                    "class_i_share": round(by.get("Class I", 0) / n, 4)})
+    return {"types": out}
+
+
 def _positive_int(text: str) -> int:
     """argparse type: a whole number >= 1. A zero or negative --n/--top/--min/--days used to return an
     empty or meaningless result without saying why."""
@@ -445,6 +466,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("coverage")
     sub.add_parser("changes")
     sub.add_parser("initlag")
+    sub.add_parser("typeclass")
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
@@ -502,6 +524,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         print(json.dumps({**result, "note": "status is the archive's last known value and can lag FDA's current "
                           "record for recalls outside the refresh window; counts are recalls, not events",
                           "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "typeclass":
+        result = type_class_mix(rows)
+        if result is None:
+            print("no recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "records in a limited sample, not events; shares for types with few "
+                          "records are noisy, so read them with the record count", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))
