@@ -17,6 +17,7 @@
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
+  python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -398,6 +399,29 @@ def initiation_lag(rows: list[dict]) -> dict | None:
             "median_lag_by_class": {k: statistics.median(v) for k, v in sorted(by_class.items())}}
 
 
+def firm_status_mix(rows: list[dict], n: int = 5) -> dict | None:
+    """For the firms with the most recalls in the archive: how their recalls
+    split across status values, with the ongoing share. Status is the
+    archive's last known value: the daily update refreshes status only for
+    recalls seen again inside the fetch window, so the mix can lag FDA's
+    current record. Counts are recalls, not events, and no judgment about
+    the firm."""
+    counts: dict[str, dict[str, int]] = {}
+    for r in rows:
+        firm = r.get("recalling_firm") or "Unknown"
+        counts.setdefault(firm, {})[r.get("status") or "Unknown"] = counts.get(firm, {}).get(r.get("status") or "Unknown", 0) + 1
+    if not counts:
+        return None
+    ranked = sorted(counts.items(), key=lambda kv: (-sum(kv[1].values()), kv[0]))[:max(n, 0)]
+    firms = []
+    for firm, mix in ranked:
+        total = sum(mix.values())
+        ongoing = mix.get("Ongoing", 0)
+        firms.append({"firm": firm, "recalls": total, "by_status": dict(sorted(mix.items())),
+                      "ongoing_share": round(ongoing / total, 4) if total else 0.0})
+    return {"firms": firms}
+
+
 def _positive_int(text: str) -> int:
     """argparse type: a whole number >= 1. A zero or negative --n/--top/--min/--days used to return an
     empty or meaningless result without saying why."""
@@ -421,6 +445,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("coverage")
     sub.add_parser("changes")
     sub.add_parser("initlag")
+    fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
@@ -467,6 +492,15 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "both dates are record fields; this data does not say what drives a gap "
                           "between them, and the archive is a limited sample",
+                          "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "firmstatus":
+        result = firm_status_mix(rows, args.n)
+        if result is None:
+            print("no recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "status is the archive's last known value and can lag FDA's current "
+                          "record for recalls outside the refresh window; counts are recalls, not events",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "coverage":

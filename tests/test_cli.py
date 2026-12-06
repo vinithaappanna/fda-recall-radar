@@ -388,3 +388,26 @@ def test_initiation_lag_empty_and_main_wiring(tmp_path, capsys):
     p2 = tmp_path / "none.csv"
     assert cli.main(["initlag"], archive=p2) == 1
     assert "no records" in capsys.readouterr().out
+
+
+def test_firm_status_mix_order_shares_and_empty(tmp_path, capsys):
+    p = tmp_path / "h.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["recall_number", "report_date", "recalling_firm", "status"])
+        w.writerows([
+            ["R-1", "20261101", "Zeta Corp", "Ongoing"],
+            ["R-2", "20261102", "Zeta Corp", "Completed"],
+            ["R-3", "20261103", "Zeta Corp", "Ongoing"],
+            ["R-4", "20261103", "Acme", "Ongoing"],
+            ["R-5", "20261104", "Acme", "Ongoing"],
+        ])
+    out = cli.firm_status_mix(cli.load_archive(p), 5)
+    assert [f["firm"] for f in out["firms"]] == ["Zeta Corp", "Acme"]       # recalls, then name
+    assert out["firms"][0]["by_status"] == {"Completed": 1, "Ongoing": 2}
+    assert out["firms"][0]["ongoing_share"] == round(2 / 3, 4)
+    assert out["firms"][1]["ongoing_share"] == 1.0
+    assert cli.firm_status_mix([], 5) is None
+    assert cli.main(["firmstatus"], archive=p) == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["firms"][0]["firm"] == "Zeta Corp" and "note" in printed and "coverage" in printed
