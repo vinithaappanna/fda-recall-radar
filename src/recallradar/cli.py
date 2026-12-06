@@ -19,6 +19,7 @@
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
+  python scripts/query.py classifirms --n 5          # firms with the most Class I recall records
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -443,6 +444,27 @@ def type_class_mix(rows: list[dict]) -> dict | None:
     return {"types": out}
 
 
+def class_i_firms(rows: list[dict], n: int = 5) -> dict | None:
+    """Firms with the most Class I recall records, each with its total records
+    and Class I share. Class I is FDA's most serious classification, but
+    counts here are records in a limited sample (one event can produce many
+    records), so a high count shows archive volume, not worse behavior by the
+    firm. Firms with no Class I records are left out; None when the archive is
+    empty."""
+    if not rows:
+        return None
+    tot: dict[str, int] = {}
+    one: dict[str, int] = {}
+    for r in rows:
+        f = r.get("recalling_firm") or "Unknown"
+        tot[f] = tot.get(f, 0) + 1
+        if r.get("classification") == "Class I":
+            one[f] = one.get(f, 0) + 1
+    ranked = sorted(one.items(), key=lambda kv: (-kv[1], kv[0]))[:max(n, 0)]
+    return {"class_i_records": sum(one.values()), "firms_with_class_i": len(one),
+            "firms": [{"firm": f, "class_i": c, "records": tot[f], "class_i_share": round(c / tot[f], 4)} for f, c in ranked]}
+
+
 def _positive_int(text: str) -> int:
     """argparse type: a whole number >= 1. A zero or negative --n/--top/--min/--days used to return an
     empty or meaningless result without saying why."""
@@ -467,6 +489,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("changes")
     sub.add_parser("initlag")
     sub.add_parser("typeclass")
+    ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
@@ -532,6 +555,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "records in a limited sample, not events; shares for types with few "
                           "records are noisy, so read them with the record count", "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "classifirms":
+        result = class_i_firms(rows, args.n)
+        if result is None:
+            print("no recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "records in a limited sample; one recall event can produce many records, so a "
+                          "high count shows archive volume and no judgment about the firm", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))

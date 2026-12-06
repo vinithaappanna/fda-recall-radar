@@ -429,3 +429,20 @@ def test_type_class_mix_shares_order_and_empty(tmp_path, capsys):
     assert cli.type_class_mix([]) is None
     assert cli.main(["typeclass"], archive=p) == 0
     assert "note" in json.loads(capsys.readouterr().out)
+
+
+def test_class_i_firms_order_shares_and_empty(tmp_path, capsys):
+    p = tmp_path / "c.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["recall_number", "report_date", "recalling_firm", "classification"])
+        w.writerows([["1", "20261101", "Zeta", "Class I"], ["2", "20261101", "Zeta", "Class I"], ["3", "20261101", "Zeta", "Class II"],
+                     ["4", "20261101", "Acme", "Class I"], ["5", "20261101", "Calm", "Class II"]])
+    out = cli.class_i_firms(cli.load_archive(p), 5)
+    assert out["class_i_records"] == 3 and out["firms_with_class_i"] == 2          # Calm has none and is left out
+    assert [f["firm"] for f in out["firms"]] == ["Zeta", "Acme"]
+    assert out["firms"][0] == {"firm": "Zeta", "class_i": 2, "records": 3, "class_i_share": round(2 / 3, 4)}
+    assert len(cli.class_i_firms(cli.load_archive(p), 1)["firms"]) == 1
+    assert cli.class_i_firms([], 5) is None
+    assert cli.main(["classifirms"], archive=p) == 0
+    assert "note" in json.loads(capsys.readouterr().out)
