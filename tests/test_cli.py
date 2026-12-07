@@ -446,3 +446,19 @@ def test_class_i_firms_order_shares_and_empty(tmp_path, capsys):
     assert cli.class_i_firms([], 5) is None
     assert cli.main(["classifirms"], archive=p) == 0
     assert "note" in json.loads(capsys.readouterr().out)
+
+
+def test_class_i_by_month_counts_orders_and_skips_undated(tmp_path, capsys):
+    rows = [{"report_date": "20261003", "classification": "Class I"},
+            {"report_date": "20261015", "classification": "Class II"},
+            {"report_date": "20260930", "classification": "Class II"},
+            {"report_date": "bad", "classification": "Class I"},
+            {"report_date": "", "classification": "Class I"}]
+    out = cli.class_i_by_month(rows)
+    assert out["months"] == [{"month": "2026-09", "recalls": 1, "class_i": 0, "class_i_share": 0.0},
+                             {"month": "2026-10", "recalls": 2, "class_i": 1, "class_i_share": 0.5}]
+    assert out["undated_records"] == 2
+    assert cli.class_i_by_month([]) is None and cli.class_i_by_month([{"report_date": "x"}]) is None
+    p = tmp_path / "none.csv"
+    assert cli.main(["classmonth"], archive=p) == 1
+    assert "no dated" in capsys.readouterr().out

@@ -1,10 +1,10 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-06 to 2026-12-06 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-06 20:04 UTC.
+Window: 2026-11-07 to 2026-12-07 (by report date). openFDA last_updated by endpoint: device 2026-11-25, drug 2026-11-25, food 2026-11-25. Generated 2026-12-07 12:03 UTC.
 
 **300 recalls** across 3 active days.
 
-> **Stale upstream data:** openFDA has not published for over 7 days (device 11 days, drug 11 days, food 11 days). Recent days may be missing here until it does.
+> **Stale upstream data:** openFDA has not published for over 7 days (device 12 days, drug 12 days, food 12 days). Recent days may be missing here until it does.
 
 ## By severity
 
@@ -112,9 +112,9 @@ Open recalls by product type (Ongoing status, age since initiation; open means F
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 182 | 69 | 1731 | 28 |
-| Drugs | 74 | 48 | 228 | 1 |
-| Food | 41 | 53 | 284 | 3 |
+| Devices | 182 | 70 | 1732 | 28 |
+| Drugs | 74 | 49 | 229 | 1 |
+| Food | 41 | 54 | 285 | 3 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -294,10 +294,10 @@ Days since initiation for recalls still marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 40 | 66 | 284 | 3 |
-| Class II | 253 | 62 | 1731 | 29 |
-| Class III | 2 | 50 | 59 | 0 |
-| Not Yet Classified | 2 | 51.5 | 74 | 0 |
+| Class I | 40 | 67 | 285 | 3 |
+| Class II | 253 | 63 | 1732 | 29 |
+| Class III | 2 | 51 | 60 | 0 |
+| Not Yet Classified | 2 | 52.5 | 75 | 0 |
 
 ## Reason themes by month
 
@@ -333,15 +333,15 @@ Longest-open recalls still marked Ongoing, by days since initiation.
 
 | Recall | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1731 |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1081 |
-| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 942 |
-| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 942 |
-| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 942 |
+| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1732 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1082 |
+| Z-0321-2027 | Illumina, Inc. | Class II | 2024-05-08 | 943 |
+| Z-0324-2027 | Illumina, Inc. | Class II | 2024-05-08 | 943 |
+| Z-0323-2027 | Illumina, Inc. | Class II | 2024-05-08 | 943 |
 
 ## Source data notes
 
-Scope: the 300 recalls with a report date in the rolling window 2026-11-06 to 2026-12-06, not the whole archive (643 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 300: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 300 recalls with a report date in the rolling window 2026-11-07 to 2026-12-07, not the whole archive (643 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 300: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
 _Window total includes 2 recalls with no recall_number; they are reported here but cannot be keyed into the archive._
 

@@ -16,6 +16,7 @@
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
+  python scripts/query.py classmonth                # Class I records and share per report month
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
@@ -444,6 +445,31 @@ def type_class_mix(rows: list[dict]) -> dict | None:
     return {"types": out}
 
 
+def class_i_by_month(rows: list[dict]) -> dict | None:
+    """Per report month: recall records, Class I records and the Class I share,
+    oldest month first. Records are a limited sample, not events, and one
+    event can produce many records, so a month with few records has a noisy
+    share; the record count sits next to every share. Records with a missing
+    or unparseable report date are counted separately and left out. None when
+    no record has a usable report date."""
+    months: dict[str, list[int]] = {}
+    skipped = 0
+    for r in rows:
+        try:
+            d = parse_report_date(r.get("report_date") or "")
+        except (ValueError, TypeError):
+            skipped += 1
+            continue
+        m = months.setdefault(f"{d.year:04d}-{d.month:02d}", [0, 0])
+        m[0] += 1
+        m[1] += (r.get("classification") or "") == "Class I"
+    if not months:
+        return None
+    return {"months": [{"month": k, "recalls": n, "class_i": c, "class_i_share": round(c / n, 4)}
+                       for k, (n, c) in sorted(months.items())],
+            "undated_records": skipped}
+
+
 def class_i_firms(rows: list[dict], n: int = 5) -> dict | None:
     """Firms with the most Class I recall records, each with its total records
     and Class I share. Class I is FDA's most serious classification, but
@@ -488,6 +514,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("coverage")
     sub.add_parser("changes")
     sub.add_parser("initlag")
+    sub.add_parser("classmonth")
     sub.add_parser("typeclass")
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
@@ -529,6 +556,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "classmonth":
+        result = class_i_by_month(rows)
+        if result is None:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "records in a limited sample, not events; shares for months with few "
+                          "records are noisy, so read them with the record count", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "initlag":
         result = initiation_lag(rows)
