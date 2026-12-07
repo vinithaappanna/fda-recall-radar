@@ -16,6 +16,7 @@
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
+  python scripts/query.py statusmonth               # status mix and ongoing share per report month
   python scripts/query.py typemonth                 # recall records per product type per report month
   python scripts/query.py classmonth                # Class I records and share per report month
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
@@ -446,6 +447,32 @@ def type_class_mix(rows: list[dict]) -> dict | None:
     return {"types": out}
 
 
+def status_by_month(rows: list[dict]) -> dict | None:
+    """Recall records per status per report month, with each month's total and
+    ongoing share. Status is the archive's last known value, so months
+    differ in how long records have had to
+    be closed, and the status can lag FDA's current record; read it as
+    descriptive. Records are a limited sample, not events. Records with a missing or unparseable report date are counted
+    separately and left out. None when no record has a usable report date."""
+    cells: dict[str, dict[str, int]] = {}
+    skipped = 0
+    for r in rows:
+        try:
+            d = parse_report_date(r.get("report_date") or "")
+        except (ValueError, TypeError):
+            skipped += 1
+            continue
+        m = f"{d.year:04d}-{d.month:02d}"
+        st = r.get("status") or "Unknown"
+        cells.setdefault(m, {})[st] = cells.get(m, {}).get(st, 0) + 1
+    if not cells:
+        return None
+    return {"months": [{"month": m, "recalls": sum(by.values()), "by_status": dict(sorted(by.items())),
+                        "ongoing_share": round(by.get("Ongoing", 0) / sum(by.values()), 4)}
+                       for m, by in sorted(cells.items())],
+            "undated_records": skipped}
+
+
 def type_by_month(rows: list[dict]) -> dict | None:
     """Recall records per product type per report month, with each month's
     total. Records are a limited sample, not events, and one event can produce
@@ -541,6 +568,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("initlag")
     sub.add_parser("classmonth")
     sub.add_parser("typemonth")
+    sub.add_parser("statusmonth")
     sub.add_parser("typeclass")
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
@@ -582,6 +610,15 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "statusmonth":
+        result = status_by_month(rows)
+        if result is None:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "status is the archive's last known value and can lag FDA's current record, "
+                          "and months differ in how long records have had to change status. Records in a limited sample, "
+                          "not events; descriptive only", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "typemonth":
         result = type_by_month(rows)

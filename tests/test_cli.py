@@ -476,3 +476,17 @@ def test_type_by_month_counts_orders_and_skips_undated(tmp_path, capsys):
     assert out["undated_records"] == 1 and cli.type_by_month([]) is None
     assert cli.main(["typemonth"], archive=tmp_path / "none.csv") == 1
     assert "no dated" in capsys.readouterr().out
+
+
+def test_status_by_month_counts_share_and_skips_undated(tmp_path, capsys):
+    rows = [{"report_date": "20261003", "status": "Ongoing"},
+            {"report_date": "20261015", "status": "Terminated"},
+            {"report_date": "20261016", "status": "Ongoing"},
+            {"report_date": "20260930", "status": ""},
+            {"report_date": "bad", "status": "Ongoing"}]
+    out = cli.status_by_month(rows)
+    assert out["months"] == [{"month": "2026-09", "recalls": 1, "by_status": {"Unknown": 1}, "ongoing_share": 0.0},
+                             {"month": "2026-10", "recalls": 3, "by_status": {"Ongoing": 2, "Terminated": 1}, "ongoing_share": 0.6667}]
+    assert out["undated_records"] == 1 and cli.status_by_month([]) is None
+    assert cli.main(["statusmonth"], archive=tmp_path / "none.csv") == 1
+    assert "no dated" in capsys.readouterr().out
