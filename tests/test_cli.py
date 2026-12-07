@@ -462,3 +462,17 @@ def test_class_i_by_month_counts_orders_and_skips_undated(tmp_path, capsys):
     p = tmp_path / "none.csv"
     assert cli.main(["classmonth"], archive=p) == 1
     assert "no dated" in capsys.readouterr().out
+
+
+def test_type_by_month_counts_orders_and_skips_undated(tmp_path, capsys):
+    rows = [{"report_date": "20261003", "product_type": "Drugs"},
+            {"report_date": "20261015", "product_type": "Drugs"},
+            {"report_date": "20261016", "product_type": "Devices"},
+            {"report_date": "20260930", "product_type": ""},
+            {"report_date": "bad", "product_type": "Drugs"}]
+    out = cli.type_by_month(rows)
+    assert out["months"] == [{"month": "2026-09", "recalls": 1, "by_type": {"Unknown": 1}},
+                             {"month": "2026-10", "recalls": 3, "by_type": {"Devices": 1, "Drugs": 2}}]
+    assert out["undated_records"] == 1 and cli.type_by_month([]) is None
+    assert cli.main(["typemonth"], archive=tmp_path / "none.csv") == 1
+    assert "no dated" in capsys.readouterr().out
