@@ -16,6 +16,7 @@
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
+  python scripts/query.py thememonth                # recall records per keyword reason theme per report month
   python scripts/query.py firmmonth                 # distinct firms and records per firm per report month
   python scripts/query.py statusmonth               # status mix and ongoing share per report month
   python scripts/query.py typemonth                 # recall records per product type per report month
@@ -448,6 +449,32 @@ def type_class_mix(rows: list[dict]) -> dict | None:
     return {"types": out}
 
 
+def theme_by_month(rows: list[dict]) -> dict | None:
+    """Per report month: recall records per keyword reason theme (the same
+    heuristic as the theme view, not an FDA taxonomy), with the month's total.
+    Records are a limited sample, not events, and one event can produce many
+    records, so a theme that jumps in one month may be a single multi-product
+    event. Records with a missing or unparseable report date are counted
+    separately and left out. None when no record has a usable report date."""
+    cells: dict[str, dict[str, int]] = {}
+    skipped = 0
+    for r in rows:
+        try:
+            d = parse_report_date(r.get("report_date") or "")
+        except (ValueError, TypeError):
+            skipped += 1
+            continue
+        m = f"{d.year:04d}-{d.month:02d}"
+        t = reason_theme(r.get("reason_for_recall") or "")
+        cells.setdefault(m, {})[t] = cells.get(m, {}).get(t, 0) + 1
+    if not cells:
+        return None
+    return {"months": [{"month": m, "recalls": sum(by.values()),
+                        "by_theme": dict(sorted(by.items(), key=lambda kv: (-kv[1], kv[0])))}
+                       for m, by in sorted(cells.items())],
+            "undated_records": skipped}
+
+
 def firms_by_month(rows: list[dict]) -> dict | None:
     """Per report month: recall records, distinct recalling firms (names
     compared after trimming and lower-casing) and records per firm, oldest
@@ -598,6 +625,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("typemonth")
     sub.add_parser("statusmonth")
     sub.add_parser("firmmonth")
+    sub.add_parser("thememonth")
     sub.add_parser("typeclass")
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
@@ -639,6 +667,14 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "thememonth":
+        result = theme_by_month(rows)
+        if result is None:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps({**result, "note": "themes are a keyword heuristic, not an FDA taxonomy; records in a limited sample, "
+                          "not events, and one event can produce many records", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "firmmonth":
         result = firms_by_month(rows)

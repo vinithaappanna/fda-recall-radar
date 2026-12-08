@@ -504,3 +504,16 @@ def test_firms_by_month_distinct_firms_case_and_undated(tmp_path, capsys):
     assert out["undated_records"] == 1 and cli.firms_by_month([]) is None
     assert cli.main(["firmmonth"], archive=tmp_path / "none.csv") == 1
     assert "no dated" in capsys.readouterr().out
+
+
+def test_theme_by_month_groups_orders_and_skips_undated(tmp_path, capsys):
+    rows = [{"report_date": "20261003", "reason_for_recall": "Sterility assurance concerns"},
+            {"report_date": "20261004", "reason_for_recall": "Lack of sterility"},
+            {"report_date": "20261005", "reason_for_recall": "label mix-up xyzzy"},
+            {"report_date": "bad", "reason_for_recall": "Lack of sterility"}]
+    out = cli.theme_by_month(rows)
+    assert len(out["months"]) == 1 and out["months"][0]["month"] == "2026-10" and out["months"][0]["recalls"] == 3
+    assert sum(out["months"][0]["by_theme"].values()) == 3 and out["undated_records"] == 1
+    assert cli.theme_by_month([]) is None
+    assert cli.main(["thememonth"], archive=tmp_path / "none.csv") == 1
+    assert "no dated" in capsys.readouterr().out
