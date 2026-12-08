@@ -517,3 +517,35 @@ def test_theme_by_month_groups_orders_and_skips_undated(tmp_path, capsys):
     assert cli.theme_by_month([]) is None
     assert cli.main(["thememonth"], archive=tmp_path / "none.csv") == 1
     assert "no dated" in capsys.readouterr().out
+
+
+NO_ARG_COMMANDS = ["topfirms", "unusualweeks", "coverage", "changes", "initlag", "classmonth", "typemonth", "statusmonth",
+                   "firmmonth", "thememonth", "typeclass", "classifirms", "firmstatus", "idcheck", "firmvariants",
+                   "batches", "themefocus", "newfirms", "classi"]
+
+
+def test_every_no_argument_command_survives_small_empty_and_missing_archives(tmp_path, capsys):
+    """Sweep: no query command may raise on a four-row archive, a header-only
+    archive or a missing file. Exit 0 or 1 is fine (1 means 'nothing to
+    report'); a traceback is not."""
+    small = archive(tmp_path)
+    empty = tmp_path / "e.csv"
+    empty.write_text(",".join(FIELDS) + "\n")
+    missing = tmp_path / "nope.csv"
+    for name in NO_ARG_COMMANDS:
+        for path in (small, empty, missing):
+            code = cli.main([name], archive=path)
+            out = capsys.readouterr().out
+            assert code in (0, 1), (name, path.name, code)
+            assert out.strip(), (name, path.name)
+
+
+def test_sweep_list_covers_every_registered_no_argument_command():
+    import re
+    import inspect
+    src = inspect.getsource(cli.main)
+    names = set(re.findall(r'sub\.add_parser\("(\w+)"\)(?:;|\n)', src))
+    with_args = set(re.findall(r'sub\.add_parser\("(\w+)"\)\.add_argument|(\w+) = sub\.add_parser\("(\w+)"\)', src))
+    flat = {n for t in with_args for n in t if n}
+    unaccounted = names - set(NO_ARG_COMMANDS) - flat
+    assert not unaccounted, unaccounted
