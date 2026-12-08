@@ -490,3 +490,17 @@ def test_status_by_month_counts_share_and_skips_undated(tmp_path, capsys):
     assert out["undated_records"] == 1 and cli.status_by_month([]) is None
     assert cli.main(["statusmonth"], archive=tmp_path / "none.csv") == 1
     assert "no dated" in capsys.readouterr().out
+
+
+def test_firms_by_month_distinct_firms_case_and_undated(tmp_path, capsys):
+    rows = [{"report_date": "20261003", "recalling_firm": "Acme Inc"},
+            {"report_date": "20261004", "recalling_firm": " acme inc "},
+            {"report_date": "20261005", "recalling_firm": "Beta"},
+            {"report_date": "20260930", "recalling_firm": ""},
+            {"report_date": "bad", "recalling_firm": "Acme Inc"}]
+    out = cli.firms_by_month(rows)
+    assert out["months"] == [{"month": "2026-09", "recalls": 1, "firms": 1, "records_per_firm": 1.0},
+                             {"month": "2026-10", "recalls": 3, "firms": 2, "records_per_firm": 1.5}]
+    assert out["undated_records"] == 1 and cli.firms_by_month([]) is None
+    assert cli.main(["firmmonth"], archive=tmp_path / "none.csv") == 1
+    assert "no dated" in capsys.readouterr().out
