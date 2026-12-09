@@ -853,3 +853,20 @@ def test_refresh_fields_overwrites_changed_values_and_logs_them():
     assert archived["status"] == "Completed"                                                 # a blank never erases
     out = refresh_fields(archived, {"classification": "Class I"}, ["classification"])       # reclassification is logged
     assert out == [{"field": "classification", "old": "Class II", "new": "Class I"}]
+
+
+def test_slow_record_clusters_group_by_firm_and_initiation_date_and_skip_bad_rows():
+    base = {"report_date": "20261201", "classification": "Class III"}
+    recs = [{**base, "recalling_firm": "Acme Co", "recall_initiation_date": "20261001"},
+            {**base, "recalling_firm": "ACME CO ", "recall_initiation_date": "20261001"},     # same group: case and spaces ignored
+            {**base, "recalling_firm": "Acme Co", "recall_initiation_date": "20260930"},      # same firm, other date: new group
+            {**base, "recalling_firm": "Other", "recall_initiation_date": "20261001", "classification": "Class II"},
+            {**base, "recalling_firm": "Acme Co", "recall_initiation_date": "20260930"},      # third record in the 20260930 group
+            {**base, "recalling_firm": "Acme Co", "recall_initiation_date": "20261101"},      # 30 days: not slow
+            {**base, "recalling_firm": "Acme Co", "recall_initiation_date": ""},               # missing date: skipped
+            {**base, "recalling_firm": "Acme Co", "recall_initiation_date": "20261210"}]      # negative lag: not slow
+    out = analyze.slow_record_clusters(recs)
+    assert out == [{"classification": "Class III", "slow_records": 4, "groups": 2, "largest_group": 2},
+                   {"classification": "Class II", "slow_records": 1, "groups": 1, "largest_group": 1}]
+    assert analyze.slow_record_clusters(recs, slow_days=100) == []
+    assert analyze.slow_record_clusters([]) == []

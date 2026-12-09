@@ -791,6 +791,31 @@ def slow_reported_share_by_class(records: list[dict], slow_days: int = 60) -> li
                    for c, (n, k) in groups.items()), key=lambda r: (-r["share"], -r["recalls"], r["classification"]))
 
 
+def slow_record_clusters(records: list[dict], slow_days: int = 60) -> list[dict]:
+    """Per classification: among records reported more than slow_days after
+    their initiation date (same date rules as slow_reported_share_by_class),
+    how many distinct (firm, initiation date) groups they fall into and the
+    size of the largest group. Records from one firm with one initiation date
+    are probably one recall action, so a class with many slow records but few
+    groups is closer to a few events than to a slow process. This is a
+    heuristic grouping on two record fields, not an FDA event identifier.
+    Classes with no slow record are omitted; sorted by slow records, class."""
+    groups: dict[str, dict[tuple, int]] = {}
+    for rec in records:
+        try:
+            lag = (parse_report_date(rec.get("report_date") or "")
+                   - parse_report_date(rec.get("recall_initiation_date") or "")).days
+        except ValueError:
+            continue
+        if lag <= slow_days:
+            continue
+        key = ((rec.get("recalling_firm") or "").strip().upper(), (rec.get("recall_initiation_date") or "").strip())
+        g = groups.setdefault(rec.get("classification") or "Unknown", {})
+        g[key] = g.get(key, 0) + 1
+    return sorted(({"classification": c, "slow_records": sum(g.values()), "groups": len(g), "largest_group": max(g.values())}
+                   for c, g in groups.items()), key=lambda r: (-r["slow_records"], r["classification"]))
+
+
 def lag_by_reason_theme(records: list[dict], min_recalls: int = 10) -> list[dict]:
     """Reporting-lag summary per reason theme (same keyword heuristic as
     reason_theme_counts, so it is a triage grouping, not an FDA taxonomy).

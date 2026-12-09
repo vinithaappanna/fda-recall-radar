@@ -40,7 +40,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -677,10 +677,11 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
         if not out:
             print("no records carry a usable initiation-to-report lag")
             return 1
-        print(json.dumps({"classes": out, "slow_days": args.days,
+        print(json.dumps({"classes": out, "slow_days": args.days, "slow_clusters": slow_record_clusters(rows, args.days),
                           "note": f"slow means the report date is more than {args.days} days after the recorded initiation date, an illustrative "
                                   "cut-off and not an FDA standard; both dates are record fields, records with a negative or missing lag are left out; "
-                                  "records in a limited sample, not events, so one event can produce many slow records",
+                                  "records in a limited sample, not events, so one event can produce many slow records; slow_clusters groups the slow records by firm "
+                                  "and initiation date (a heuristic, not an FDA event id) so a few large groups show up as a few events",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "themelag":
