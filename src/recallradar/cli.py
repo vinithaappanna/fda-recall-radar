@@ -23,6 +23,7 @@
   python scripts/query.py classmonth                # Class I records and share per report month
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py themelag --min 10        # median and 90th-percentile reporting lag per keyword reason theme
+  python scripts/query.py slowshare --days 60      # share of records per classification whose report date is more than N days after initiation
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
   python scripts/query.py classifirms --n 5          # firms with the most Class I recall records
@@ -39,7 +40,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -628,6 +629,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("firmmonth")
     sub.add_parser("thememonth")
     sub.add_parser("typeclass")
+    ss = sub.add_parser("slowshare"); ss.add_argument("--days", type=_positive_int, default=60)
     tl = sub.add_parser("themelag"); tl.add_argument("--min", type=_positive_int, default=10)
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
@@ -669,6 +671,17 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "slowshare":
+        out = slow_reported_share_by_class(rows, args.days)
+        if not out:
+            print("no records carry a usable initiation-to-report lag")
+            return 1
+        print(json.dumps({"classes": out, "slow_days": args.days,
+                          "note": f"slow means the report date is more than {args.days} days after the recorded initiation date, an illustrative "
+                                  "cut-off and not an FDA standard; both dates are record fields, records with a negative or missing lag are left out; "
+                                  "records in a limited sample, not events, so one event can produce many slow records",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "themelag":
         out = lag_by_reason_theme(rows, args.min)

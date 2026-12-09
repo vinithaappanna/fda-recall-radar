@@ -570,3 +570,26 @@ def test_themelag_groups_by_theme_applies_minimum_and_drops_bad_lags(tmp_path, c
     assert "not events" in out["note"]
     assert cli.main(["themelag", "--min", "4"], archive=p) == 1          # nothing meets the minimum
     assert "no reason theme" in capsys.readouterr().out
+
+
+def test_slowshare_counts_over_cutoff_strictly_and_drops_bad_lags(tmp_path, capsys):
+    fields = ["recall_number", "report_date", "recall_initiation_date", "classification", "recalling_firm", "reason_for_recall"]
+    rows = [["D-1", "20261201", "20261001", "Class I", "A", "x"],     # 61 days: slow at the 60-day cutoff
+            ["D-2", "20261201", "20261002", "Class I", "A", "x"],     # exactly 60 days: not slow
+            ["D-3", "20261201", "20261120", "Class II", "A", "x"],    # 11 days
+            ["D-4", "20261201", "20261210", "Class II", "A", "x"],    # negative lag: left out
+            ["D-5", "20261201", "", "Class II", "A", "x"]]            # missing: left out
+    p = tmp_path / "h.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(fields)
+        w.writerows(rows)
+    assert cli.main(["slowshare"], archive=p) == 0
+    out = json.loads(capsys.readouterr().out)
+    got = {r["classification"]: (r["recalls"], r["slow"], r["share"]) for r in out["classes"]}
+    assert got == {"Class I": (2, 1, 0.5), "Class II": (1, 0, 0.0)}
+    assert "not an FDA standard" in out["note"] and out["slow_days"] == 60
+    assert cli.main(["slowshare", "--days=10"], archive=p) == 0
+    got = {r["classification"]: r["slow"] for r in json.loads(capsys.readouterr().out)["classes"]}
+    assert got == {"Class I": 2, "Class II": 1}
+    assert cli.main(["slowshare"], archive=tmp_path / "none.csv") == 1
