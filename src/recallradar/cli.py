@@ -22,6 +22,7 @@
   python scripts/query.py typemonth                 # recall records per product type per report month
   python scripts/query.py classmonth                # Class I records and share per report month
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
+  python scripts/query.py themelag --min 10        # median and 90th-percentile reporting lag per keyword reason theme
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
   python scripts/query.py classifirms --n 5          # firms with the most Class I recall records
@@ -38,7 +39,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -627,6 +628,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("firmmonth")
     sub.add_parser("thememonth")
     sub.add_parser("typeclass")
+    tl = sub.add_parser("themelag"); tl.add_argument("--min", type=_positive_int, default=10)
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("idcheck")
@@ -667,6 +669,17 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("no status or classification changes logged yet")
             return 1
         print(json.dumps(summarize_changes(changes, rows), indent=2))
+        return 0
+    if args.cmd == "themelag":
+        out = lag_by_reason_theme(rows, args.min)
+        if not out:
+            print(f"no reason theme has {args.min} or more records with a usable initiation-to-report lag")
+            return 1
+        print(json.dumps({"themes": out, "min_records": args.min,
+                          "note": "lag is days from the recorded initiation date to the report date, both record fields; themes are a keyword "
+                                  "heuristic, not an FDA taxonomy; records in a limited sample, not events, and one event can produce many "
+                                  "records, so a theme with a long median may be a few events. Records with a negative or missing lag are left out",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "thememonth":
         result = theme_by_month(rows)

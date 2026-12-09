@@ -549,3 +549,24 @@ def test_sweep_list_covers_every_registered_no_argument_command():
     flat = {n for t in with_args for n in t if n}
     unaccounted = names - set(NO_ARG_COMMANDS) - flat
     assert not unaccounted, unaccounted
+
+
+def test_themelag_groups_by_theme_applies_minimum_and_drops_bad_lags(tmp_path, capsys):
+    fields = ["recall_number", "report_date", "recall_initiation_date", "classification", "recalling_firm", "reason_for_recall"]
+    rows = []
+    for i in range(3):   # sterility: lags 10, 20, 30
+        rows.append([f"D-{i}", "20261110", ["20261031", "20261021", "20261011"][i],
+                     "Class II", "A", "Lack of Assurance of Sterility"])
+    rows.append(["D-9", "20261110", "20261120", "Class II", "A", "Lack of Assurance of Sterility"])   # negative lag: left out
+    rows.append(["D-8", "20261110", "", "Class II", "A", "Lack of Assurance of Sterility"])           # missing: left out
+    p = tmp_path / "h.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(fields)
+        w.writerows(rows)
+    assert cli.main(["themelag", "--min", "3"], archive=p) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["themes"] == [{"theme": "Sterility", "recalls": 3, "median": 20, "p90": 30}]
+    assert "not events" in out["note"]
+    assert cli.main(["themelag", "--min", "4"], archive=p) == 1          # nothing meets the minimum
+    assert "no reason theme" in capsys.readouterr().out
