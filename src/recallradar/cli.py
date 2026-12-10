@@ -25,6 +25,7 @@
   python scripts/query.py themelag --min 10        # median and 90th-percentile reporting lag per keyword reason theme
   python scripts/query.py typelag --min 10        # median and 90th-percentile reporting lag per product type
   python scripts/query.py classiintervals --min 10  # Class I share per product type with a 95% Wilson interval
+  python scripts/query.py ongoingintervals --min 10  # ongoing share per product type with a 95% Wilson interval
   python scripts/query.py slowshare --days 60      # share of records per classification whose report date is more than N days after initiation
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
@@ -42,7 +43,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -632,6 +633,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("thememonth")
     sub.add_parser("typeclass")
     ss = sub.add_parser("slowshare"); ss.add_argument("--days", type=_positive_int, default=60)
+    oi = sub.add_parser("ongoingintervals"); oi.add_argument("--min", type=_positive_int, default=10)
     cii = sub.add_parser("classiintervals"); cii.add_argument("--min", type=_positive_int, default=10)
     tyl = sub.add_parser("typelag"); tyl.add_argument("--min", type=_positive_int, default=10)
     tl = sub.add_parser("themelag"); tl.add_argument("--min", type=_positive_int, default=10)
@@ -686,6 +688,18 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
                                   "cut-off and not an FDA standard; both dates are record fields, records with a negative or missing lag are left out; "
                                   "records in a limited sample, not events, so one event can produce many slow records; slow_clusters groups the slow records by firm "
                                   "and initiation date (a heuristic, not an FDA event id) so a few large groups show up as a few events",
+                          "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "ongoingintervals":
+        out = ongoing_share_with_interval(rows, args.min)
+        if not out:
+            print(f"no product type has {args.min} or more records")
+            return 1
+        print(json.dumps({"product_types": out, "min_records": args.min,
+                          "note": "ongoing means FDA has not terminated the recall; recent records are more likely to be ongoing simply because they are "
+                                  "newer, so a high share can reflect when the records were reported. 95% Wilson intervals on records in a limited "
+                                  "sample, not events; one event can produce many records, so the intervals are narrower than they should be. "
+                                  "Overlap means this sample cannot separate the types; non-overlap is a prompt to look, not a finding",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "classiintervals":
