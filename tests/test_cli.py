@@ -616,3 +616,22 @@ def test_typelag_groups_by_product_type_minimum_blank_and_bad_lags(tmp_path, cap
     assert "not events" in out["note"]
     assert cli.main(["typelag", "--min", "4"], archive=p) == 1
     assert "no product type" in capsys.readouterr().out
+
+
+def test_classiintervals_shares_intervals_minimum_and_note(tmp_path, capsys):
+    fields = ["recall_number", "report_date", "recall_initiation_date", "classification", "product_type", "recalling_firm", "reason_for_recall"]
+    rows = [[f"D-{i}", "20261110", "20261101", "Class I" if i < 5 else "Class II", "Drugs", "A", "x"] for i in range(20)]   # 5 of 20
+    rows += [[f"F-{i}", "20261110", "20261101", "Class II", "Food", "B", "x"] for i in range(3)]                                # thin
+    p = tmp_path / "h.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(fields)
+        w.writerows(rows)
+    assert cli.main(["classiintervals", "--min", "10"], archive=p) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert [r["product_type"] for r in out["product_types"]] == ["Drugs"]
+    d = out["product_types"][0]
+    assert (d["recalls"], d["class_i"], d["share"]) == (20, 5, 0.25) and d["low"] < 0.25 < d["high"]
+    assert "not events" in out["note"] and "not a finding" in out["note"]
+    assert cli.main(["classiintervals", "--min", "30"], archive=p) == 1
+    assert "no product type" in capsys.readouterr().out
