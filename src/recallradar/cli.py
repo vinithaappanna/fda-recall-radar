@@ -23,6 +23,7 @@
   python scripts/query.py classmonth                # Class I records and share per report month
   python scripts/query.py initlag                   # days between the recorded initiation and report dates on each record
   python scripts/query.py themelag --min 10        # median and 90th-percentile reporting lag per keyword reason theme
+  python scripts/query.py typelag --min 10        # median and 90th-percentile reporting lag per product type
   python scripts/query.py slowshare --days 60      # share of records per classification whose report date is more than N days after initiation
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
@@ -40,7 +41,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -630,6 +631,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("thememonth")
     sub.add_parser("typeclass")
     ss = sub.add_parser("slowshare"); ss.add_argument("--days", type=_positive_int, default=60)
+    tyl = sub.add_parser("typelag"); tyl.add_argument("--min", type=_positive_int, default=10)
     tl = sub.add_parser("themelag"); tl.add_argument("--min", type=_positive_int, default=10)
     ci_ = sub.add_parser("classifirms"); ci_.add_argument("--n", type=_positive_int, default=5)
     fs = sub.add_parser("firmstatus"); fs.add_argument("--n", type=_positive_int, default=5)
@@ -682,6 +684,17 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
                                   "cut-off and not an FDA standard; both dates are record fields, records with a negative or missing lag are left out; "
                                   "records in a limited sample, not events, so one event can produce many slow records; slow_clusters groups the slow records by firm "
                                   "and initiation date (a heuristic, not an FDA event id) so a few large groups show up as a few events",
+                          "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "typelag":
+        out = lag_by_type_ranked(rows, args.min)
+        if not out:
+            print(f"no product type has {args.min} or more records with a usable initiation-to-report lag")
+            return 1
+        print(json.dumps({"product_types": out, "min_records": args.min,
+                          "note": "lag is days from the recorded initiation date to the report date, both record fields; records in a limited "
+                                  "sample, not events, and one event can produce many records, so a type with a long median may be a few "
+                                  "events (check slowshare clusters before reading a process into it). Records with a negative or missing lag are left out",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "themelag":

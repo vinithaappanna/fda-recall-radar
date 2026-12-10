@@ -832,6 +832,22 @@ def lag_by_reason_theme(records: list[dict], min_recalls: int = 10) -> list[dict
     return sorted(out, key=lambda r: (-r["median"], -r["recalls"], r["theme"]))
 
 
+def lag_by_type_ranked(records: list[dict], min_recalls: int = 10) -> list[dict]:
+    """Reporting-lag summary per product type (Drugs, Devices, Food and so on,
+    as the record's product_type field gives it; blank is 'Unknown'). Types with
+    fewer than min_recalls usable lags are omitted. Slowest median first, ties
+    by recalls then type. Records, not events: one event can produce many."""
+    groups: dict[str, list[dict]] = {}
+    for rec in records:
+        groups.setdefault((rec.get("product_type") or "").strip() or "Unknown", []).append(rec)
+    out = []
+    for ptype, recs in groups.items():
+        summ = lag_summary(recs)
+        if summ["count"] >= min_recalls:
+            out.append({"product_type": ptype, "recalls": summ["count"], "median": summ["median"], "p90": summ["p90"]})
+    return sorted(out, key=lambda r: (-r["median"], -r["recalls"], r["product_type"]))
+
+
 def new_firms(records: list[dict], days: int = 30, n: int = 5) -> dict:
     """Firms whose first appearance in the archive falls within the last `days`
     days of it (measured back from the newest report date, so the answer does not

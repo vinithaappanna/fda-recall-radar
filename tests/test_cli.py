@@ -593,3 +593,26 @@ def test_slowshare_counts_over_cutoff_strictly_and_drops_bad_lags(tmp_path, caps
     got = {r["classification"]: r["slow"] for r in json.loads(capsys.readouterr().out)["classes"]}
     assert got == {"Class I": 2, "Class II": 1}
     assert cli.main(["slowshare"], archive=tmp_path / "none.csv") == 1
+
+
+def test_typelag_groups_by_product_type_minimum_blank_and_bad_lags(tmp_path, capsys):
+    fields = ["recall_number", "report_date", "recall_initiation_date", "classification", "product_type", "recalling_firm", "reason_for_recall"]
+    rows = []
+    for i, init in enumerate(["20261031", "20261021", "20261011"]):      # Drugs: lags 10, 20, 30
+        rows.append([f"D-{i}", "20261110", init, "Class II", "Drugs", "A", "x"])
+    for i in range(3):                                                    # blank type: lag 5 each
+        rows.append([f"U-{i}", "20261110", "20261105", "Class II", "", "B", "x"])
+    rows.append(["D-9", "20261110", "20261120", "Class II", "Drugs", "A", "x"])    # negative lag: left out
+    rows.append(["D-8", "20261110", "", "Class II", "Drugs", "A", "x"])            # missing: left out
+    p = tmp_path / "h.csv"
+    with p.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(fields)
+        w.writerows(rows)
+    assert cli.main(["typelag", "--min", "3"], archive=p) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["product_types"] == [{"product_type": "Drugs", "recalls": 3, "median": 20, "p90": 30},
+                                    {"product_type": "Unknown", "recalls": 3, "median": 5, "p90": 5}]
+    assert "not events" in out["note"]
+    assert cli.main(["typelag", "--min", "4"], archive=p) == 1
+    assert "no product type" in capsys.readouterr().out
