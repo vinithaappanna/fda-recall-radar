@@ -367,16 +367,15 @@ def plot_daily_counts(records: list[dict], out_path,
     counts = [c for _, c in series]
     fig, ax = plt.subplots(figsize=(9, 4))
     ax.bar(days, counts, color="#2b8a3e")
-    ax.set_title(f"FDA recalls per day, {window_start} to {window_end}")
-    ax.set_ylabel("recalls")
+    ax.set_title(f"FDA recall records by report date, {window_start} to {window_end}")
+    ax.set_ylabel("Recall records (not distinct events)")
     ax.margins(x=0.01)
     if data_through and data_through < window_end:
-        ax.axvspan(data_through + dt.timedelta(days=0.5), window_end,
-                   color="grey", alpha=0.12)
-        midpoint = data_through + (window_end - data_through) / 2
-        ax.annotate("after earliest endpoint metadata date",
-                    xy=(midpoint, ax.get_ylim()[1] * 0.5),
-                    ha="center", fontsize=8, color="grey")
+        left = dt.datetime.combine(data_through, dt.time(12))
+        right = dt.datetime.combine(window_end, dt.time(12))
+        ax.axvspan(left, right, color="grey", alpha=0.16,
+                   label="After earliest endpoint metadata date")
+        ax.legend(loc="upper right", fontsize=8)
     fig.autofmt_xdate()
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)

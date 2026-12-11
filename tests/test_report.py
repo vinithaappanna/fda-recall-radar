@@ -47,16 +47,29 @@ def test_markdown_omits_freshness_when_unknown():
     assert "last_updated" not in md
 
 
-def test_plot_shades_unpublished_tail(tmp_path):
+def test_chart_uses_record_grain_and_keeps_metadata_cutoff(tmp_path, monkeypatch):
     records = [
         {"report_date": "20261101", "classification": "Class II",
          "product_type": "drug", "recalling_firm": "Acme",
          "reason_for_recall": "x", "recall_number": "A-1"},
     ]
     out = tmp_path / "chart.png"
+    captured = {}
+    original = report.plt.subplots
+
+    def capture(*args, **kwargs):
+        fig, ax = original(*args, **kwargs)
+        captured["axis"] = ax
+        return fig, ax
+
+    monkeypatch.setattr(report.plt, "subplots", capture)
     ok = report.plot_daily_counts(records, out, START, END,
                                   data_through=dt.date(2026, 11, 4))
     assert ok and out.exists() and out.stat().st_size > 0
+    ax = captured["axis"]
+    assert "FDA recall records by report date" in ax.get_title()
+    assert ax.get_ylabel() == "Recall records (not distinct events)"
+    assert [t.get_text() for t in ax.get_legend().get_texts()] == ["After earliest endpoint metadata date"]
 
 
 def test_plot_without_freshness_still_renders(tmp_path):
