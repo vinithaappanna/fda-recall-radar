@@ -123,9 +123,15 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Firm | Recalls | Class I | Class I share |", "| --- | ---: | ---: | ---: |"]
         for f in firm_class_mix:
             lines.append(f"| {f['firm']} | {f['recalls']} | {f['class_i']} | {f['class_i_share']:.1%} |")
-    if date_gaps and date_gaps.get("report_dates", 0) > 1:
-        lines += ["", f"Publication rhythm: recalls in the window carry {date_gaps['report_dates']} distinct report dates, "
-                  f"median gap {date_gaps['median_gap_days']:g} days. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice). Longest gaps:", "",
+    if date_gaps and date_gaps.get("report_dates", 0):
+        total = date_gaps["dated_records"]
+        peak = date_gaps["peak_records"]
+        lines += ["", f"Report-date concentration: {total} dated records in the sample across "
+                  f"{date_gaps['report_dates']} report dates. The busiest date, {date_gaps['peak_date']}, "
+                  f"accounts for {peak}/{total} ({peak / total:.1%}). Records are not distinct recall events, "
+                  "and this does not establish openFDA's publication schedule."]
+    if date_gaps and date_gaps.get("longest"):
+        lines += ["", f"Median gap between report dates: {date_gaps['median_gap_days']:g} days. Longest gaps:", "",
                   "| From | To | Days |", "| --- | --- | ---: |"]
         for g in date_gaps["longest"]:
             lines.append(f"| {g['from']} | {g['to']} | {g['days']} |")

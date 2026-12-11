@@ -583,9 +583,13 @@ def test_report_date_gaps_median_longest_and_render():
     assert out["report_dates"] == 4 and out["median_gap_days"] == 2
     assert out["longest"] == [{"from": "2026-11-03", "to": "2026-11-10", "days": 7},
                               {"from": "2026-11-01", "to": "2026-11-03", "days": 2}]
-    assert analyze.report_date_gaps([]) == {"report_dates": 0, "median_gap_days": None, "longest": []}
+    assert (out["dated_records"], out["peak_date"], out["peak_records"]) == (5, "2026-11-01", 2)
+    assert analyze.report_date_gaps([])["peak_date"] is None
+    assert analyze.report_date_gaps(recs[2:5])["peak_date"] == "2026-11-03"
     md = report.render_markdown(analyze.summarize([r for r in recs if r["report_date"] and r["report_date"] != "bad"]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), date_gaps=out)
     assert "| 2026-11-03 | 2026-11-10 | 7 |" in md
+    assert "2/5 (40.0%)" in md
+    assert "not distinct recall events" in md
 
 
 def test_lag_by_report_month_median_floor_and_render():

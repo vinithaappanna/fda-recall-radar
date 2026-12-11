@@ -503,17 +503,18 @@ def class_mix_by_firm(records: list[dict], min_recalls: int = 3, n: int = 5) -> 
 
 
 def report_date_gaps(records: list[dict], n: int = 3) -> dict:
-    """Publication rhythm from distinct report dates: how many distinct dates,
-    the longest gaps between consecutive dates (days, with the dates either
-    side) and the median gap. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so long gaps are
-    expected; this shows how lumpy the feed is. Unparseable dates skipped."""
-    days = set()
+    """Report-date gaps and peak date concentration in the retrieved records.
+
+    One report date can carry many records, which are not distinct events.
+    This describes the sample, not openFDA's publication schedule.
+    """
+    counts = Counter()
     for rec in records:
         try:
-            days.add(parse_report_date(rec.get("report_date") or ""))
+            counts[parse_report_date(rec.get("report_date") or "")] += 1
         except ValueError:
             pass
-    days = sorted(days)
+    days = sorted(counts)
     gaps = [{"from": a.isoformat(), "to": b.isoformat(), "days": (b - a).days}
             for a, b in zip(days, days[1:])]
     sizes = sorted(g["days"] for g in gaps)
@@ -522,7 +523,11 @@ def report_date_gaps(records: list[dict], n: int = 3) -> dict:
         mid = len(sizes) // 2
         median = sizes[mid] if len(sizes) % 2 else (sizes[mid - 1] + sizes[mid]) / 2
     longest = sorted(gaps, key=lambda g: (-g["days"], g["from"]))[:n]
-    return {"report_dates": len(days), "median_gap_days": median, "longest": longest}
+    total = sum(counts.values())
+    peak = min(days, key=lambda day: (-counts[day], day)) if days else None
+    return {"report_dates": len(days), "median_gap_days": median, "longest": longest,
+            "dated_records": total, "peak_date": peak.isoformat() if peak else None,
+            "peak_records": counts[peak] if peak else 0}
 
 
 def lag_by_report_month(records: list[dict], min_recalls: int = 10) -> list[dict]:
