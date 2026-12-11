@@ -118,3 +118,15 @@ def test_report_shows_banner_only_when_stale():
     stale = report.render_markdown(*args, endpoint_updated={"drug": dt.date(2026, 11, 11)}, generated_at=now)
     fresh = report.render_markdown(*args, endpoint_updated={"drug": dt.date(2026, 11, 19)}, generated_at=now)
     assert "Stale upstream data" in stale and "Stale upstream data" not in fresh
+
+
+def test_report_names_endpoints_without_freshness_metadata():
+    md = report.render_markdown(SUMMARY, SPOTLIGHT, START, END,
+                                endpoint_updated={"food": END},
+                                expected_endpoints=("food", "drug", "device"),
+                                generated_at=dt.datetime(2026, 11, 15, tzinfo=dt.timezone.utc))
+    assert "food 2026-11-15" in md
+    assert "Upstream freshness unknown" in md and "for device, drug" in md
+    assert "Stale upstream data" not in md
+    assert "Upstream freshness unknown" not in report.render_markdown(
+        SUMMARY, SPOTLIGHT, START, END, endpoint_updated={"food": END}, expected_endpoints=("food",))

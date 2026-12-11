@@ -45,9 +45,9 @@ def main() -> None:
             if raw_updated:
                 endpoint_updated[product] = dt.datetime.strptime(
                     raw_updated, "%Y-%m-%d").date()
-        except api.OpenFDAError as exc:
+        except (api.OpenFDAError, ValueError, TypeError) as exc:
             print(f"warning: could not read openFDA meta for {product}: {exc}")
-    data_through = min(endpoint_updated.values()) if endpoint_updated else None
+    data_through = min(endpoint_updated.values()) if len(endpoint_updated) == len(api.ENDPOINTS) else None
 
     records: list[dict] = []
     for product in api.ENDPOINTS:
@@ -103,7 +103,7 @@ def main() -> None:
     lag = analyze.lag_summary(records)
     (REPORTS / "daily_report.md").write_text(
         report.render_markdown(summary, spotlight, start, end, data_through,
-                               endpoint_updated=endpoint_updated, lag=lag,
+                               endpoint_updated=endpoint_updated, expected_endpoints=api.ENDPOINTS, lag=lag,
                                lag_by_class=analyze.lag_by_classification(records),
                                repeaters=analyze.repeat_recallers(records),
                                severity_by_product=analyze.severity_by_product(records),

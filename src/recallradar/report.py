@@ -67,7 +67,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     init_vs_rep: list[dict] | None = None,
                     class_i_conc: dict | None = None,
                     product_intervals: list[dict] | None = None,
-                    ongoing_intervals: list[dict] | None = None) -> str:
+                    ongoing_intervals: list[dict] | None = None,
+                    expected_endpoints: tuple[str, ...] = ()) -> str:
     generated_at = generated_at or dt.datetime.now(dt.timezone.utc)
     if endpoint_updated:
         parts = ", ".join(f"{ep} {d}" for ep, d in sorted(endpoint_updated.items()))
@@ -88,6 +89,10 @@ def render_markdown(summary: dict, spotlight: list[dict],
     banner = stale_banner(endpoint_updated, generated_at.date())
     if banner:
         lines += [banner, ""]
+    missing = sorted(set(expected_endpoints) - set(endpoint_updated or {}))
+    if missing:
+        lines += [f"> **Upstream freshness unknown:** no usable openFDA `last_updated` for "
+                  f"{', '.join(missing)}. Do not interpret a quiet endpoint as no recalls.", ""]
     lines += [
         "## By severity",
         "",
@@ -369,7 +374,7 @@ def plot_daily_counts(records: list[dict], out_path,
         ax.axvspan(data_through + dt.timedelta(days=0.5), window_end,
                    color="grey", alpha=0.12)
         midpoint = data_through + (window_end - data_through) / 2
-        ax.annotate("not yet published by openFDA",
+        ax.annotate("after earliest endpoint metadata date",
                     xy=(midpoint, ax.get_ylim()[1] * 0.5),
                     ha="center", fontsize=8, color="grey")
     fig.autofmt_xdate()
