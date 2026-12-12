@@ -28,6 +28,8 @@ def test_markdown_lists_per_endpoint_freshness():
                           "food": dt.date(2026, 11, 2),
                           "device": dt.date(2026, 11, 4)},
     )
+    assert "**3 recall records** across 2 report dates" in md
+    assert "Multiple records can belong to the same recall event" in md
     assert "drug 2026-11-04" in md
     assert "food 2026-11-02" in md
     assert "device 2026-11-04" in md

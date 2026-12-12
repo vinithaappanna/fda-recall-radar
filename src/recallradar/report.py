@@ -14,7 +14,7 @@ CLASS_ORDER = ["Class I", "Class II", "Class III"]
 
 
 def stale_banner(endpoint_updated: dict | None, today: dt.date, max_days: int = 7) -> str | None:
-    """Warning line when any openFDA endpoint has not published for more than
+    """Warning line when any openFDA endpoint's metadata date is older than
     `max_days` days, so a quiet report is not mistaken for a quiet month.
     Returns None when every endpoint is fresh or nothing is known."""
     if not endpoint_updated:
@@ -23,8 +23,8 @@ def stale_banner(endpoint_updated: dict | None, today: dt.date, max_days: int = 
     if not late:
         return None
     parts = ", ".join(f"{ep} {n} days" for ep, n in sorted(late.items()))
-    return (f"> **Stale upstream data:** openFDA has not published for over {max_days} days "
-            f"({parts}). Recent days may be missing here until it does.")
+    return (f"> **Stale upstream data:** openFDA metadata dates are over {max_days} days old "
+            f"({parts}). Recent report dates may be underrepresented.")
 
 
 def render_markdown(summary: dict, spotlight: list[dict],
@@ -83,7 +83,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
         f"Window: {window_start} to {window_end} (by report date). {freshness}"
         f"Generated {generated_at:%Y-%m-%d %H:%M} UTC.",
         "",
-        f"**{summary['total']} recalls** across {summary['days_with_recalls']} active days.",
+        f"**{summary['total']} recall records** across {summary['days_with_recalls']} report dates with records. "
+        "Multiple records can belong to the same recall event.",
         "",
     ]
     banner = stale_banner(endpoint_updated, generated_at.date())
