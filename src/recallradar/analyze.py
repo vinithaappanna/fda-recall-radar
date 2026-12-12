@@ -8,6 +8,8 @@ SEVERITY_RANK = {"Class I": 3, "Class II": 2, "Class III": 1}
 
 
 def parse_report_date(value: str) -> dt.date:
+    if not isinstance(value, str) or len(value) != 8 or not value.isascii() or not value.isdigit():
+        raise ValueError("expected an eight-digit date (YYYYMMDD)")
     return dt.datetime.strptime(value, "%Y%m%d").date()
 
 
@@ -45,9 +47,10 @@ def top_firms(records: list[dict], n: int = 10) -> list[tuple[str, int]]:
 def recalls_by_day(records: list[dict]) -> list[tuple[dt.date, int]]:
     counts: Counter = Counter()
     for rec in records:
-        raw = rec.get("report_date")
-        if raw:
-            counts[parse_report_date(raw)] += 1
+        try:
+            counts[parse_report_date(rec.get("report_date"))] += 1
+        except ValueError:
+            continue
     return sorted(counts.items())
 
 
@@ -86,6 +89,7 @@ def summarize(records: list[dict]) -> dict:
         "by_product_type": dict(product_type_counts(records)),
         "top_firms": top_firms(records),
         "days_with_recalls": len(by_day),
+        "undated_records": len(records) - sum(n for _, n in by_day),
         "first_day": by_day[0][0] if by_day else None,
         "last_day": by_day[-1][0] if by_day else None,
     }

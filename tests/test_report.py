@@ -145,3 +145,14 @@ def test_report_names_endpoints_without_freshness_metadata():
     assert "Stale upstream data" not in md
     assert "Upstream freshness unknown" not in report.render_markdown(
         SUMMARY, SPOTLIGHT, START, END, endpoint_updated={"food": END}, expected_endpoints=("food",))
+
+
+def test_unusable_dates_are_counted_but_excluded_from_date_series():
+    from recallradar import analyze
+
+    records = [{"report_date": v} for v in ("20261102", "2026112", "20261131", None, 20261103)]
+    summary = analyze.summarize(records)
+    assert summary["total"] == 5 and summary["days_with_recalls"] == 1
+    assert analyze.recalls_by_day(records) == [(dt.date(2026, 11, 2), 1)]
+    md = report.render_markdown(summary, analyze.most_severe(records), START, END)
+    assert "4 record(s) have no usable report date" in md

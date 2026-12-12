@@ -87,6 +87,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
         "Multiple records can belong to the same recall event.",
         "",
     ]
+    if summary.get("undated_records"):
+        lines += [f"{summary['undated_records']} record(s) have no usable report date and are excluded from counts by date.", ""]
     banner = stale_banner(endpoint_updated, generated_at.date())
     if banner:
         lines += [banner, ""]
