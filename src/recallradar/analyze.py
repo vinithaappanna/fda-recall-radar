@@ -85,6 +85,7 @@ def summarize(records: list[dict]) -> dict:
     by_day = recalls_by_day(records)
     return {
         "total": len(records),
+        "by_source_endpoint": dict(Counter(rec.get("source_endpoint") or "Unknown" for rec in records)),
         "by_classification": dict(classification_counts(records)),
         "by_product_type": dict(product_type_counts(records)),
         "top_firms": top_firms(records),

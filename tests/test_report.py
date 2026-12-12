@@ -156,3 +156,13 @@ def test_unusable_dates_are_counted_but_excluded_from_date_series():
     assert analyze.recalls_by_day(records) == [(dt.date(2026, 11, 2), 1)]
     md = report.render_markdown(summary, analyze.most_severe(records), START, END)
     assert "4 record(s) have no usable report date" in md
+
+
+def test_endpoint_counts_distinguish_source_from_product_and_show_zero():
+    from recallradar import analyze
+
+    rows = [{"source_endpoint": "device", "product_type": "Medical Devices"}, {}]
+    md = report.render_markdown(analyze.summarize(rows), [], START, END,
+                                expected_endpoints=("drug", "device"))
+    assert "| device | 1 |" in md and "| drug | 0 |" in md and "| Unknown | 1 |" in md
+    assert "not proof of no recall events" in md

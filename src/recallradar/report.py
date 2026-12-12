@@ -96,6 +96,14 @@ def render_markdown(summary: dict, spotlight: list[dict],
     if missing:
         lines += [f"> **Upstream freshness unknown:** no usable openFDA `last_updated` for "
                   f"{', '.join(missing)}. Do not interpret a quiet endpoint as no recalls.", ""]
+    if expected_endpoints:
+        endpoint_counts = summary.get("by_source_endpoint", {})
+        lines += ["## Retrieved records by source endpoint", "",
+                  "Counts after record deduplication. A zero means no records in this sample for that endpoint, not proof of no recall events.", "",
+                  "| Source endpoint | Records |", "| --- | ---: |"]
+        for endpoint in sorted(set(expected_endpoints) | set(endpoint_counts)):
+            lines.append(f"| {endpoint} | {endpoint_counts.get(endpoint, 0):,} |")
+        lines.append("")
     lines += [
         "## By severity",
         "",
