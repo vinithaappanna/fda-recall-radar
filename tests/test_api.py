@@ -92,3 +92,15 @@ def test_fetch_does_not_silently_return_a_full_page_at_limit():
             api.fetch_enforcement("food", start, end, session=session, max_pages=1)
     session = FakeSession([FakeResponse(200, {"results": batch, "meta": {"results": {"total": len(batch)}}})])
     assert api.fetch_enforcement("food", start, end, session=session, max_pages=1) == batch
+
+
+def test_fetch_rejects_premature_end_on_short_page_or_later_404(monkeypatch):
+    monkeypatch.setattr(api.time, "sleep", lambda seconds: None)
+    start, end = dt.date(2026, 11, 1), dt.date(2026, 11, 15)
+    full = [{"recall_number": str(i)} for i in range(api.PAGE_SIZE)]
+    for pages in (
+        [FakeResponse(200, {"results": full[:1], "meta": {"results": {"total": 2}}})],
+        [FakeResponse(200, {"results": full}), FakeResponse(404)],
+    ):
+        with pytest.raises(api.OpenFDAError, match="pagination ended"):
+            api.fetch_enforcement("drug", start, end, session=FakeSession(pages))

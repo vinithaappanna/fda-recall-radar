@@ -63,6 +63,8 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
             timeout=30,
         )
         if resp.status_code == 404:
+            if results:
+                raise OpenFDAError(f"{product} pagination ended unexpectedly after {len(results)} records")
             break
         if resp.status_code != 200:
             raise OpenFDAError(
@@ -72,11 +74,13 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
         batch = payload.get("results", [])
         results.extend(batch)
         total = payload.get("meta", {}).get("results", {}).get("total")
-        if isinstance(total, int) and len(results) >= total:
+        if type(total) is int and len(results) >= total:
             break
-        if page + 1 == max_pages and (len(batch) == PAGE_SIZE or isinstance(total, int) and total > len(results)):
+        if page + 1 == max_pages and (len(batch) == PAGE_SIZE or type(total) is int and total > len(results)):
             raise OpenFDAError(f"{product} result exceeds the {max_pages}-page fetch limit; narrow the report-date range")
         if len(batch) < PAGE_SIZE:
+            if type(total) is int and total > len(results):
+                raise OpenFDAError(f"{product} pagination ended before its advertised total")
             break
         time.sleep(0.25)
     return results
