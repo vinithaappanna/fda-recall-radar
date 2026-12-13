@@ -81,3 +81,14 @@ def test_fetch_meta_raises_on_error():
     session = FakeSession([FakeResponse(500, {})])
     with pytest.raises(api.OpenFDAError):
         api.fetch_meta("food", session=session)
+
+
+def test_fetch_does_not_silently_return_a_full_page_at_limit():
+    start, end = dt.date(2026, 11, 1), dt.date(2026, 11, 15)
+    batch = [{"recall_number": str(i)} for i in range(api.PAGE_SIZE)]
+    for meta in ({}, {"results": {"total": api.PAGE_SIZE + 1}}):
+        session = FakeSession([FakeResponse(200, {"results": batch, "meta": meta})])
+        with pytest.raises(api.OpenFDAError, match="fetch limit"):
+            api.fetch_enforcement("food", start, end, session=session, max_pages=1)
+    session = FakeSession([FakeResponse(200, {"results": batch, "meta": {"results": {"total": len(batch)}}})])
+    assert api.fetch_enforcement("food", start, end, session=session, max_pages=1) == batch

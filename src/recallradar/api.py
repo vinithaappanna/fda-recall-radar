@@ -53,6 +53,8 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
         raise ValueError(f"unknown product area {product!r}; expected one of {ENDPOINTS}")
     http = session or requests.Session()
     query = date_range_query("report_date", start, end)
+    if max_pages < 1:
+        raise ValueError("max_pages must be positive")
     results: list[dict] = []
     for page in range(max_pages):
         resp = http.get(
@@ -66,8 +68,14 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
             raise OpenFDAError(
                 f"openFDA returned {resp.status_code} for {product}: {resp.text[:200]}"
             )
-        batch = resp.json().get("results", [])
+        payload = resp.json()
+        batch = payload.get("results", [])
         results.extend(batch)
+        total = payload.get("meta", {}).get("results", {}).get("total")
+        if isinstance(total, int) and len(results) >= total:
+            break
+        if page + 1 == max_pages and (len(batch) == PAGE_SIZE or isinstance(total, int) and total > len(results)):
+            raise OpenFDAError(f"{product} result exceeds the {max_pages}-page fetch limit; narrow the report-date range")
         if len(batch) < PAGE_SIZE:
             break
         time.sleep(0.25)
