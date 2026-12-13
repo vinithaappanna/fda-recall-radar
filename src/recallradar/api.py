@@ -31,6 +31,16 @@ def date_range_query(field: str, start: dt.date, end: dt.date) -> str:
     return f"{field}:[{fda_date(start)} TO {fda_date(end)}]"
 
 
+def _response_object(resp, product: str) -> dict:
+    try:
+        payload = resp.json()
+    except ValueError as exc:
+        raise OpenFDAError(f"{product} response was not valid JSON") from exc
+    if not isinstance(payload, dict):
+        raise OpenFDAError(f"{product} response was not a JSON object")
+    return payload
+
+
 def fetch_meta(product: str, session=None) -> dict:
     """Return the openFDA meta block (includes last_updated) for an endpoint."""
     if product not in ENDPOINTS:
@@ -39,7 +49,10 @@ def fetch_meta(product: str, session=None) -> dict:
     resp = http.get(f"{BASE_URL}/{product}/enforcement.json", params={"limit": 1}, timeout=30)
     if resp.status_code != 200:
         raise OpenFDAError(f"openFDA returned {resp.status_code} for {product} meta")
-    return resp.json().get("meta", {})
+    meta = _response_object(resp, product).get("meta", {})
+    if not isinstance(meta, dict):
+        raise OpenFDAError(f"{product} response had invalid metadata")
+    return meta
 
 
 def fetch_enforcement(product: str, start: dt.date, end: dt.date,
@@ -70,10 +83,16 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
             raise OpenFDAError(
                 f"openFDA returned {resp.status_code} for {product}: {resp.text[:200]}"
             )
-        payload = resp.json()
-        batch = payload.get("results", [])
+        payload = _response_object(resp, product)
+        batch = payload.get("results")
+        if not isinstance(batch, list) or any(not isinstance(row, dict) for row in batch):
+            raise OpenFDAError(f"{product} response did not contain a list of records")
+        meta = payload.get("meta", {})
+        paging = meta.get("results", {}) if isinstance(meta, dict) else None
+        if not isinstance(paging, dict):
+            raise OpenFDAError(f"{product} response had invalid pagination metadata")
         results.extend(batch)
-        total = payload.get("meta", {}).get("results", {}).get("total")
+        total = paging.get("total")
         if type(total) is int and len(results) >= total:
             break
         if page + 1 == max_pages and (len(batch) == PAGE_SIZE or type(total) is int and total > len(results)):

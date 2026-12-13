@@ -104,3 +104,10 @@ def test_fetch_rejects_premature_end_on_short_page_or_later_404(monkeypatch):
     ):
         with pytest.raises(api.OpenFDAError, match="pagination ended"):
             api.fetch_enforcement("drug", start, end, session=FakeSession(pages))
+
+
+@pytest.mark.parametrize("payload", [{}, {"results": {}}, {"results": [1]}, {"results": [], "meta": None}])
+def test_fetch_rejects_invalid_success_response(payload):
+    day = dt.date(2026, 11, 1)
+    with pytest.raises(api.OpenFDAError):
+        api.fetch_enforcement("food", day, day, session=FakeSession([FakeResponse(200, payload)]))
