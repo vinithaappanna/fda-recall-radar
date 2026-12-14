@@ -41,12 +41,19 @@ def _response_object(resp, product: str) -> dict:
     return payload
 
 
+def _get(http, product, params):
+    try:
+        return http.get(f"{BASE_URL}/{product}/enforcement.json", params=params, timeout=30)
+    except requests.RequestException as exc:
+        raise OpenFDAError(f"openFDA request failed for {product} ({type(exc).__name__})") from exc
+
+
 def fetch_meta(product: str, session=None) -> dict:
     """Return the openFDA meta block (includes last_updated) for an endpoint."""
     if product not in ENDPOINTS:
         raise ValueError(f"unknown product area {product!r}; expected one of {ENDPOINTS}")
     http = session or requests.Session()
-    resp = http.get(f"{BASE_URL}/{product}/enforcement.json", params={"limit": 1}, timeout=30)
+    resp = _get(http, product, {"limit": 1})
     if resp.status_code != 200:
         raise OpenFDAError(f"openFDA returned {resp.status_code} for {product} meta")
     meta = _response_object(resp, product).get("meta", {})
@@ -71,11 +78,7 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
     results: list[dict] = []
     total = None
     for page in range(max_pages):
-        resp = http.get(
-            f"{BASE_URL}/{product}/enforcement.json",
-            params={"search": query, "limit": PAGE_SIZE, "skip": page * PAGE_SIZE},
-            timeout=30,
-        )
+        resp = _get(http, product, {"search": query, "limit": PAGE_SIZE, "skip": page * PAGE_SIZE})
         if resp.status_code == 404:
             if results:
                 raise OpenFDAError(f"{product} pagination ended unexpectedly after {len(results)} records")

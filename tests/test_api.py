@@ -121,3 +121,17 @@ def test_fetch_keeps_advertised_total_across_pages(monkeypatch):
     for second in ({"results": rows[:1]}, {"results": rows[:1], "meta": {"results": {"total": len(rows) + 1}}}):
         with pytest.raises(api.OpenFDAError):
             api.fetch_enforcement("food", day, day, session=FakeSession([first, FakeResponse(200, second)]))
+
+
+def test_transport_timeout_is_reported_as_openfda_error():
+    import requests
+
+    class TimeoutSession:
+        def get(self, *args, **kwargs):
+            raise requests.Timeout()
+
+    day = dt.date(2026, 12, 1)
+    with pytest.raises(api.OpenFDAError, match=r"food \(Timeout\)"):
+        api.fetch_meta("food", session=TimeoutSession())
+    with pytest.raises(api.OpenFDAError, match=r"drug \(Timeout\)"):
+        api.fetch_enforcement("drug", day, day, session=TimeoutSession())
