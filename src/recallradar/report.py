@@ -92,6 +92,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
     banner = stale_banner(endpoint_updated, generated_at.date())
     if banner:
         lines += [banner, ""]
+    future = sorted(ep for ep, day in (endpoint_updated or {}).items() if day > generated_at.date())
+    if future:
+        lines += [f"> **Upstream freshness unknown:** metadata dates in the future for {', '.join(future)}.", ""]
     missing = sorted(set(expected_endpoints) - set(endpoint_updated or {}))
     if missing:
         lines += [f"> **Upstream freshness unknown:** no usable openFDA `last_updated` for "

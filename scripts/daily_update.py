@@ -36,7 +36,7 @@ def main() -> None:
 
     # Freshness is per endpoint: drug, food and device publish on their own
     # schedules, so track each one's last_updated instead of implying one
-    # universal date. The chart shades from the freshest common cutoff.
+    # universal date. Shade only when every metadata date is usable.
     endpoint_updated: dict[str, dt.date] = {}
     for product in api.ENDPOINTS:
         try:
@@ -47,7 +47,9 @@ def main() -> None:
                     raw_updated, "%Y-%m-%d").date()
         except (api.OpenFDAError, ValueError, TypeError) as exc:
             print(f"warning: could not read openFDA meta for {product}: {exc}")
-    data_through = min(endpoint_updated.values()) if len(endpoint_updated) == len(api.ENDPOINTS) else None
+    data_through = (min(endpoint_updated.values())
+                    if len(endpoint_updated) == len(api.ENDPOINTS) and max(endpoint_updated.values()) <= end
+                    else None)
 
     records: list[dict] = []
     for product in api.ENDPOINTS:

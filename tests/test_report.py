@@ -166,3 +166,10 @@ def test_endpoint_counts_distinguish_source_from_product_and_show_zero():
                                 expected_endpoints=("drug", "device"))
     assert "| device | 1 |" in md and "| drug | 0 |" in md and "| Unknown | 1 |" in md
     assert "not proof of no recall events" in md
+
+
+def test_report_warns_when_endpoint_metadata_is_in_future():
+    md = report.render_markdown(SUMMARY, SPOTLIGHT, START, END,
+                                endpoint_updated={"drug": END + dt.timedelta(days=1), "food": END},
+                                generated_at=dt.datetime.combine(END, dt.time(12), dt.timezone.utc))
+    assert "metadata dates in the future for drug" in md
