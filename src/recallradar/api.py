@@ -69,6 +69,7 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
     if max_pages < 1:
         raise ValueError("max_pages must be positive")
     results: list[dict] = []
+    total = None
     for page in range(max_pages):
         resp = http.get(
             f"{BASE_URL}/{product}/enforcement.json",
@@ -92,8 +93,16 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
         if not isinstance(paging, dict):
             raise OpenFDAError(f"{product} response had invalid pagination metadata")
         results.extend(batch)
-        total = paging.get("total")
-        if type(total) is int and len(results) >= total:
+        if "total" in paging:
+            advertised = paging["total"]
+            if type(advertised) is not int or advertised < 0:
+                raise OpenFDAError(f"{product} response had an invalid result total")
+            if total is not None and advertised != total:
+                raise OpenFDAError(f"{product} advertised result total changed during pagination")
+            total = advertised
+        if total is not None and len(results) > total:
+            raise OpenFDAError(f"{product} returned more records than its advertised total")
+        if total == len(results):
             break
         if page + 1 == max_pages and (len(batch) == PAGE_SIZE or type(total) is int and total > len(results)):
             raise OpenFDAError(f"{product} result exceeds the {max_pages}-page fetch limit; narrow the report-date range")

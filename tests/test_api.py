@@ -111,3 +111,13 @@ def test_fetch_rejects_invalid_success_response(payload):
     day = dt.date(2026, 11, 1)
     with pytest.raises(api.OpenFDAError):
         api.fetch_enforcement("food", day, day, session=FakeSession([FakeResponse(200, payload)]))
+
+
+def test_fetch_keeps_advertised_total_across_pages(monkeypatch):
+    monkeypatch.setattr(api.time, "sleep", lambda _: None)
+    day = dt.date(2026, 12, 1)
+    rows = [{"recall_number": str(i)} for i in range(api.PAGE_SIZE)]
+    first = FakeResponse(200, {"results": rows, "meta": {"results": {"total": len(rows) + 2}}})
+    for second in ({"results": rows[:1]}, {"results": rows[:1], "meta": {"results": {"total": len(rows) + 1}}}):
+        with pytest.raises(api.OpenFDAError):
+            api.fetch_enforcement("food", day, day, session=FakeSession([first, FakeResponse(200, second)]))
