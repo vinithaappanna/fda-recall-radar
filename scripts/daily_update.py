@@ -34,7 +34,7 @@ def load_history(path: Path) -> dict:
         rows = {}
         for row in reader:
             key = row["recall_number"]
-            if None in row or None in row.values() or not key.strip():
+            if None in row or None in row.values() or not key.strip() or key != key.strip():
                 raise ValueError(f"Invalid recall archive row ending at line {reader.line_num}")
             if key in rows:
                 raise ValueError(f"Duplicate recall number in archive at line {reader.line_num}")
@@ -61,6 +61,9 @@ def main() -> None:
     end = dt.date.today()
     start = end - dt.timedelta(days=WINDOW_DAYS)
 
+    history_path = DATA / "recalls_history.csv"
+    history = load_history(history_path)
+
     # Freshness is per endpoint: drug, food and device publish on their own
     # schedules, so track each one's last_updated instead of implying one
     # universal date. Shade only when every metadata date is usable.
@@ -85,13 +88,11 @@ def main() -> None:
             rec["source_endpoint"] = product
             records.append(rec)
     records = analyze.dedupe_by_recall_number(records)
-    print(f"fetched {len(records)} unique recalls for {start}..{end}")
+    print(f"fetched {len(records)} recall records after ID deduplication for {start}..{end}")
 
     DATA.mkdir(exist_ok=True)
     REPORTS.mkdir(exist_ok=True)
 
-    history_path = DATA / "recalls_history.csv"
-    history = load_history(history_path)
     new = 0
     enriched = 0
     status_changes: list[dict] = []
@@ -122,8 +123,8 @@ def main() -> None:
         print(f"updated {len(status_changes)} archived fields that FDA changed (status or classification); logged in data/field_changes.csv")
     unkeyed = sum(1 for rec in records if not rec.get("recall_number"))
     if unkeyed:
-        print(f"note: {unkeyed} recalls have no recall_number: reported, not archived")
-    print(f"archived {new} new recalls; history now holds {len(history)}")
+        print(f"note: {unkeyed} recall records have no recall_number: reported, not archived")
+    print(f"archived {new} new recall records; history now holds {len(history)}")
 
     summary = analyze.summarize(records)
     spotlight = analyze.most_severe(records)

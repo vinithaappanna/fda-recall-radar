@@ -25,3 +25,24 @@ def test_failed_archive_write_leaves_original_intact(tmp_path):
     with pytest.raises(ValueError):
         update.write_history(archive, {'R2': {'recall_number': 'R2', 'unknown': 'bad'}})
     assert before == archive.read_bytes() and list(tmp_path.iterdir()) == [archive]
+
+
+@pytest.mark.parametrize('invalid_id', [' R1', 'R1 ', '   ', ''])
+def test_bad_archived_id_stops_before_fetch_or_publication(tmp_path, monkeypatch, invalid_id):
+    from unittest.mock import Mock
+
+    archive = tmp_path / 'recalls_history.csv'
+    update.write_history(archive, {'fixture': {'recall_number': invalid_id}})
+    before = archive.read_bytes()
+    reports = tmp_path / 'reports'
+    reports.mkdir()
+    report = reports / 'daily_report.md'
+    report.write_text('prior report')
+    fetch = Mock()
+    monkeypatch.setattr(update, 'DATA', tmp_path)
+    monkeypatch.setattr(update, 'REPORTS', reports)
+    monkeypatch.setattr(update.api, 'fetch_meta', fetch)
+    with pytest.raises(ValueError, match='Invalid recall archive row'):
+        update.main()
+    fetch.assert_not_called()
+    assert archive.read_bytes() == before and report.read_text() == 'prior report'
