@@ -91,6 +91,10 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
         batch = payload.get("results")
         if not isinstance(batch, list) or any(not isinstance(row, dict) for row in batch):
             raise OpenFDAError(f"{product} response did not contain a list of records")
+        for row in batch:
+            number = row.get("recall_number")
+            if number is not None and (not isinstance(number, str) or number != number.strip()):
+                raise OpenFDAError(f"{product} response had a malformed recall number")
         meta = payload.get("meta", {})
         paging = meta.get("results", {}) if isinstance(meta, dict) else None
         if not isinstance(paging, dict):

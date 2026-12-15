@@ -135,3 +135,14 @@ def test_transport_timeout_is_reported_as_openfda_error():
         api.fetch_meta("food", session=TimeoutSession())
     with pytest.raises(api.OpenFDAError, match=r"drug \(Timeout\)"):
         api.fetch_enforcement("drug", day, day, session=TimeoutSession())
+
+
+def test_fetch_rejects_malformed_recall_ids_but_keeps_unnumbered_records():
+    day = dt.date(2026, 12, 15)
+    for number in (123, [], " R1 "):
+        with pytest.raises(api.OpenFDAError, match="malformed recall number"):
+            api.fetch_enforcement("food", day, day, session=FakeSession([
+                FakeResponse(200, {"results": [{"recall_number": number}]})]))
+    records = [{"recall_number": None}, {"recall_number": ""}, {}]
+    assert api.fetch_enforcement("food", day, day, session=FakeSession([
+        FakeResponse(200, {"results": records})])) == records
