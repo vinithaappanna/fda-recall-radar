@@ -8,6 +8,7 @@ import csv
 import datetime as dt
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -27,7 +28,33 @@ def load_history(path: Path) -> dict:
     if not path.exists():
         return {}
     with path.open(newline="", encoding="utf-8") as fh:
-        return {row["recall_number"]: row for row in csv.DictReader(fh)}
+        reader = csv.DictReader(fh, strict=True)
+        if reader.fieldnames != FIELDNAMES:
+            raise ValueError("Recall archive header does not match the expected columns")
+        rows = {}
+        for row in reader:
+            key = row["recall_number"]
+            if None in row or None in row.values() or not key.strip():
+                raise ValueError(f"Invalid recall archive row ending at line {reader.line_num}")
+            if key in rows:
+                raise ValueError(f"Duplicate recall number in archive at line {reader.line_num}")
+            rows[key] = row
+        return rows
+
+
+def write_history(path: Path, history: dict) -> None:
+    temp = None
+    try:
+        with NamedTemporaryFile(mode="w", newline="", encoding="utf-8", delete=False,
+                                dir=path.parent, prefix=f".{path.name}-") as fh:
+            temp = Path(fh.name)
+            writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
+            writer.writeheader()
+            writer.writerows(history.values())
+        temp.replace(path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
 
 
 def main() -> None:
@@ -82,10 +109,8 @@ def main() -> None:
                 status_changes.append({"seen_on": end.isoformat(), "recall_number": key, **ch})
     if enriched:
         print(f"backfilled recall_initiation_date on {enriched} archived recalls")
-    with history_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
-        writer.writeheader()
-        writer.writerows(history.values())
+    if new or enriched or status_changes or not history_path.exists():
+        write_history(history_path, history)
     if status_changes:
         log_path = DATA / "field_changes.csv"
         fresh_log = not log_path.exists()
