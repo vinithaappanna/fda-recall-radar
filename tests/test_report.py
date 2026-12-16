@@ -34,18 +34,18 @@ def test_markdown_lists_per_endpoint_freshness():
     assert "food 2026-11-02" in md
     assert "device 2026-11-04" in md
     # per-endpoint line replaces the single blanket date
-    assert "published through 2026-11-04" not in md
+    assert "Earliest openFDA endpoint metadata date: 2026-11-04" not in md
 
 
 def test_markdown_falls_back_to_single_date():
     md = report.render_markdown(SUMMARY, SPOTLIGHT, START, END,
                                 data_through=dt.date(2026, 11, 4))
-    assert "published through 2026-11-04" in md
+    assert "Earliest openFDA endpoint metadata date: 2026-11-04" in md
 
 
 def test_markdown_omits_freshness_when_unknown():
     md = report.render_markdown(SUMMARY, SPOTLIGHT, START, END)
-    assert "published through" not in md
+    assert "Earliest openFDA endpoint metadata date" not in md
     assert "last_updated" not in md
 
 
@@ -173,3 +173,13 @@ def test_report_warns_when_endpoint_metadata_is_in_future():
                                 endpoint_updated={"drug": END + dt.timedelta(days=1), "food": END},
                                 generated_at=dt.datetime.combine(END, dt.time(12), dt.timezone.utc))
     assert "metadata dates in the future for drug" in md
+
+
+def test_latest_retrieved_record_does_not_represent_endpoint_freshness():
+    latest = dt.date(2026, 11, 9)
+    md = report.render_markdown(dict(SUMMARY, last_day=latest), SPOTLIGHT, START, END,
+                                data_through=END)
+    assert f'Latest report date with a retrieved record: {latest}' in md
+    assert f'Earliest openFDA endpoint metadata date: {END}' in md
+    assert 'not the completeness of the source' in md
+    assert 'data published through' not in md

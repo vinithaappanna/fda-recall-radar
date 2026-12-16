@@ -74,7 +74,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
         parts = ", ".join(f"{ep} {d}" for ep, d in sorted(endpoint_updated.items()))
         freshness = f"openFDA last_updated by endpoint: {parts}. "
     elif data_through:
-        freshness = f"openFDA data published through {data_through}. "
+        freshness = f"Earliest openFDA endpoint metadata date: {data_through}. "
     else:
         freshness = ""
     lines = [
@@ -87,6 +87,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
         "Multiple records can belong to the same recall event.",
         "",
     ]
+    if summary.get("last_day"):
+        lines += [f"Latest report date with a retrieved record: {summary['last_day']}. "
+                  "That date describes this sample, not the completeness of the source.", ""]
     if summary.get("undated_records"):
         lines += [f"{summary['undated_records']} record(s) have no usable report date and are excluded from counts by date.", ""]
     banner = stale_banner(endpoint_updated, generated_at.date())
