@@ -104,12 +104,12 @@ def main() -> None:
             history[key] = {name: rec.get(name, "") for name in FIELDNAMES}
             new += 1
         else:
-            if analyze.backfill_fields(history[key], rec, ["recall_initiation_date"]):
+            if analyze.backfill_initiation_date(history[key], rec):
                 enriched += 1
             for ch in analyze.refresh_fields(history[key], rec, ["status", "classification"]):
                 status_changes.append({"seen_on": end.isoformat(), "recall_number": key, **ch})
     if enriched:
-        print(f"backfilled recall_initiation_date on {enriched} archived recalls")
+        print(f"backfilled recall_initiation_date on {enriched} archived recall records")
     if new or enriched or status_changes or not history_path.exists():
         write_history(history_path, history)
     if status_changes:

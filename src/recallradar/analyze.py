@@ -110,6 +110,17 @@ def backfill_fields(existing: dict, fresh: dict, fields: list[str]) -> bool:
     return changed
 
 
+
+def backfill_initiation_date(existing: dict, fresh: dict) -> bool:
+    """Fill an empty archive date only when it can support a valid reporting lag."""
+    try:
+        initiated = parse_report_date(fresh.get("recall_initiation_date"))
+        reported = parse_report_date(existing.get("report_date"))
+    except ValueError:
+        return False
+    return initiated <= reported and backfill_fields(existing, fresh, ["recall_initiation_date"])
+
+
 def refresh_fields(existing: dict, fresh: dict, fields: list[str]) -> list[dict]:
     """Update archived fields that FDA has since changed (status Ongoing -> Completed, a
     reclassification). Unlike backfill_fields, a non-blank fresh value replaces a different

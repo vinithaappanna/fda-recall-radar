@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-15 to 2026-12-15 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-15 20:04 UTC.
+Window: 2026-11-16 to 2026-12-16 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-16 12:04 UTC.
 
 **312 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -127,9 +127,9 @@ Open recalls by product type (Ongoing status, age since initiation; open means F
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 232 | 69.5 | 1740 | 33 |
-| Food | 53 | 46 | 271 | 2 |
-| Drugs | 23 | 49 | 237 | 1 |
+| Devices | 232 | 70.5 | 1741 | 34 |
+| Food | 53 | 47 | 272 | 3 |
+| Drugs | 23 | 50 | 238 | 1 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -308,10 +308,10 @@ Days since initiation for recalls still marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 61 | 46 | 271 | 3 |
-| Class II | 242 | 69 | 1740 | 33 |
-| Class III | 3 | 60 | 68 | 0 |
-| Not Yet Classified | 2 | 57.5 | 83 | 0 |
+| Class I | 61 | 47 | 272 | 3 |
+| Class II | 242 | 70 | 1741 | 35 |
+| Class III | 3 | 61 | 69 | 0 |
+| Not Yet Classified | 2 | 58.5 | 84 | 0 |
 
 ## Reason themes by month
 
@@ -349,15 +349,15 @@ Longest-open recalls still marked Ongoing, by days since initiation.
 
 | Recall | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1740 |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1090 |
-| Z-0386-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 606 |
-| Z-0385-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 606 |
-| Z-0384-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 606 |
+| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1741 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1091 |
+| Z-0386-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 607 |
+| Z-0385-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 607 |
+| Z-0384-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 607 |
 
 ## Source data notes
 
-Scope: the 312 recalls with a report date in the rolling window 2026-11-15 to 2026-12-15, not the whole archive (781 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 312 recalls with a report date in the rolling window 2026-11-16 to 2026-12-16, not the whole archive (781 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
 _Window total includes 2 recalls with no recall_number; they are reported here but cannot be keyed into the archive._
 

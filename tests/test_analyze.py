@@ -874,3 +874,13 @@ def test_slow_record_clusters_group_by_firm_and_initiation_date_and_skip_bad_row
                    {"classification": "Class II", "slow_records": 1, "groups": 1, "largest_group": 1}]
     assert analyze.slow_record_clusters(recs, slow_days=100) == []
     assert analyze.slow_record_clusters([]) == []
+
+
+def test_archive_date_backfill_requires_a_parseable_nonnegative_lag():
+    archived = {'report_date': '20261201', 'recall_initiation_date': ''}
+    for rejected in ('20261202', '20261131', '2026111', None, 20261130):
+        assert not analyze.backfill_initiation_date(archived, {'recall_initiation_date': rejected})
+        assert not archived['recall_initiation_date']
+    assert analyze.backfill_initiation_date(archived, {'recall_initiation_date': '20261201'})
+    assert not analyze.backfill_initiation_date(archived, {'recall_initiation_date': '20261130'})
+    assert archived['recall_initiation_date'] == '20261201'
