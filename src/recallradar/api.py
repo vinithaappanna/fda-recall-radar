@@ -95,6 +95,12 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
             number = row.get("recall_number")
             if number is not None and (not isinstance(number, str) or number != number.strip()):
                 raise OpenFDAError(f"{product} response had a malformed recall number")
+            # These optional fields feed the archive or public report. Lists and
+            # objects would otherwise reach text parsing or grouping later.
+            for key in ("report_date", "recall_initiation_date", "classification", "product_type",
+                        "recalling_firm", "reason_for_recall", "status"):
+                if row.get(key) is not None and not isinstance(row[key], str):
+                    raise OpenFDAError(f"{product} response had a non-text {key}")
         meta = payload.get("meta", {})
         paging = meta.get("results", {}) if isinstance(meta, dict) else None
         if not isinstance(paging, dict):

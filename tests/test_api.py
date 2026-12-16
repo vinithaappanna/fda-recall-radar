@@ -146,3 +146,15 @@ def test_fetch_rejects_malformed_recall_ids_but_keeps_unnumbered_records():
     records = [{"recall_number": None}, {"recall_number": ""}, {}]
     assert api.fetch_enforcement("food", day, day, session=FakeSession([
         FakeResponse(200, {"results": records})])) == records
+
+
+@pytest.mark.parametrize('field', ['report_date', 'recall_initiation_date', 'classification',
+                                  'product_type', 'recalling_firm', 'reason_for_recall', 'status'])
+def test_enforcement_checks_shape_of_optional_fields_used_in_reports(field):
+    day = dt.date(2026, 12, 16)
+    bad = FakeResponse(200, {'results': [{'recall_number': 'R1', field: {'not': 'text'}}]})
+    with pytest.raises(api.OpenFDAError, match=f'non-text {field}'):
+        api.fetch_enforcement('food', day, day, session=FakeSession([bad]))
+    good = {'recall_number': 'R1', field: None}
+    assert api.fetch_enforcement('food', day, day, session=FakeSession([
+        FakeResponse(200, {'results': [good]})])) == [good]
