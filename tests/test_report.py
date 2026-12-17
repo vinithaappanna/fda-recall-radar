@@ -183,3 +183,20 @@ def test_latest_retrieved_record_does_not_represent_endpoint_freshness():
     assert f'Earliest openFDA endpoint metadata date: {END}' in md
     assert 'not the completeness of the source' in md
     assert 'data published through' not in md
+
+
+def test_outdated_metadata_shading_does_not_extend_requested_chart_window(tmp_path, monkeypatch):
+    from matplotlib.axes import Axes
+
+    spans = []
+    original = Axes.axvspan
+
+    def capture(self, left, right, **kwargs):
+        spans.append((left, right))
+        return original(self, left, right, **kwargs)
+
+    monkeypatch.setattr(Axes, 'axvspan', capture)
+    assert report.plot_daily_counts([], tmp_path / 'chart.png', START, END, START - dt.timedelta(days=90))
+    (left, right), = spans
+    assert (left + dt.timedelta(hours=12)).date() == START
+    assert right.date() == END

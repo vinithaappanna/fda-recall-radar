@@ -388,7 +388,8 @@ def plot_daily_counts(records: list[dict], out_path,
     ax.set_ylabel("Recall records (not distinct events)")
     ax.margins(x=0.01)
     if data_through and data_through < window_end:
-        left = dt.datetime.combine(data_through, dt.time(12))
+        left = max(dt.datetime.combine(data_through, dt.time(12)),
+                   dt.datetime.combine(window_start, dt.time.min) - dt.timedelta(hours=12))
         right = dt.datetime.combine(window_end, dt.time(12))
         ax.axvspan(left, right, color="grey", alpha=0.16,
                    label="After earliest endpoint metadata date")
