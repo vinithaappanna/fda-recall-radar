@@ -656,3 +656,17 @@ def test_ongoingintervals_shares_status_case_minimum_and_recency_note(tmp_path, 
     assert {r["product_type"] for r in json.loads(capsys.readouterr().out)["product_types"]} == {"Drugs"}
     assert cli.main(["ongoingintervals", "--min", "20"], archive=p) == 1
     assert "no product type" in capsys.readouterr().out
+
+
+def test_coverage_excludes_invalid_report_dates_and_counts_affected_rows():
+    rows = [{"report_date": value} for value in
+            ("20261104", " 20261104 ", "20261118", "20260230", "abcdefgh", "", None, 20261201)]
+    base = cli.archive_coverage(rows)
+    detail = cli.coverage_detail(rows)
+    assert base["rows_without_valid_report_date"] == 5 and base["rows"] == 8
+    assert base["first_report_date"] == "20261104" and base["last_report_date"] == "20261118"
+    assert base["report_dates"] == 2 and detail["gaps_days"] == [14]
+    assert all(detail[key] == value for key, value in base.items())
+    invalid_only = cli.coverage_detail(rows[3:])
+    assert invalid_only["first_report_date"] is None and invalid_only["report_dates"] == 0
+    assert invalid_only["rows_without_valid_report_date"] == 5

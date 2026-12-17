@@ -256,15 +256,34 @@ def top_firms(rows: list[dict], n: int = 5, min_recalls: int = 1) -> dict:
                     for k, v in ranked]}
 
 
+def _coverage_dates(rows: list[dict]) -> tuple[list[str], int]:
+    dates = set()
+    excluded = 0
+    for row in rows:
+        value = row.get("report_date")
+        value = value.strip() if isinstance(value, str) else value
+        try:
+            parse_report_date(value)
+        except ValueError:
+            excluded += 1
+        else:
+            dates.add(value)
+    return sorted(dates), excluded
+
+
 def archive_coverage(rows: list[dict]) -> dict:
+    """Show coverage over valid report dates and count excluded rows."""
+    return _archive_coverage(rows, *_coverage_dates(rows))
+
+
+def _archive_coverage(rows: list[dict], dates: list[str], excluded: int) -> dict:
     """What period the local archive covers: first and last report date, number
     of distinct report dates and rows. Every query here describes this sample
     only, which began when tracking started and is not the full FDA database.
     Counts of rows per date, week or month can reflect how and when records
     were collected as much as real recall activity."""
-    dates = sorted({(r.get("report_date") or "").strip() for r in rows if len((r.get("report_date") or "").strip()) == 8})
     return {"first_report_date": dates[0] if dates else None, "last_report_date": dates[-1] if dates else None,
-            "report_dates": len(dates), "rows": len(rows),
+            "report_dates": len(dates), "rows": len(rows), "rows_without_valid_report_date": excluded,
             "limitation": "limited sample: this archive covers only the period shown, not the full FDA record; "
                           "with few report dates, patterns may reflect collection and posting timing, "
                           "so none of these outputs establish real surges, trends or FDA posting practice"}
@@ -276,10 +295,10 @@ def coverage_detail(rows: list[dict], today: dt.date | None = None) -> dict:
     how many days old the newest report date is (against `today`, default the
     current date). Gaps and weekdays are descriptive of this archive's collection
     and say nothing certain about how FDA publishes."""
-    base = archive_coverage(rows)
-    if not base["report_dates"]:
+    ds, excluded = _coverage_dates(rows)
+    base = _archive_coverage(rows, ds, excluded)
+    if not ds:
         return base
-    ds = sorted({(r.get("report_date") or "").strip() for r in rows if len((r.get("report_date") or "").strip()) == 8})
     parsed = [parse_report_date(d) for d in ds]
     return {**base,
             "weekdays": sorted({d.strftime("%A") for d in parsed}),
