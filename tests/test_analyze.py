@@ -199,7 +199,7 @@ def test_report_notes_unarchived_recalls():
     from recallradar import report
     args = ({"total": 5, "days_with_recalls": 1, "by_classification": {}, "by_product_type": {}, "top_firms": []},
             [], dt.date(2026, 10, 1), dt.date(2026, 10, 30))
-    assert "2 recalls with no recall_number" in report.render_markdown(*args, unarchived=2)
+    assert "2 recall records with no recall_number" in report.render_markdown(*args, unarchived=2)
     assert "no recall_number" not in report.render_markdown(*args)
 
 
@@ -418,8 +418,8 @@ def test_source_notes_section_renders_only_with_records():
     scoped = report.render_markdown(*args, unarchived=2, archive_size=462, quality_notes={
         "records": 394, "missing_initiation": 0, "bad_dates": 0,
         "report_before_initiation": 0, "missing_classification": 0})
-    assert "the 394 recalls with a report date in the rolling window 2026-11-01 to 2026-11-18" in scoped
-    assert "462 recalls keyed by recall_number" in scoped and "2 of the window recalls have no recall_number" in scoped
+    assert "the 394 recall records with a report date in the rolling window 2026-11-01 to 2026-11-18" in scoped
+    assert "462 records keyed by recall_number" in scoped and "2 of the window records have no recall_number" in scoped
 
 
 def test_open_recall_age_counts_long_open_strictly_over_threshold():
@@ -456,7 +456,7 @@ def test_firm_concentration_section_renders():
     conc = {"firms": 4, "recalls": 8, "top": 2, "top_share": 0.75, "top_class_i_share": 0.75,
             "top_firms": [("A", 3), ("B", 3)]}
     md = report.render_markdown(summary, [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), concentration=conc)
-    assert "top 2 firms account for 75% of recalls" in md and "- A: 3" in md
+    assert "top 2 firms account for 75% of recall records" in md and "- A: 3" in md
 
 
 def test_plot_top_firms_renders_and_handles_long_names_and_empty(tmp_path):

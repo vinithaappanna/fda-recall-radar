@@ -200,3 +200,12 @@ def test_outdated_metadata_shading_does_not_extend_requested_chart_window(tmp_pa
     (left, right), = spans
     assert (left + dt.timedelta(hours=12)).date() == START
     assert right.date() == END
+
+
+def test_report_table_headers_and_alt_text_use_record_grain():
+    md = report.render_markdown(SUMMARY, SPOTLIGHT, START, END, unarchived=2)
+    assert "| Classification | Recall records |" in md
+    assert "| Product type | Recall records |" in md
+    assert "![Recall records per report date](recalls_last_30d.png)" in md
+    assert "2 recall records with no recall_number" in md
+    assert "Multiple records can belong to the same recall event" in md

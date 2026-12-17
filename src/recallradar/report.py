@@ -113,36 +113,36 @@ def render_markdown(summary: dict, spotlight: list[dict],
     lines += [
         "## By severity",
         "",
-        "| Classification | Recalls |",
+        "| Classification | Recall records |",
         "| --- | ---: |",
     ]
     for cls in CLASS_ORDER:
         lines.append(f"| {cls} | {summary['by_classification'].get(cls, 0)} |")
-    lines += ["", "## By product area", "", "| Product type | Recalls |", "| --- | ---: |"]
+    lines += ["", "## By product area", "", "| Product type | Recall records |", "| --- | ---: |"]
     for ptype, count in sorted(summary["by_product_type"].items(), key=lambda kv: -kv[1]):
         lines.append(f"| {ptype} | {count} |")
     if lag and lag.get("count"):
         lines += [
             "", "## Reporting lag", "",
             f"Days from recall initiation to the enforcement report, over the "
-            f"{lag['count']} recalls in the window with both dates: "
+            f"{lag['count']} recall records in the window with both dates: "
             f"median **{lag['median']}**, p90 {lag['p90']}, longest {lag['max']}.",
         ]
     if lag_by_class:
-        lines += ["", "| Classification | Recalls | Median lag | p90 |",
+        lines += ["", "| Classification | Recall records | Median lag | p90 |",
                   "| --- | ---: | ---: | ---: |"]
         for cls in CLASS_ORDER:
             if cls in lag_by_class:
                 row = lag_by_class[cls]
                 lines.append(f"| {cls} | {row['count']} | {row['median']} | {row['p90']} |")
     if lag_dist and any(b["recalls"] for b in lag_dist):
-        lines += ["", "Lag distribution (recalls with both dates):", "",
-                  "| Lag | Recalls | Share |", "| --- | ---: | ---: |"]
+        lines += ["", "Lag distribution (records with both dates):", "",
+                  "| Lag | Recall records | Share |", "| --- | ---: | ---: |"]
         for b in lag_dist:
             lines.append(f"| {b['bucket']} | {b['recalls']} | {b['share']:.1%} |")
     if firm_class_mix:
-        lines += ["", "Firms with the highest Class I share (3+ recalls in the window; small counts are noisy):", "",
-                  "| Firm | Recalls | Class I | Class I share |", "| --- | ---: | ---: | ---: |"]
+        lines += ["", "Firms with the highest Class I share (3+ recall records in the window; small counts are noisy):", "",
+                  "| Firm | Recall records | Class I | Class I share |", "| --- | ---: | ---: | ---: |"]
         for f in firm_class_mix:
             lines.append(f"| {f['firm']} | {f['recalls']} | {f['class_i']} | {f['class_i_share']:.1%} |")
     if date_gaps and date_gaps.get("report_dates", 0):
@@ -158,84 +158,84 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for g in date_gaps["longest"]:
             lines.append(f"| {g['from']} | {g['to']} | {g['days']} |")
     if lag_months:
-        lines += ["", "Median lag by report month (months with 10+ recalls; reflects openFDA batch timing):", "",
-                  "| Report month | Recalls | Median lag (days) |", "| --- | ---: | ---: |"]
+        lines += ["", "Median lag by report month (months with 10+ recall records; timing can reflect collection and posting):", "",
+                  "| Report month | Recall records | Median lag (days) |", "| --- | ---: | ---: |"]
         for m in lag_months:
             lines.append(f"| {m['month']} | {m['recalls']} | {m['median_lag']:g} |")
     if status_classes:
         lines += ["", "Recall status by classification (current window; Ongoing means FDA has not yet "
                   "terminated the recall, not that products remain on shelves):", "",
-                  "| Classification | Recalls | Ongoing | Ongoing share |", "| --- | ---: | ---: | ---: |"]
+                  "| Classification | Recall records | Ongoing | Ongoing share |", "| --- | ---: | ---: | ---: |"]
         for c in status_classes:
             lines.append(f"| {c['classification']} | {c['recalls']} | {c['ongoing']} | {c['ongoing_share']:.1%} |")
     if ongoing_intervals:
-        lines += ["", "Ongoing share by product type with 95% Wilson intervals (types under 10 recalls skipped; Ongoing means FDA has not "
-                  "terminated the recall; recent recalls are more likely to be open, so this mixes status with recall age):", "",
-                  "| Product type | Recalls | Ongoing | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
+        lines += ["", "Ongoing share by product type with 95% Wilson intervals (types under 10 recall records skipped; Ongoing means FDA has not "
+                  "terminated the recall; recent records are more likely to be open, so this mixes status with recall age):", "",
+                  "| Product type | Recall records | Ongoing | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
         for r in ongoing_intervals:
             lines.append(f"| {r['product_type']} | {r['recalls']} | {r['ongoing']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
     if product_intervals:
-        lines += ["", "Class I share by product type with 95% Wilson intervals (types under 10 recalls skipped; "
+        lines += ["", "Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped; "
                   "overlapping intervals are weak evidence of a real difference):", "",
-                  "| Product type | Recalls | Class I | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
+                  "| Product type | Recall records | Class I | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
         for r in product_intervals:
             lines.append(f"| {r['product_type']} | {r['recalls']} | {r['class_i']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
     if class_i_conc and class_i_conc["class_i"]:
         c = class_i_conc
-        lines += ["", f"Class I concentration: {c['class_i']} Class I recalls from {c['firms']} firms; the top {len(c['top'])} firms "
+        lines += ["", f"Class I concentration: {c['class_i']} Class I records from {c['firms']} firms; the top {len(c['top'])} firms "
                   f"hold {c['top_share']:.1%} (window only, exact firm names):", "",
-                  "| Firm | Class I recalls |", "| --- | ---: |"]
+                  "| Firm | Class I records |", "| --- | ---: |"]
         for f in c["top"]:
             lines.append(f"| {f['firm']} | {f['class_i']} |")
     if init_vs_rep:
-        lines += ["", "Recalls by initiation month vs report month (window recalls with both dates; the latest initiation "
+        lines += ["", "Recall records by initiation month vs report month (window records with both dates; the latest initiation "
                   "months are incomplete because reports arrive late, and old initiations appear only once reported):", "",
                   "| Month | Initiated | Reported |", "| --- | ---: | ---: |"]
         for m in init_vs_rep[-8:]:
             lines.append(f"| {m['month']} | {m['initiated']} | {m['reported']} |")
     if open_by_type:
-        lines += ["", "Open recalls by product type (Ongoing status, age since initiation; open means FDA has not terminated "
+        lines += ["", "Ongoing recall records by product type (Ongoing status, age since initiation; open means FDA has not terminated "
                   "the recall, not that product is still on shelves):", "",
                   "| Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |", "| --- | ---: | ---: | ---: | ---: |"]
         for r in open_by_type:
             lines.append(f"| {r['product_type']} | {r['open']} | {r['median_age_days']:g} | {r['oldest_days']} | {r['long_open']} |")
     if theme_intervals:
-        lines += ["", "Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; "
+        lines += ["", "Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; "
                   "themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):", "",
-                  "| Theme | Recalls | Class I | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
+                  "| Theme | Recall records | Class I | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
         for r in theme_intervals:
             lines.append(f"| {r['theme']} | {r['recalls']} | {r['class_i']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
     if recurrence and recurrence["top"]:
         lines += ["", f"Firms recurring across report months in the archive: {recurrence['repeat_firms']} of {recurrence['firms']} firms "
                   "appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):", "",
-                  "| Firm | Report months | Recalls |", "| --- | ---: | ---: |"]
+                  "| Firm | Report months | Recall records |", "| --- | ---: | ---: |"]
         for r in recurrence["top"]:
             lines.append(f"| {r['firm']} | {r['months']} | {r['recalls']} |")
     if weekday_counts and any(w["recalls"] for w in weekday_counts):
         lines += ["", "## Report date by weekday", "",
                   "records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, "
                   "not when recalls happen. Current window only.", "",
-                  "| Weekday | Recalls | Share |", "| --- | ---: | ---: |"]
+                  "| Weekday | Recall records | Share |", "| --- | ---: | ---: |"]
         for w in weekday_counts:
             lines.append(f"| {w['weekday']} | {w['recalls']} | {w['share']:.1%} |")
     if events and events.get("events"):
         lines += ["", "## Recalls that look like one event", "",
                   f"Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): "
                   f"{events['multi_events']} of {events['events']} groups hold two or more recall numbers, "
-                  f"covering {events['share_in_multi']:.1%} of recalls.", ""]
+                  f"covering {events['share_in_multi']:.1%} of recall records.", ""]
         if events["top"]:
             lines += ["| Firm | Class | Recall numbers | Reason (start) |", "| --- | --- | ---: | --- |"]
             for e in events["top"]:
                 lines.append(f"| {e['firm']} | {e['classification']} | {e['recalls']} | {e['reason']} |")
     if archive_months:
         lines += ["", "Archive coverage by report month (whole archive; early months are partial because "
-                  "the archive only holds recalls fetched since this project started):", "",
+                  "the archive only holds records fetched since this project started):", "",
                   "| Report month | Archived | Class I | Class I share |", "| --- | ---: | ---: | ---: |"]
         for m in archive_months:
             lines.append(f"| {m['month']} | {m['recalls']} | {m['class_i']} | {m['class_i_share']:.1%} |")
     if lag_by_product:
         lines += ["", "Lag by product type (days, slowest first):", "",
-                  "| Product type | Recalls | Median lag | p90 |",
+                  "| Product type | Recall records | Median lag | p90 |",
                   "| --- | ---: | ---: | ---: |"]
         for ptype, row in sorted(lag_by_product.items(), key=lambda kv: (-kv[1]["median"], kv[0])):
             lines.append(f"| {ptype} | {row['count']} | {row['median']:g} | {row['p90']} |")
@@ -253,7 +253,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {r['classification']} | {r['recalls']} | {r['slow']} | {r['share']:.1%} |")
     if slowest:
         lines += ["", "Slowest to reach the enforcement report (dates as published by openFDA; very long lags may be old recalls newly classified or source date errors):", "",
-                  "| Recall | Firm | Class | Lag (days) |", "| --- | --- | --- | ---: |"]
+                  "| Recall number | Firm | Class | Lag (days) |", "| --- | --- | --- | ---: |"]
         for o in slowest:
             lines.append(f"| {o['recall_number']} | {o['firm']} | {o['classification']} | {o['lag_days']} |")
     lines += ["", "## Top recalling firms", ""]
@@ -268,7 +268,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
             share = f"{c['Class I'] / total:.0%}" if total else "-"
             lines.append(f"| {ptype} | {c['Class I']} | {c['Class II']} | {c['Class III']} | {share} |")
     if weekly:
-        lines += ["", "## Recalls by week", "", "| Week of | Recalls | Class I |",
+        lines += ["", "## Recall records by week", "", "| Week of | Recall records | Class I |",
                   "| --- | ---: | ---: |"]
         for w in weekly:
             lines.append(f"| {w['week_start']} | {w['recalls']} | {w['class_i']} |")
@@ -276,12 +276,12 @@ def render_markdown(summary: dict, spotlight: list[dict],
         lines += ["", "## Recall reason themes", "",
                   "Keyword grouping of the free-text reason (illustrative heuristic, not an FDA taxonomy).", "",
                   "![Recalls by reason theme](recall_themes.png)", "",
-                  "| Theme | Recalls | Class I |", "| --- | ---: | ---: |"]
+                  "| Theme | Recall records | Class I |", "| --- | ---: | ---: |"]
         for t in themes:
             lines.append(f"| {t['theme']} | {t['recalls']} | {t['class_i']} |")
     if themes_product:
         lines += ["", "## Top reason theme by product area", "",
-                  "| Product area | Recalls | Top theme | Share of area |", "| --- | ---: | --- | ---: |"]
+                  "| Product area | Recall records | Top theme | Share of area |", "| --- | ---: | --- | ---: |"]
         for ptype in sorted(themes_product):
             counts = themes_product[ptype]
             total = sum(counts.values())
@@ -289,17 +289,17 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {ptype} | {total} | {top} | {n / total:.0%} |")
     if firms_by_product:
         lines += ["", "## Top recalling firms by product area", "",
-                  "| Product area | Firm | Recalls | Class I |", "| --- | --- | ---: | ---: |"]
+                  "| Product area | Firm | Recall records | Class I |", "| --- | --- | ---: | ---: |"]
         for area in sorted(firms_by_product):
             for firm, n, c1 in firms_by_product[area]:
                 lines.append(f"| {area} | {firm} | {n} | {c1} |")
     if statuses:
-        lines += ["", "## Recall status", "", "| Status | Recalls | Share |", "| --- | ---: | ---: |"]
+        lines += ["", "## Recall status", "", "| Status | Recall records | Share |", "| --- | ---: | ---: |"]
         for st, n, share in statuses:
             lines.append(f"| {st} | {n} | {share:.0%} |")
     if open_ages:
-        lines += ["", "## Age of open recalls", "",
-                  "Days since initiation for recalls still marked Ongoing.", "",
+        lines += ["", "## Age of ongoing recall records", "",
+                  "Days since initiation for records marked Ongoing.", "",
                   "| Class | Open | Median age (days) | Oldest (days) | Open > 90 days |",
                   "| --- | ---: | ---: | ---: | ---: |"]
         for o in open_ages:
@@ -313,9 +313,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {m['month']} | " + " | ".join(str(m['counts'][c]) for c in cols) + " |")
     if class_one_months:
         lines += ["", "## Class I share by month", "",
-                  "Share of recalls classed as Class I (most serious) by report month. "
+                  "Share of recall records classed as Class I (most serious) by report month. "
                   "Recent months can be partial because records in this limited sample appear to arrive in batches (not confirmed as openFDA practice).", "",
-                  "| Month | Recalls | Class I | Share |", "| --- | ---: | ---: | ---: |"]
+                  "| Month | Recall records | Class I | Share |", "| --- | ---: | ---: | ---: |"]
         for m in class_one_months:
             lines.append(f"| {m['month']} | {m['recalls']} | {m['class_i']} | {m['share']:.0%} |")
     if concentration and concentration.get("recalls"):
@@ -323,39 +323,39 @@ def render_markdown(summary: dict, spotlight: list[dict],
         c = concentration
         lines += ["", "## Firm concentration", "",
                   f"{c['firms']} distinct firms have {c['recalls']} recall records in the window. "
-                  f"The top {c['top']} firms account for {c['top_share']:.0%} of recalls and "
-                  f"{c['top_class_i_share']:.0%} of Class I recalls.", ""]
+                  f"The top {c['top']} firms account for {c['top_share']:.0%} of recall records and "
+                  f"{c['top_class_i_share']:.0%} of Class I records.", ""]
         lines += [f"- {f}: {n}" for f, n in c["top_firms"]]
     if oldest_open:
-        lines += ["", "## Oldest open recalls", "",
-                  "Longest-open recalls still marked Ongoing, by days since initiation.", "",
-                  "| Recall | Firm | Class | Initiated | Age (days) |", "| --- | --- | --- | --- | ---: |"]
+        lines += ["", "## Oldest ongoing recall records", "",
+                  "Longest-open records marked Ongoing, by days since initiation.", "",
+                  "| Recall number | Firm | Class | Initiated | Age (days) |", "| --- | --- | --- | --- | ---: |"]
         for o in oldest_open:
             lines.append(f"| {o['recall_number']} | {o['firm']} | {o['classification']} | "
                          f"{o['initiation_date']} | {o['age_days']} |")
     if quality_notes and quality_notes.get("records"):
         q = quality_notes
         lines += ["", "## Source data notes", "",
-                  f"Scope: the {q['records']} recalls with a report date in the rolling window "
+                  f"Scope: the {q['records']} recall records with a report date in the rolling window "
                   f"{window_start} to {window_end}, not the whole archive"
-                  + (f" ({archive_size} recalls keyed by recall_number, which keeps recalls after they leave the window)"
+                  + (f" ({archive_size} records keyed by recall_number; the archive keeps records after they leave the window)"
                      if archive_size is not None else "")
-                  + (f"; {unarchived} of the window recalls have no recall_number and are not in the archive"
+                  + (f"; {unarchived} of the window records have no recall_number and are not in the archive"
                      if unarchived else "")
                   + f". Of the {q['records']}: {q['missing_initiation']} lack an initiation date, "
                   f"{q['bad_dates']} have an unparseable date, {q['report_before_initiation']} are reported "
                   f"before their initiation date, {q['missing_classification']} lack a classification. "
                   "Lag and age sections skip those records."]
     if unarchived:
-        lines += ["", f"_Window total includes {unarchived} recalls with no recall_number; "
+        lines += ["", f"_Window total includes {unarchived} recall records with no recall_number; "
                       "they are reported here but cannot be keyed into the archive._"]
     if repeaters:
         lines += ["", "## Repeat recallers", "",
-                  "Firms with 3+ recalls in the window (a supplier-risk signal).", "",
-                  "| Firm | Recalls | Class I |", "| --- | ---: | ---: |"]
+                  "Firms with 3+ recall records in the window. Record counts are a review screen, not a finding about a firm.", "",
+                  "| Firm | Recall records | Class I |", "| --- | ---: | ---: |"]
         for r in repeaters:
             lines.append(f"| {r['firm']} | {r['recalls']} | {r['class_i']} |")
-    lines += ["", "## Highest-severity recalls in the window", ""]
+    lines += ["", "## Highest-severity recall records in the window", ""]
     for rec in spotlight:
         reason = (rec.get("reason_for_recall") or "no reason given")[:220]
         lines.append(
@@ -364,9 +364,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
         )
     lines += [
         "",
-        "![Recalls per day](recalls_last_30d.png)",
+        "![Recall records per report date](recalls_last_30d.png)",
         "",
-        "![Recalls by severity class](recalls_by_class.png)",
+        "![Recall records by severity class](recalls_by_class.png)",
         "",
         "Data: [openFDA](https://open.fda.gov/) enforcement reports. Not medical advice.",
         "",
@@ -417,8 +417,8 @@ def plot_classification_share(records: list[dict], out_path) -> bool:
                     xy=(bar.get_width(), bar.get_y() + bar.get_height() / 2),
                     xytext=(4, 0), textcoords="offset points",
                     va="center", fontsize=9)
-    ax.set_title("Recalls by FDA severity class")
-    ax.set_xlabel("recalls")
+    ax.set_title("Recall records by FDA severity class")
+    ax.set_xlabel("Recall records")
     ax.margins(x=0.18)
     ax.invert_yaxis()  # Class I (most severe) on top
     fig.tight_layout()
@@ -442,8 +442,8 @@ def plot_theme_counts(themes: list[dict], out_path) -> bool:
     for i, t in enumerate(ordered):
         ax.annotate(str(t["recalls"]), xy=(t["recalls"], i), xytext=(4, 0),
                     textcoords="offset points", va="center", fontsize=8)
-    ax.set_title("Recalls by reason theme (keyword heuristic, illustrative)", fontsize=11)
-    ax.set_xlabel("recalls in window")
+    ax.set_title("Recall records by reason theme (keyword heuristic, illustrative)", fontsize=11)
+    ax.set_xlabel("Recall records in window")
     ax.legend(fontsize=8, loc="lower right")
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)

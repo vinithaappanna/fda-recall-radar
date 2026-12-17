@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-17 to 2026-12-17 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-17 15:04 UTC.
+Window: 2026-11-17 to 2026-12-17 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-17 20:04 UTC.
 
 **312 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -20,7 +20,7 @@ Counts after record deduplication. A zero means no records in this sample for th
 
 ## By severity
 
-| Classification | Recalls |
+| Classification | Recall records |
 | --- | ---: |
 | Class I | 63 |
 | Class II | 244 |
@@ -28,7 +28,7 @@ Counts after record deduplication. A zero means no records in this sample for th
 
 ## By product area
 
-| Product type | Recalls |
+| Product type | Recall records |
 | --- | ---: |
 | Devices | 232 |
 | Food | 57 |
@@ -36,17 +36,17 @@ Counts after record deduplication. A zero means no records in this sample for th
 
 ## Reporting lag
 
-Days from recall initiation to the enforcement report, over the 312 recalls in the window with both dates: median **48.0**, p90 82, longest 1713.
+Days from recall initiation to the enforcement report, over the 312 recall records in the window with both dates: median **48.0**, p90 82, longest 1713.
 
-| Classification | Recalls | Median lag | p90 |
+| Classification | Recall records | Median lag | p90 |
 | --- | ---: | ---: | ---: |
 | Class I | 63 | 33 | 74 |
 | Class II | 244 | 49.0 | 83 |
 | Class III | 3 | 41 | 47 |
 
-Lag distribution (recalls with both dates):
+Lag distribution (records with both dates):
 
-| Lag | Recalls | Share |
+| Lag | Recall records | Share |
 | --- | ---: | ---: |
 | 0-14 days | 2 | 0.6% |
 | 15-30 days | 60 | 19.2% |
@@ -54,9 +54,9 @@ Lag distribution (recalls with both dates):
 | 61-90 days | 27 | 8.6% |
 | over 90 days | 25 | 8.0% |
 
-Firms with the highest Class I share (3+ recalls in the window; small counts are noisy):
+Firms with the highest Class I share (3+ recall records in the window; small counts are noisy):
 
-| Firm | Recalls | Class I | Class I share |
+| Firm | Recall records | Class I | Class I share |
 | --- | ---: | ---: | ---: |
 | ONCE UPON A FARM PBC | 8 | 8 | 100.0% |
 | ARROW INTERNATIONAL, LLC | 6 | 6 | 100.0% |
@@ -74,47 +74,47 @@ Median gap between report dates: 7 days. Longest gaps:
 | 2026-11-25 | 2026-12-02 | 7 |
 | 2026-12-02 | 2026-12-09 | 7 |
 
-Median lag by report month (months with 10+ recalls; reflects openFDA batch timing):
+Median lag by report month (months with 10+ recall records; timing can reflect collection and posting):
 
-| Report month | Recalls | Median lag (days) |
+| Report month | Recall records | Median lag (days) |
 | --- | ---: | ---: |
 | 2026-11 | 179 | 49 |
 | 2026-12 | 133 | 42 |
 
 Recall status by classification (current window; Ongoing means FDA has not yet terminated the recall, not that products remain on shelves):
 
-| Classification | Recalls | Ongoing | Ongoing share |
+| Classification | Recall records | Ongoing | Ongoing share |
 | --- | ---: | ---: | ---: |
 | Class I | 63 | 61 | 96.8% |
 | Class II | 244 | 242 | 99.2% |
 | Class III | 3 | 3 | 100.0% |
 | Not Yet Classified | 2 | 2 | 100.0% |
 
-Ongoing share by product type with 95% Wilson intervals (types under 10 recalls skipped; Ongoing means FDA has not terminated the recall; recent recalls are more likely to be open, so this mixes status with recall age):
+Ongoing share by product type with 95% Wilson intervals (types under 10 recall records skipped; Ongoing means FDA has not terminated the recall; recent records are more likely to be open, so this mixes status with recall age):
 
-| Product type | Recalls | Ongoing | Share | 95% interval |
+| Product type | Recall records | Ongoing | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
 | Devices | 232 | 232 | 100.0% | 98.4% to 100.0% |
 | Drugs | 23 | 23 | 100.0% | 85.7% to 100.0% |
 | Food | 57 | 53 | 93.0% | 83.3% to 97.2% |
 
-Class I share by product type with 95% Wilson intervals (types under 10 recalls skipped; overlapping intervals are weak evidence of a real difference):
+Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped; overlapping intervals are weak evidence of a real difference):
 
-| Product type | Recalls | Class I | Share | 95% interval |
+| Product type | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
 | Food | 57 | 32 | 56.1% | 43.3% to 68.2% |
 | Drugs | 23 | 3 | 13.0% | 4.5% to 32.1% |
 | Devices | 232 | 28 | 12.1% | 8.5% to 16.9% |
 
-Class I concentration: 63 Class I recalls from 34 firms; the top 3 firms hold 33.3% (window only, exact firm names):
+Class I concentration: 63 Class I records from 34 firms; the top 3 firms hold 33.3% (window only, exact firm names):
 
-| Firm | Class I recalls |
+| Firm | Class I records |
 | --- | ---: |
 | ONCE UPON A FARM PBC | 8 |
 | Medline Industries, LP | 7 |
 | ARROW INTERNATIONAL, LLC | 6 |
 
-Recalls by initiation month vs report month (window recalls with both dates; the latest initiation months are incomplete because reports arrive late, and old initiations appear only once reported):
+Recall records by initiation month vs report month (window records with both dates; the latest initiation months are incomplete because reports arrive late, and old initiations appear only once reported):
 
 | Month | Initiated | Reported |
 | --- | ---: | ---: |
@@ -127,7 +127,7 @@ Recalls by initiation month vs report month (window recalls with both dates; the
 | 2026-11 | 58 | 179 |
 | 2026-12 | 0 | 133 |
 
-Open recalls by product type (Ongoing status, age since initiation; open means FDA has not terminated the recall, not that product is still on shelves):
+Ongoing recall records by product type (Ongoing status, age since initiation; open means FDA has not terminated the recall, not that product is still on shelves):
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
@@ -135,9 +135,9 @@ Open recalls by product type (Ongoing status, age since initiation; open means F
 | Food | 53 | 48 | 273 | 3 |
 | Drugs | 23 | 51 | 239 | 1 |
 
-Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
+Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
-| Theme | Recalls | Class I | Share | 95% interval |
+| Theme | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
 | Labeling / undeclared allergen | 40 | 18 | 45.0% | 30.7% to 60.2% |
 | Device defect / performance | 35 | 14 | 40.0% | 25.6% to 56.4% |
@@ -148,7 +148,7 @@ Class I share by reason theme with 95% Wilson intervals (themes under 10 recalls
 
 Firms recurring across report months in the archive: 20 of 258 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
 
-| Firm | Report months | Recalls |
+| Firm | Report months | Recall records |
 | --- | ---: | ---: |
 | MEDLINE INDUSTRIES, LP | 3 | 59 |
 | AVID MEDICAL, INC. | 3 | 9 |
@@ -160,7 +160,7 @@ Firms recurring across report months in the archive: 20 of 258 firms appear in t
 
 records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, not when recalls happen. Current window only.
 
-| Weekday | Recalls | Share |
+| Weekday | Recall records | Share |
 | --- | ---: | ---: |
 | Monday | 0 | 0.0% |
 | Tuesday | 0 | 0.0% |
@@ -172,7 +172,7 @@ records in this limited sample appear to arrive in batches (not confirmed as ope
 
 ## Recalls that look like one event
 
-Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 51 of 158 groups hold two or more recall numbers, covering 65.7% of recalls.
+Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 51 of 158 groups hold two or more recall numbers, covering 65.7% of recall records.
 
 | Firm | Class | Recall numbers | Reason (start) |
 | --- | --- | ---: | --- |
@@ -182,7 +182,7 @@ Grouping on exact firm, reason text, report date and class (a heuristic, not an 
 | RAYSEARCH LABORATORIES AB | Class II | 9 | potential for dose deformation after using a deformable registration that expand |
 | ONCE UPON A FARM PBC | Class I | 8 | potential choking hazard due to product formulation. |
 
-Archive coverage by report month (whole archive; early months are partial because the archive only holds recalls fetched since this project started):
+Archive coverage by report month (whole archive; early months are partial because the archive only holds records fetched since this project started):
 
 | Report month | Archived | Class I | Class I share |
 | --- | ---: | ---: | ---: |
@@ -192,7 +192,7 @@ Archive coverage by report month (whole archive; early months are partial becaus
 
 Lag by product type (days, slowest first):
 
-| Product type | Recalls | Median lag | p90 |
+| Product type | Recall records | Median lag | p90 |
 | --- | ---: | ---: | ---: |
 | Devices | 232 | 50.5 | 84 |
 | Food | 57 | 33 | 63 |
@@ -220,7 +220,7 @@ Recalls reported more than 60 days after initiation, by class (the cut-off is il
 
 Slowest to reach the enforcement report (dates as published by openFDA; very long lags may be old recalls newly classified or source date errors):
 
-| Recall | Firm | Class | Lag (days) |
+| Recall number | Firm | Class | Lag (days) |
 | --- | --- | --- | ---: |
 | Z-0428-2027 | Philips Ultrasound, LLC | Class II | 1713 |
 | Z-0473-2027 | Philips Ultrasound, LLC | Class II | 1070 |
@@ -249,9 +249,9 @@ Slowest to reach the enforcement report (dates as published by openFDA; very lon
 | Drugs | 3 | 18 | 0 | 14% |
 | Food | 32 | 24 | 1 | 56% |
 
-## Recalls by week
+## Recall records by week
 
-| Week of | Recalls | Class I |
+| Week of | Recall records | Class I |
 | --- | ---: | ---: |
 | 2026-11-16 | 107 | 8 |
 | 2026-11-23 | 72 | 15 |
@@ -264,7 +264,7 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 ![Recalls by reason theme](recall_themes.png)
 
-| Theme | Recalls | Class I |
+| Theme | Recall records | Class I |
 | --- | ---: | ---: |
 | Other | 136 | 15 |
 | Contamination / particulate | 49 | 13 |
@@ -278,7 +278,7 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 ## Top reason theme by product area
 
-| Product area | Recalls | Top theme | Share of area |
+| Product area | Recall records | Top theme | Share of area |
 | --- | ---: | --- | ---: |
 | Devices | 232 | Other | 48% |
 | Drugs | 23 | Contamination / particulate | 48% |
@@ -286,7 +286,7 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 ## Top recalling firms by product area
 
-| Product area | Firm | Recalls | Class I |
+| Product area | Firm | Recall records | Class I |
 | --- | --- | ---: | ---: |
 | Devices | Medline Industries, LP | 27 | 7 |
 | Devices | Cardinal Health 200, LLC | 20 | 2 |
@@ -300,15 +300,15 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 ## Recall status
 
-| Status | Recalls | Share |
+| Status | Recall records | Share |
 | --- | ---: | ---: |
 | Ongoing | 308 | 99% |
 | Completed | 2 | 1% |
 | Terminated | 2 | 1% |
 
-## Age of open recalls
+## Age of ongoing recall records
 
-Days since initiation for recalls still marked Ongoing.
+Days since initiation for records marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
@@ -328,9 +328,9 @@ Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report mo
 
 ## Class I share by month
 
-Share of recalls classed as Class I (most serious) by report month. Recent months can be partial because records in this limited sample appear to arrive in batches (not confirmed as openFDA practice).
+Share of recall records classed as Class I (most serious) by report month. Recent months can be partial because records in this limited sample appear to arrive in batches (not confirmed as openFDA practice).
 
-| Month | Recalls | Class I | Share |
+| Month | Recall records | Class I | Share |
 | --- | ---: | ---: | ---: |
 | 2026-11 | 179 | 23 | 13% |
 | 2026-12 | 133 | 40 | 30% |
@@ -339,7 +339,7 @@ Share of recalls classed as Class I (most serious) by report month. Recent month
 
 ## Firm concentration
 
-137 distinct firms have 312 recall records in the window. The top 5 firms account for 24% of recalls and 14% of Class I recalls.
+137 distinct firms have 312 recall records in the window. The top 5 firms account for 24% of recall records and 14% of Class I records.
 
 - Medline Industries, LP: 27
 - Cardinal Health 200, LLC: 20
@@ -347,11 +347,11 @@ Share of recalls classed as Class I (most serious) by report month. Recent month
 - TransMedics, Inc.: 10
 - RAYSEARCH LABORATORIES AB: 9
 
-## Oldest open recalls
+## Oldest ongoing recall records
 
-Longest-open recalls still marked Ongoing, by days since initiation.
+Longest-open records marked Ongoing, by days since initiation.
 
-| Recall | Firm | Class | Initiated | Age (days) |
+| Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
 | Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1742 |
 | Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1092 |
@@ -361,15 +361,15 @@ Longest-open recalls still marked Ongoing, by days since initiation.
 
 ## Source data notes
 
-Scope: the 312 recalls with a report date in the rolling window 2026-11-17 to 2026-12-17, not the whole archive (781 recalls keyed by recall_number, which keeps recalls after they leave the window); 2 of the window recalls have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 312 recall records with a report date in the rolling window 2026-11-17 to 2026-12-17, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
-_Window total includes 2 recalls with no recall_number; they are reported here but cannot be keyed into the archive._
+_Window total includes 2 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
 ## Repeat recallers
 
-Firms with 3+ recalls in the window (a supplier-risk signal).
+Firms with 3+ recall records in the window. Record counts are a review screen, not a finding about a firm.
 
-| Firm | Recalls | Class I |
+| Firm | Recall records | Class I |
 | --- | ---: | ---: |
 | Medline Industries, LP | 27 | 7 |
 | Cardinal Health 200, LLC | 20 | 2 |
@@ -377,7 +377,7 @@ Firms with 3+ recalls in the window (a supplier-risk signal).
 | TransMedics, Inc. | 10 | 0 |
 | RAYSEARCH LABORATORIES AB | 9 | 0 |
 
-## Highest-severity recalls in the window
+## Highest-severity recall records in the window
 
 - **Class I** (20261209): Game Changer Products, LLC - Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.
 - **Class I** (20261209): SK Food Group - Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination
@@ -385,8 +385,8 @@ Firms with 3+ recalls in the window (a supplier-risk signal).
 - **Class I** (20261209): Armanino Foods of Distinction, Inc. - Undeclared tree nuts (pine nuts).
 - **Class I** (20261209): Buddy's Kitchen Inc - Potential Listeria monocytogenes contamination.
 
-![Recalls per day](recalls_last_30d.png)
+![Recall records per report date](recalls_last_30d.png)
 
-![Recalls by severity class](recalls_by_class.png)
+![Recall records by severity class](recalls_by_class.png)
 
 Data: [openFDA](https://open.fda.gov/) enforcement reports. Not medical advice.
