@@ -438,12 +438,13 @@ def plot_theme_counts(themes: list[dict], out_path) -> bool:
     other = [t["recalls"] - t["class_i"] for t in ordered]
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.barh(names, class_i, color="#c92a2a", label="Class I")
-    ax.barh(names, other, left=class_i, color="#adb5bd", label="Class II/III")
+    ax.barh(names, other, left=class_i, color="#adb5bd", label="Other or unclassified")
     for i, t in enumerate(ordered):
         ax.annotate(str(t["recalls"]), xy=(t["recalls"], i), xytext=(4, 0),
                     textcoords="offset points", va="center", fontsize=8)
     ax.set_title("Recall records by reason theme (keyword heuristic, illustrative)", fontsize=11)
     ax.set_xlabel("Recall records in window")
+    ax.margins(x=0.14)
     ax.legend(fontsize=8, loc="lower right")
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)
