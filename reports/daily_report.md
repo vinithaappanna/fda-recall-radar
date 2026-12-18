@@ -1,12 +1,12 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-17 to 2026-12-17 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-17 20:05 UTC.
+Window: 2026-11-18 to 2026-12-18 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-18 12:04 UTC.
 
 **312 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-09. That date describes this sample, not the completeness of the source.
 
-> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 8 days, drug 8 days, food 8 days). Recent report dates may be underrepresented.
+> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 9 days, drug 9 days, food 9 days). Recent report dates may be underrepresented.
 
 ## Retrieved records by source endpoint
 
@@ -131,9 +131,9 @@ Ongoing recall records by product type (Ongoing status, age since initiation; op
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 232 | 71.5 | 1742 | 34 |
-| Food | 53 | 48 | 273 | 3 |
-| Drugs | 23 | 51 | 239 | 1 |
+| Devices | 232 | 72.5 | 1743 | 35 |
+| Food | 53 | 49 | 274 | 3 |
+| Drugs | 23 | 52 | 240 | 1 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -312,10 +312,10 @@ Days since initiation for records marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 61 | 48 | 273 | 3 |
-| Class II | 242 | 71 | 1742 | 35 |
-| Class III | 3 | 62 | 70 | 0 |
-| Not Yet Classified | 2 | 59.5 | 85 | 0 |
+| Class I | 61 | 49 | 274 | 3 |
+| Class II | 242 | 72 | 1743 | 36 |
+| Class III | 3 | 63 | 71 | 0 |
+| Not Yet Classified | 2 | 60.5 | 86 | 0 |
 
 ## Reason themes by month
 
@@ -353,15 +353,15 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1742 |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1092 |
-| Z-0386-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 608 |
-| Z-0385-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 608 |
-| Z-0384-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 608 |
+| Z-0428-2027 | Philips Ultrasound, LLC | Class II | 2022-03-11 | 1743 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1093 |
+| Z-0386-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 609 |
+| Z-0385-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 609 |
+| Z-0384-2027 | TransMedics, Inc. | Class II | 2025-04-18 | 609 |
 
 ## Source data notes
 
-Scope: the 312 recall records with a report date in the rolling window 2026-11-17 to 2026-12-17, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 312 recall records with a report date in the rolling window 2026-11-18 to 2026-12-18, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
 
 _Window total includes 2 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 

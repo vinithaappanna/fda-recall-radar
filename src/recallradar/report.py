@@ -409,11 +409,16 @@ def plot_classification_share(records: list[dict], out_path) -> bool:
         return False
     classes = [c for c in CLASS_ORDER if counts.get(c)]
     values = [counts[c] for c in classes]
-    colors = {"Class I": "#c92a2a", "Class II": "#e8590c", "Class III": "#868e96"}
-    fig, ax = plt.subplots(figsize=(7, 2.8))
+    colors = {"Class I": "#c92a2a", "Class II": "#e8590c", "Class III": "#868e96",
+              "Other or unclassified": "#adb5bd"}
+    other = total - sum(values)
+    if other:
+        classes.append("Other or unclassified")
+        values.append(other)
+    fig, ax = plt.subplots(figsize=(7.5, 3.2))
     bars = ax.barh(classes, values, color=[colors[c] for c in classes])
     for bar, val in zip(bars, values):
-        ax.annotate(f"{val} ({val / total:.0%})",
+        ax.annotate(f"{val} ({val / total:.1%})",
                     xy=(bar.get_width(), bar.get_y() + bar.get_height() / 2),
                     xytext=(4, 0), textcoords="offset points",
                     va="center", fontsize=9)

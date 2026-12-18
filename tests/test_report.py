@@ -209,3 +209,22 @@ def test_report_table_headers_and_alt_text_use_record_grain():
     assert "![Recall records per report date](recalls_last_30d.png)" in md
     assert "2 recall records with no recall_number" in md
     assert "Multiple records can belong to the same recall event" in md
+
+
+def test_classification_chart_displays_all_records_including_unknown(tmp_path, monkeypatch):
+    seen = {}
+    real = report.plt.subplots
+
+    def capture(*args, **kwargs):
+        fig, ax = real(*args, **kwargs)
+        seen["ax"] = ax
+        return fig, ax
+
+    monkeypatch.setattr(report.plt, "subplots", capture)
+    records = [{"classification": "Class I"}, {}, {"classification": "Pending"}, {"classification": ""}]
+    assert report.plot_classification_share(records, tmp_path / "chart.png")
+    ax = seen["ax"]
+    assert [x.get_text() for x in ax.get_yticklabels()] == ["Class I", "Other or unclassified"]
+    assert [x.get_text() for x in ax.texts] == ["1 (25.0%)", "3 (75.0%)"]
+    assert report.plot_classification_share([{}], tmp_path / "unknown.png")
+    assert [x.get_text() for x in seen["ax"].texts] == ["1 (100.0%)"]
