@@ -228,3 +228,12 @@ def test_classification_chart_displays_all_records_including_unknown(tmp_path, m
     assert [x.get_text() for x in ax.texts] == ["1 (25.0%)", "3 (75.0%)"]
     assert report.plot_classification_share([{}], tmp_path / "unknown.png")
     assert [x.get_text() for x in seen["ax"].texts] == ["1 (100.0%)"]
+
+
+def test_severity_table_accounts_for_records_without_a_standard_classification():
+    summary = {**SUMMARY, "total": 6,
+               "by_classification": {"Class I": 1, "Class II": 2, "Pending": 1, "": 1, "Unknown": 1}}
+    md = report.render_markdown(summary, SPOTLIGHT, START, END)
+    severity = md.split("## By severity", 1)[1].split("## By product area", 1)[0]
+    assert "| Class I | 1 |" in severity and "| Class II | 2 |" in severity
+    assert "| Class III | 0 |" in severity and "| Other or unclassified | 3 |" in severity

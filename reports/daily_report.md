@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-18 to 2026-12-18 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-18 12:04 UTC.
+Window: 2026-11-18 to 2026-12-18 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-18 15:06 UTC.
 
 **312 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -25,6 +25,7 @@ Counts after record deduplication. A zero means no records in this sample for th
 | Class I | 63 |
 | Class II | 244 |
 | Class III | 3 |
+| Other or unclassified | 2 |
 
 ## By product area
 

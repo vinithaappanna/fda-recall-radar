@@ -13,6 +13,14 @@ from .analyze import classification_counts, daily_series
 CLASS_ORDER = ["Class I", "Class II", "Class III"]
 
 
+def _severity_buckets(counts: dict) -> dict[str, int]:
+    buckets = {name: counts.get(name, 0) for name in CLASS_ORDER}
+    other = sum(counts.values()) - sum(buckets.values())
+    if other:
+        buckets["Other or unclassified"] = other
+    return buckets
+
+
 def stale_banner(endpoint_updated: dict | None, today: dt.date, max_days: int = 7) -> str | None:
     """Warning line when any openFDA endpoint's metadata date is older than
     `max_days` days, so a quiet report is not mistaken for a quiet month.
@@ -116,8 +124,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
         "| Classification | Recall records |",
         "| --- | ---: |",
     ]
-    for cls in CLASS_ORDER:
-        lines.append(f"| {cls} | {summary['by_classification'].get(cls, 0)} |")
+    for cls, count in _severity_buckets(summary["by_classification"]).items():
+        lines.append(f"| {cls} | {count} |")
     lines += ["", "## By product area", "", "| Product type | Recall records |", "| --- | ---: |"]
     for ptype, count in sorted(summary["by_product_type"].items(), key=lambda kv: -kv[1]):
         lines.append(f"| {ptype} | {count} |")
@@ -403,18 +411,14 @@ def plot_daily_counts(records: list[dict], out_path,
 
 def plot_classification_share(records: list[dict], out_path) -> bool:
     """Horizontal bar chart of recalls by severity class for the window."""
-    counts = classification_counts(records)
+    counts = _severity_buckets(classification_counts(records))
     total = sum(counts.values())
     if not total:
         return False
-    classes = [c for c in CLASS_ORDER if counts.get(c)]
+    classes = [c for c, n in counts.items() if n]
     values = [counts[c] for c in classes]
     colors = {"Class I": "#c92a2a", "Class II": "#e8590c", "Class III": "#868e96",
               "Other or unclassified": "#adb5bd"}
-    other = total - sum(values)
-    if other:
-        classes.append("Other or unclassified")
-        values.append(other)
     fig, ax = plt.subplots(figsize=(7.5, 3.2))
     bars = ax.barh(classes, values, color=[colors[c] for c in classes])
     for bar, val in zip(bars, values):
