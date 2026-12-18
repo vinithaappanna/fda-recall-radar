@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-18 to 2026-12-18 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-18 15:06 UTC.
+Window: 2026-11-18 to 2026-12-18 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-18 20:05 UTC.
 
 **312 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -362,7 +362,7 @@ Longest-open records marked Ongoing, by days since initiation.
 
 ## Source data notes
 
-Scope: the 312 recall records with a report date in the rolling window 2026-11-18 to 2026-12-18, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Lag and age sections skip those records.
+Scope: the 312 recall records with a report date in the rolling window 2026-11-18 to 2026-12-18, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 312: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
 _Window total includes 2 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 

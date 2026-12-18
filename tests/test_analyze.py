@@ -414,6 +414,9 @@ def test_source_notes_section_renders_only_with_records():
     md = report.render_markdown(*args, quality_notes={"records": 9, "missing_initiation": 1, "bad_dates": 0,
                                                        "report_before_initiation": 2, "missing_classification": 0})
     assert "Source data notes" in md and "2 are reported before their initiation date" in md
+    assert "Reporting lag requires both dates and a report date on or after initiation" in md
+    assert "Open-record age requires Ongoing status and an initiation date no later than the window end" in md
+    assert "Missing classification alone does not exclude a record" in md
     assert "Source data notes" not in report.render_markdown(*args, quality_notes={"records": 0})
     scoped = report.render_markdown(*args, unarchived=2, archive_size=462, quality_notes={
         "records": 394, "missing_initiation": 0, "bad_dates": 0,

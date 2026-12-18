@@ -353,7 +353,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   + f". Of the {q['records']}: {q['missing_initiation']} lack an initiation date, "
                   f"{q['bad_dates']} have an unparseable date, {q['report_before_initiation']} are reported "
                   f"before their initiation date, {q['missing_classification']} lack a classification. "
-                  "Lag and age sections skip those records."]
+                  "Reporting lag requires both dates and a report date on or after initiation. "
+                  "Open-record age requires Ongoing status and an initiation date no later than the window end. "
+                  "Missing classification alone does not exclude a record from either calculation."]
     if unarchived:
         lines += ["", f"_Window total includes {unarchived} recall records with no recall_number; "
                       "they are reported here but cannot be keyed into the archive._"]
