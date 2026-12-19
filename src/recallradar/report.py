@@ -161,6 +161,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   f"accounts for {peak}/{total} ({peak / total:.1%}). Records are not distinct recall events, "
                   "and this does not establish openFDA's publication schedule."]
     if date_gaps and date_gaps.get("longest"):
+        if "days_without_retrieved_records_within_span" in date_gaps:
+            lines += ["", f"{date_gaps['days_without_retrieved_records_within_span']} calendar days between the "
+                      "first and last report dates have no retrieved records. This does not establish days without events."]
         lines += ["", f"Median gap between report dates: {date_gaps['median_gap_days']:g} days. Longest gaps:", "",
                   "| From | To | Days |", "| --- | --- | ---: |"]
         for g in date_gaps["longest"]:

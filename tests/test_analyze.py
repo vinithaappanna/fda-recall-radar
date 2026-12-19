@@ -584,6 +584,7 @@ def test_report_date_gaps_median_longest_and_render():
     recs = [{"report_date": d} for d in ["20261101", "20261101", "20261103", "20261110", "20261111", "bad", None]]
     out = analyze.report_date_gaps(recs, n=2)
     assert out["report_dates"] == 4 and out["median_gap_days"] == 2
+    assert out["days_without_retrieved_records_within_span"] == 7
     assert out["longest"] == [{"from": "2026-11-03", "to": "2026-11-10", "days": 7},
                               {"from": "2026-11-01", "to": "2026-11-03", "days": 2}]
     assert (out["dated_records"], out["peak_date"], out["peak_records"]) == (5, "2026-11-01", 2)
@@ -592,6 +593,7 @@ def test_report_date_gaps_median_longest_and_render():
     md = report.render_markdown(analyze.summarize([r for r in recs if r["report_date"] and r["report_date"] != "bad"]), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), date_gaps=out)
     assert "| 2026-11-03 | 2026-11-10 | 7 |" in md
     assert "2/5 (40.0%)" in md
+    assert "7 calendar days between the first and last report dates have no retrieved records" in md
     assert "not distinct recall events" in md
 
 

@@ -541,7 +541,9 @@ def report_date_gaps(records: list[dict], n: int = 3) -> dict:
     longest = sorted(gaps, key=lambda g: (-g["days"], g["from"]))[:n]
     total = sum(counts.values())
     peak = min(days, key=lambda day: (-counts[day], day)) if days else None
-    return {"report_dates": len(days), "median_gap_days": median, "longest": longest,
+    span = (days[-1] - days[0]).days + 1 if days else 0
+    return {"report_dates": len(days), "days_without_retrieved_records_within_span": span - len(days),
+            "median_gap_days": median, "longest": longest,
             "dated_records": total, "peak_date": peak.isoformat() if peak else None,
             "peak_records": counts[peak] if peak else 0}
 
