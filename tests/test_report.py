@@ -161,10 +161,13 @@ def test_unusable_dates_are_counted_but_excluded_from_date_series():
 def test_endpoint_counts_distinguish_source_from_product_and_show_zero():
     from recallradar import analyze
 
-    rows = [{"source_endpoint": "device", "product_type": "Medical Devices"}, {}]
+    rows = [{"source_endpoint": "device", "product_type": "Medical Devices", "report_date": "20261102"},
+            {"source_endpoint": "device", "report_date": "20261101"},
+            {"source_endpoint": "device", "report_date": "20261131"}, {}]
     md = report.render_markdown(analyze.summarize(rows), [], START, END,
                                 expected_endpoints=("drug", "device"))
-    assert "| device | 1 |" in md and "| drug | 0 |" in md and "| Unknown | 1 |" in md
+    assert "| device | 3 | 2026-11-02 |" in md and "| drug | 0 | n/a |" in md
+    assert "| Unknown | 1 | n/a |" in md and "not endpoint freshness" in md
     assert "not proof of no recall events" in md
 
 

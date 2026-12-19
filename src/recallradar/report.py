@@ -112,11 +112,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   f"{', '.join(missing)}. Do not interpret a quiet endpoint as no recalls.", ""]
     if expected_endpoints:
         endpoint_counts = summary.get("by_source_endpoint", {})
+        latest = summary.get("latest_report_date_by_source_endpoint", {})
         lines += ["## Retrieved records by source endpoint", "",
-                  "Counts after record deduplication. A zero means no records in this sample for that endpoint, not proof of no recall events.", "",
-                  "| Source endpoint | Records |", "| --- | ---: |"]
+                  "Counts after record deduplication. A zero means no records in this sample for that endpoint, not proof of no recall events. "
+                  "Latest retrieved dates describe the sample, not endpoint freshness.", "",
+                  "| Source endpoint | Recall records | Latest retrieved report date |", "| --- | ---: | --- |"]
         for endpoint in sorted(set(expected_endpoints) | set(endpoint_counts)):
-            lines.append(f"| {endpoint} | {endpoint_counts.get(endpoint, 0):,} |")
+            lines.append(f"| {endpoint} | {endpoint_counts.get(endpoint, 0):,} | {latest.get(endpoint, 'n/a')} |")
         lines.append("")
     lines += [
         "## By severity",
