@@ -46,3 +46,10 @@ def test_bad_archived_id_stops_before_fetch_or_publication(tmp_path, monkeypatch
         update.main()
     fetch.assert_not_called()
     assert archive.read_bytes() == before and report.read_text() == 'prior report'
+
+
+@pytest.mark.parametrize('invalid', ['2026-12-9', '20261209', '2026-343', '2026-02-30', None, 20261209])
+def test_metadata_date_must_be_an_exact_calendar_date(invalid):
+    assert update.parse_metadata_date('2026-12-09').isoformat() == '2026-12-09'
+    with pytest.raises(ValueError):
+        update.parse_metadata_date(invalid)

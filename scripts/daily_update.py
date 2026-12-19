@@ -57,6 +57,16 @@ def write_history(path: Path, history: dict) -> None:
             temp.unlink(missing_ok=True)
 
 
+def parse_metadata_date(raw) -> dt.date:
+    """Require an exact ISO calendar date before using it as a cutoff."""
+    if not isinstance(raw, str):
+        raise ValueError("openFDA metadata date must be text")
+    day = dt.date.fromisoformat(raw)
+    if day.isoformat() != raw:
+        raise ValueError("openFDA metadata date must be YYYY-MM-DD")
+    return day
+
+
 def main() -> None:
     end = dt.date.today()
     start = end - dt.timedelta(days=WINDOW_DAYS)
@@ -73,8 +83,7 @@ def main() -> None:
             meta = api.fetch_meta(product)
             raw_updated = meta.get("last_updated")
             if raw_updated:
-                endpoint_updated[product] = dt.datetime.strptime(
-                    raw_updated, "%Y-%m-%d").date()
+                endpoint_updated[product] = parse_metadata_date(raw_updated)
         except (api.OpenFDAError, ValueError, TypeError) as exc:
             print(f"warning: could not read openFDA meta for {product}: {exc}")
     data_through = (min(endpoint_updated.values())
@@ -141,13 +150,13 @@ def main() -> None:
                                themes=analyze.reason_theme_counts(records),
                                themes_product=analyze.themes_by_product(records),
                                firms_by_product=analyze.top_firms_by_product(records),
-                               open_ages=analyze.open_recall_age(records, dt.date.today()),
+                               open_ages=analyze.open_recall_age(records, end),
                                class_one_months=analyze.class_one_share_by_month(records),
                                month_themes=analyze.themes_by_month(records),
                                quality_notes=analyze.data_quality_notes(records),
                                archive_size=len(history),
                                concentration=analyze.firm_concentration(records),
-                               oldest_open=analyze.oldest_open_recalls(records, dt.date.today()),
+                               oldest_open=analyze.oldest_open_recalls(records, end),
                                lag_by_product=analyze.lag_by_product_type(records),
                                slowest=analyze.slowest_reported(records),
                                lag_dist=analyze.lag_distribution(records),
@@ -163,7 +172,7 @@ def main() -> None:
                                product_intervals=analyze.product_class_i_intervals(records),
                                class_i_conc=analyze.class_i_firm_concentration(records),
                                init_vs_rep=analyze.initiated_vs_reported_by_month(records),
-                               open_by_type=analyze.open_age_by_product_type(records, dt.date.today()),
+                               open_by_type=analyze.open_age_by_product_type(records, end),
                                theme_intervals=analyze.theme_class_i_intervals(records),
                                recurrence=analyze.firm_month_recurrence(list(history.values())),
                                status_classes=analyze.status_by_classification(records)),
