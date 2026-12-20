@@ -161,8 +161,9 @@ def test_severity_by_product_crosstab():
             {"product_type": "Food", "classification": "Class III"},
             {"product_type": "Food", "classification": "Weird"}]
     out = severity_by_product(recs)
-    assert out["Drugs"] == {"Class I": 1, "Class II": 1, "Class III": 0}
-    assert out["Food"] == {"Class I": 0, "Class II": 0, "Class III": 1}  # unknown class ignored
+    assert out["Drugs"] == {"Class I": 1, "Class II": 1, "Class III": 0, "Other or unclassified": 0}
+    assert out["Food"] == {"Class I": 0, "Class II": 0, "Class III": 1, "Other or unclassified": 1}
+    assert sum(sum(row.values()) for row in out.values()) == len(recs)
 
 
 def test_report_renders_severity_by_product():
@@ -171,8 +172,8 @@ def test_report_renders_severity_by_product():
     md = report.render_markdown(
         {"total": 1, "days_with_recalls": 1, "by_classification": {}, "by_product_type": {}, "top_firms": []},
         [], dt.date(2026, 10, 1), dt.date(2026, 10, 30),
-        severity_by_product={"Drugs": {"Class I": 1, "Class II": 3, "Class III": 0}})
-    assert "| Drugs | 1 | 3 | 0 | 25% |" in md
+        severity_by_product={"Drugs": {"Class I": 1, "Class II": 3, "Class III": 0, "Other or unclassified": 1}})
+    assert "| Drugs | 1 | 3 | 0 | 1 | 5 | 20% |" in md
 
 
 def test_status_breakdown_counts_shares_and_unknown():

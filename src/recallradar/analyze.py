@@ -208,14 +208,14 @@ def repeat_recallers(records: list[dict], min_recalls: int = 3, n: int = 5) -> l
 
 
 def severity_by_product(records: list[dict]) -> dict[str, dict[str, int]]:
-    """Cross-tab: product type -> {classification: count}, every class present."""
+    """Count every record by product type, including unrecognized classifications."""
     out: dict[str, dict[str, int]] = {}
     for rec in records:
         row = out.setdefault(rec.get("product_type") or "Unknown",
-                             {"Class I": 0, "Class II": 0, "Class III": 0})
+                             {"Class I": 0, "Class II": 0, "Class III": 0, "Other or unclassified": 0})
         cls = rec.get("classification")
-        if cls in row:
-            row[cls] += 1
+        bucket = cls if cls in SEVERITY_RANK else "Other or unclassified"
+        row[bucket] += 1
     return out
 
 

@@ -275,12 +275,14 @@ def render_markdown(summary: dict, spotlight: list[dict],
         lines.append(f"- {firm} ({count})")
     if severity_by_product:
         lines += ["", "## Severity by product area", "",
-                  "| Product type | Class I | Class II | Class III | Class I share |",
-                  "| --- | ---: | ---: | ---: | ---: |"]
+                  "Class I share uses all retrieved records in that product type, including other or unclassified records.", "",
+                  "| Product type | Class I | Class II | Class III | Other or unclassified | All records | Class I share |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for ptype, c in sorted(severity_by_product.items()):
             total = sum(c.values())
             share = f"{c['Class I'] / total:.0%}" if total else "-"
-            lines.append(f"| {ptype} | {c['Class I']} | {c['Class II']} | {c['Class III']} | {share} |")
+            lines.append(f"| {ptype} | {c['Class I']} | {c['Class II']} | {c['Class III']} | "
+                         f"{c.get('Other or unclassified', 0)} | {total} | {share} |")
     if weekly:
         lines += ["", "## Recall records by week", "", "| Week of | Recall records | Class I |",
                   "| --- | ---: | ---: |"]

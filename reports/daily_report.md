@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-20 to 2026-12-20 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-20 15:05 UTC.
+Window: 2026-11-20 to 2026-12-20 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-20 20:01 UTC.
 
 **205 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -245,11 +245,13 @@ Slowest to reach the enforcement report (dates as published by openFDA; very lon
 
 ## Severity by product area
 
-| Product type | Class I | Class II | Class III | Class I share |
-| --- | ---: | ---: | ---: | ---: |
-| Devices | 25 | 118 | 1 | 17% |
-| Drugs | 2 | 11 | 0 | 15% |
-| Food | 28 | 17 | 1 | 61% |
+Class I share uses all retrieved records in that product type, including other or unclassified records.
+
+| Product type | Class I | Class II | Class III | Other or unclassified | All records | Class I share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Devices | 25 | 118 | 1 | 0 | 144 | 17% |
+| Drugs | 2 | 11 | 0 | 2 | 15 | 13% |
+| Food | 28 | 17 | 1 | 0 | 46 | 61% |
 
 ## Recall records by week
 
