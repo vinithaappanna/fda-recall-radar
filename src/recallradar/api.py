@@ -66,7 +66,7 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
                       session=None, max_pages: int = MAX_PAGES) -> list[dict]:
     """Fetch enforcement reports for one product area over an inclusive date range.
 
-    Returns [] when nothing matches: openFDA answers 404 in that case.
+    Returns [] for an explicit openFDA no-matches response, not other 404s.
     `session` is injectable so tests can run without the network.
     """
     if product not in ENDPOINTS:
@@ -82,6 +82,10 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
         if resp.status_code == 404:
             if results:
                 raise OpenFDAError(f"{product} pagination ended unexpectedly after {len(results)} records")
+            error = _response_object(resp, product).get("error")
+            if (not isinstance(error, dict) or error.get("code") != "NOT_FOUND"
+                    or error.get("message") != "No matches found!"):
+                raise OpenFDAError(f"openFDA returned an unexpected 404 for {product}")
             break
         if resp.status_code != 200:
             raise OpenFDAError(

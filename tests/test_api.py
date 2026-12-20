@@ -42,8 +42,8 @@ def test_date_range_query_rejects_reversed_range():
         api.date_range_query("report_date", dt.date(2026, 11, 15), dt.date(2026, 11, 1))
 
 
-def test_fetch_returns_empty_on_404():
-    session = FakeSession([FakeResponse(404)])
+def test_fetch_returns_empty_only_on_explicit_no_matches_404():
+    session = FakeSession([FakeResponse(404, {"error": {"code": "NOT_FOUND", "message": "No matches found!"}})])
     out = api.fetch_enforcement("drug", dt.date(2026, 11, 1), dt.date(2026, 11, 15), session=session)
     assert out == []
 
@@ -158,3 +158,10 @@ def test_enforcement_checks_shape_of_optional_fields_used_in_reports(field):
     good = {'recall_number': 'R1', field: None}
     assert api.fetch_enforcement('food', day, day, session=FakeSession([
         FakeResponse(200, {'results': [good]})])) == [good]
+
+
+@pytest.mark.parametrize('payload', [{}, {'error': 'Not Found'}, {'error': {'code': 'NOT_FOUND', 'message': 'Unknown route'}}])
+def test_fetch_does_not_treat_other_404_responses_as_no_recall_records(payload):
+    day = dt.date(2026, 11, 19)
+    with pytest.raises(api.OpenFDAError, match='unexpected 404'):
+        api.fetch_enforcement('device', day, day, session=FakeSession([FakeResponse(404, payload)]))
