@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-20 to 2026-12-20 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-20 12:05 UTC.
+Window: 2026-11-20 to 2026-12-20 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-20 15:05 UTC.
 
 **205 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -12,11 +12,11 @@ Latest report date with a retrieved record: 2026-12-09. That date describes this
 
 Counts after record deduplication. A zero means no records in this sample for that endpoint, not proof of no recall events. Latest retrieved dates describe the sample, not endpoint freshness.
 
-| Source endpoint | Recall records | Latest retrieved report date |
-| --- | ---: | --- |
-| device | 144 | 2026-12-09 |
-| drug | 15 | 2026-12-09 |
-| food | 46 | 2026-12-09 |
+| Source endpoint | Recall records | Distinct valid report dates | Latest retrieved report date |
+| --- | ---: | ---: | --- |
+| device | 144 | 3 | 2026-12-09 |
+| drug | 15 | 3 | 2026-12-09 |
+| food | 46 | 3 | 2026-12-09 |
 
 ## By severity
 

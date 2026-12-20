@@ -83,18 +83,19 @@ def most_severe(records: list[dict], n: int = 5) -> list[dict]:
 
 def summarize(records: list[dict]) -> dict:
     by_day = recalls_by_day(records)
-    latest_by_endpoint: dict[str, dt.date] = {}
+    endpoint_days: dict[str, set[dt.date]] = {}
     for record in records:
         try:
             day = parse_report_date(record.get("report_date") or "")
         except ValueError:
             continue
         endpoint = record.get("source_endpoint") or "Unknown"
-        latest_by_endpoint[endpoint] = max(day, latest_by_endpoint.get(endpoint, day))
+        endpoint_days.setdefault(endpoint, set()).add(day)
     return {
         "total": len(records),
         "by_source_endpoint": dict(Counter(rec.get("source_endpoint") or "Unknown" for rec in records)),
-        "latest_report_date_by_source_endpoint": latest_by_endpoint,
+        "latest_report_date_by_source_endpoint": {ep: max(days) for ep, days in endpoint_days.items()},
+        "report_date_count_by_source_endpoint": {ep: len(days) for ep, days in endpoint_days.items()},
         "by_classification": dict(classification_counts(records)),
         "by_product_type": dict(product_type_counts(records)),
         "top_firms": top_firms(records),

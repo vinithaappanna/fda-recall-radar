@@ -163,11 +163,12 @@ def test_endpoint_counts_distinguish_source_from_product_and_show_zero():
 
     rows = [{"source_endpoint": "device", "product_type": "Medical Devices", "report_date": "20261102"},
             {"source_endpoint": "device", "report_date": "20261101"},
-            {"source_endpoint": "device", "report_date": "20261131"}, {}]
+            {"source_endpoint": "device", "report_date": "20261131"},
+            {"source_endpoint": "device", "report_date": "20261102"}, {}]
     md = report.render_markdown(analyze.summarize(rows), [], START, END,
                                 expected_endpoints=("drug", "device"))
-    assert "| device | 3 | 2026-11-02 |" in md and "| drug | 0 | n/a |" in md
-    assert "| Unknown | 1 | n/a |" in md and "not endpoint freshness" in md
+    assert "| device | 4 | 2 | 2026-11-02 |" in md and "| drug | 0 | 0 | n/a |" in md
+    assert "| Unknown | 1 | 0 | n/a |" in md and "not endpoint freshness" in md
     assert "not proof of no recall events" in md
 
 
