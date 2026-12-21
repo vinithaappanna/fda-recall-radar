@@ -191,15 +191,16 @@ def lag_by_classification(records: list[dict]) -> dict[str, dict]:
 
 
 def repeat_recallers(records: list[dict], min_recalls: int = 3, n: int = 5) -> list[dict]:
-    """Firms with several recalls in the window, with their Class I count.
+    """Named firms with several recall records, not necessarily events.
 
-    A firm appearing repeatedly, especially with Class I recalls, is a
-    supplier-risk signal for pharma, device and food buyers. Ties break on
-    Class I count, then name.
+    Blank firm names cannot establish a repeat and are excluded. Ties break
+    on Class I record count, then name.
     """
     firms: dict[str, dict] = {}
     for rec in records:
-        name = rec.get("recalling_firm") or "Unknown"
+        name = rec.get("recalling_firm")
+        if not isinstance(name, str) or not (name := name.strip()):
+            continue
         f = firms.setdefault(name, {"firm": name, "recalls": 0, "class_i": 0})
         f["recalls"] += 1
         f["class_i"] += rec.get("classification") == "Class I"

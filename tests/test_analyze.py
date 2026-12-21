@@ -890,3 +890,10 @@ def test_archive_date_backfill_requires_a_parseable_nonnegative_lag():
     assert analyze.backfill_initiation_date(archived, {'recall_initiation_date': '20261201'})
     assert not analyze.backfill_initiation_date(archived, {'recall_initiation_date': '20261130'})
     assert archived['recall_initiation_date'] == '20261201'
+
+
+def test_repeat_recallers_does_not_turn_missing_names_into_a_firm():
+    from recallradar.analyze import repeat_recallers
+    rows = [{'recalling_firm': n, 'classification': 'Class I'}
+            for n in (None, '', '   ', ' Acme ', 'Acme', 'Acme')]
+    assert repeat_recallers(rows) == [{'firm': 'Acme', 'recalls': 3, 'class_i': 3}]

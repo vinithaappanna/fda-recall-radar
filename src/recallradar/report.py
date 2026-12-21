@@ -369,7 +369,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
                       "they are reported here but cannot be keyed into the archive._"]
     if repeaters:
         lines += ["", "## Repeat recallers", "",
-                  "Firms with 3+ recall records in the window. Record counts are a review screen, not a finding about a firm.", "",
+                  "Named firms with 3+ recall records in the window. Records without a firm name are excluded. "
+                  "Record counts are a review screen, not a finding about a firm.", "",
                   "| Firm | Recall records | Class I |", "| --- | ---: | ---: |"]
         for r in repeaters:
             lines.append(f"| {r['firm']} | {r['recalls']} | {r['class_i']} |")

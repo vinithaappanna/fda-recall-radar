@@ -1,12 +1,12 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-20 to 2026-12-20 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-20 20:01 UTC.
+Window: 2026-11-21 to 2026-12-21 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-21 12:01 UTC.
 
 **205 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-09. That date describes this sample, not the completeness of the source.
 
-> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 11 days, drug 11 days, food 11 days). Recent report dates may be underrepresented.
+> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 12 days, drug 12 days, food 12 days). Recent report dates may be underrepresented.
 
 ## Retrieved records by source endpoint
 
@@ -133,9 +133,9 @@ Ongoing recall records by product type (Ongoing status, age since initiation; op
 
 | Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Devices | 144 | 69 | 1095 | 17 |
-| Food | 43 | 51 | 276 | 2 |
-| Drugs | 15 | 47 | 88 | 0 |
+| Devices | 144 | 70 | 1096 | 18 |
+| Food | 43 | 52 | 277 | 3 |
+| Drugs | 15 | 48 | 89 | 0 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -314,10 +314,10 @@ Days since initiation for records marked Ongoing.
 
 | Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 54 | 51 | 276 | 2 |
-| Class II | 144 | 69 | 1095 | 17 |
-| Class III | 2 | 51 | 65 | 0 |
-| Not Yet Classified | 2 | 62.5 | 88 | 0 |
+| Class I | 54 | 52 | 277 | 3 |
+| Class II | 144 | 70 | 1096 | 18 |
+| Class III | 2 | 52 | 66 | 0 |
+| Not Yet Classified | 2 | 63.5 | 89 | 0 |
 
 ## Reason themes by month
 
@@ -355,21 +355,21 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1095 |
-| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 286 |
-| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 276 |
-| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 131 |
-| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 131 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1096 |
+| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 287 |
+| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 277 |
+| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 132 |
+| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 132 |
 
 ## Source data notes
 
-Scope: the 205 recall records with a report date in the rolling window 2026-11-20 to 2026-12-20, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 205: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
+Scope: the 205 recall records with a report date in the rolling window 2026-11-21 to 2026-12-21, not the whole archive (781 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 205: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
 _Window total includes 2 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
 ## Repeat recallers
 
-Firms with 3+ recall records in the window. Record counts are a review screen, not a finding about a firm.
+Named firms with 3+ recall records in the window. Records without a firm name are excluded. Record counts are a review screen, not a finding about a firm.
 
 | Firm | Recall records | Class I |
 | --- | ---: | ---: |
