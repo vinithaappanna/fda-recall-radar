@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-21 to 2026-12-21 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-21 12:01 UTC.
+Window: 2026-11-21 to 2026-12-21 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-21 15:03 UTC.
 
 **205 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -76,12 +76,12 @@ Median gap between report dates: 7 days. Longest gaps:
 | 2026-11-25 | 2026-12-02 | 7 |
 | 2026-12-02 | 2026-12-09 | 7 |
 
-Median lag by report month (months with 10+ recall records; timing can reflect collection and posting):
+Median lag by report month (months with 10+ usable lags; timing can reflect collection and posting):
 
-| Report month | Recall records | Median lag (days) |
-| --- | ---: | ---: |
-| 2026-11 | 72 | 49 |
-| 2026-12 | 133 | 42 |
+| Report month | Records with usable lag | All dated records | Median lag (days) |
+| --- | ---: | ---: | ---: |
+| 2026-11 | 72 | 72 | 49 |
+| 2026-12 | 133 | 133 | 42 |
 
 Recall status by classification (current window; Ongoing means FDA has not yet terminated the recall, not that products remain on shelves):
 

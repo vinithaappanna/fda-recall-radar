@@ -605,11 +605,12 @@ def test_lag_by_report_month_median_floor_and_render():
         init = dt.date.fromisoformat(rep) - dt.timedelta(days=lag)
         return {"report_date": rep.replace("-", ""), "recall_initiation_date": init.strftime("%Y%m%d")}
     recs = [r("2026-10-05", l) for l in (10, 20, 30, 40)] + [r("2026-11-05", 5), r("2026-11-06", 9)]
+    recs += [{"report_date": "20261006"}, r("2026-10-07", -1), {"report_date": "20261301"}]
     out = analyze.lag_by_report_month(recs, min_recalls=3)
-    assert out == [{"month": "2026-10", "recalls": 4, "median_lag": 25.0}]
+    assert out == [{"month": "2026-10", "recalls": 4, "all_dated_records": 6, "median_lag": 25.0}]
     assert analyze.lag_by_report_month([]) == []
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), lag_months=out)
-    assert "| 2026-10 | 4 | 25 |" in md
+    assert "| 2026-10 | 4 | 6 | 25 |" in md
 
 
 def test_archive_by_report_month_counts_shares_and_render():

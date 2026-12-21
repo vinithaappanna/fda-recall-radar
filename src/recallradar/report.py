@@ -172,10 +172,10 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for g in date_gaps["longest"]:
             lines.append(f"| {g['from']} | {g['to']} | {g['days']} |")
     if lag_months:
-        lines += ["", "Median lag by report month (months with 10+ recall records; timing can reflect collection and posting):", "",
-                  "| Report month | Recall records | Median lag (days) |", "| --- | ---: | ---: |"]
+        lines += ["", "Median lag by report month (months with 10+ usable lags; timing can reflect collection and posting):", "",
+                  "| Report month | Records with usable lag | All dated records | Median lag (days) |", "| --- | ---: | ---: | ---: |"]
         for m in lag_months:
-            lines.append(f"| {m['month']} | {m['recalls']} | {m['median_lag']:g} |")
+            lines.append(f"| {m['month']} | {m['recalls']} | {m['all_dated_records']} | {m['median_lag']:g} |")
     if status_classes:
         lines += ["", "Recall status by classification (current window; Ongoing means FDA has not yet "
                   "terminated the recall, not that products remain on shelves):", "",

@@ -565,14 +565,20 @@ def lag_by_report_month(records: list[dict], min_recalls: int = 10) -> list[dict
     lags are skipped. records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a month's lag mostly
     reflects what was published when; informational only."""
     by_month: dict[str, list[int]] = {}
+    dated_by_month: Counter = Counter()
     for rec in records:
         try:
             rep = parse_report_date(rec.get("report_date") or "")
+        except ValueError:
+            continue
+        month = rep.strftime("%Y-%m")
+        dated_by_month[month] += 1
+        try:
             lag = (rep - parse_report_date(rec.get("recall_initiation_date") or "")).days
         except ValueError:
             continue
         if lag >= 0:
-            by_month.setdefault(rep.strftime("%Y-%m"), []).append(lag)
+            by_month.setdefault(month, []).append(lag)
     out = []
     for month in sorted(by_month):
         lags = sorted(by_month[month])
@@ -580,7 +586,7 @@ def lag_by_report_month(records: list[dict], min_recalls: int = 10) -> list[dict
             continue
         mid = len(lags) // 2
         median = lags[mid] if len(lags) % 2 else (lags[mid - 1] + lags[mid]) / 2
-        out.append({"month": month, "recalls": len(lags), "median_lag": median})
+        out.append({"month": month, "recalls": len(lags), "all_dated_records": dated_by_month[month], "median_lag": median})
     return out
 
 
