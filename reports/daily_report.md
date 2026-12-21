@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-21 to 2026-12-21 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-21 15:03 UTC.
+Window: 2026-11-21 to 2026-12-21 (by report date). openFDA last_updated by endpoint: device 2026-12-09, drug 2026-12-09, food 2026-12-09. Generated 2026-12-21 20:06 UTC.
 
 **205 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -162,15 +162,15 @@ Firms recurring across report months in the archive: 20 of 258 firms appear in t
 
 records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, not when recalls happen. Current window only.
 
-| Weekday | Recall records | Share |
-| --- | ---: | ---: |
-| Monday | 0 | 0.0% |
-| Tuesday | 0 | 0.0% |
-| Wednesday | 205 | 100.0% |
-| Thursday | 0 | 0.0% |
-| Friday | 0 | 0.0% |
-| Saturday | 0 | 0.0% |
-| Sunday | 0 | 0.0% |
+| Weekday | Recall records | Distinct report dates | Share of dated records |
+| --- | ---: | ---: | ---: |
+| Monday | 0 | 0 | 0.0% |
+| Tuesday | 0 | 0 | 0.0% |
+| Wednesday | 205 | 3 | 100.0% |
+| Thursday | 0 | 0 | 0.0% |
+| Friday | 0 | 0 | 0.0% |
+| Saturday | 0 | 0 | 0.0% |
+| Sunday | 0 | 0 | 0.0% |
 
 ## Recalls that look like one event
 

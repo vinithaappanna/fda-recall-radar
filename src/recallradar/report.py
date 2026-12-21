@@ -229,9 +229,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
         lines += ["", "## Report date by weekday", "",
                   "records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration on one weekday may describe publication or collection timing, "
                   "not when recalls happen. Current window only.", "",
-                  "| Weekday | Recall records | Share |", "| --- | ---: | ---: |"]
+                  "| Weekday | Recall records | Distinct report dates | Share of dated records |", "| --- | ---: | ---: | ---: |"]
         for w in weekday_counts:
-            lines.append(f"| {w['weekday']} | {w['recalls']} | {w['share']:.1%} |")
+            lines.append(f"| {w['weekday']} | {w['recalls']} | {w['distinct_dates']} | {w['share']:.1%} |")
     if events and events.get("events"):
         lines += ["", "## Recalls that look like one event", "",
                   f"Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): "

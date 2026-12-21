@@ -776,14 +776,17 @@ def report_weekday_counts(records: list[dict]) -> list[dict]:
     on one weekday is a publication pattern, not when recalls happen."""
     names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     counts = [0] * 7
+    dates = [set() for _ in names]
     for rec in records:
         try:
-            counts[parse_report_date(rec.get("report_date") or "").weekday()] += 1
+            day = parse_report_date(rec.get("report_date") or "")
+            counts[day.weekday()] += 1
+            dates[day.weekday()].add(day)
         except ValueError:
             continue
     total = sum(counts)
-    return [{"weekday": n, "recalls": c, "share": round(c / total, 4) if total else 0.0}
-            for n, c in zip(names, counts)]
+    return [{"weekday": n, "recalls": c, "distinct_dates": len(days), "share": round(c / total, 4) if total else 0.0}
+            for n, c, days in zip(names, counts, dates)]
 
 
 def multi_record_events(records: list[dict], n: int = 5) -> dict:
