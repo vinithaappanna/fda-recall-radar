@@ -744,7 +744,7 @@ D-0197-2027,20261209,20261027,Class II,Drugs,Evaric Pharmaceuticals Inc.,"Discol
 N/A,20261209,20261113,Not Yet Classified,Drugs,GLENMARK PHARMACEUTICALS INC,Defective Container: Glass ampul shatters when being opened.,Ongoing,drug
 D-0196-2027,20261209,20261110,Class I,Drugs,"Game Changer Products, LLC",Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.,Ongoing,drug
 H-0239-2027,20261209,20261117,Class II,Food,The H.T. Hackney Company,Foreign object: potential metal shavings,Ongoing,food
-H-0247-2027,20261209,20261111,Class I,Food,SK Food Group,Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination,Ongoing,food
+H-0247-2027,20261209,20261111,Class I,Food,SK Food Group,Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination,Completed,food
 H-0249-2027,20261209,20261118,Class II,Food,"Van-Lang Enterprises, Inc.",Potential listeria monocytogenes contamination,Ongoing,food
 H-0242-2027,20261209,20261113,Class III,Food,SIMPLOT GLOBAL FOOD LLC,Product contains pesticide residues above tolerance levels (Chlorfenapyr and Lufenuron),Ongoing,food
 H-0262-2027,20261209,20261110,Class II,Food,"Family Farmstead Dairy, LLC",Product may be contaminated with Listeria monocytogenes.,Completed,food
@@ -780,3 +780,121 @@ Z-0565-2027,20261209,20260811,Class II,Devices,Agilent Technologies Singapore (I
 Z-0495-2027,20261209,20261007,Class I,Devices,"Merit Medical Systems, Inc.",A quality issue may result in the radiopaque tip separating from catheter tip.,Ongoing,device
 Z-0571-2027,20261209,20261022,Class II,Devices,"AVID Medical, Inc.",The kit was mislabeled with the incorrect model number.,Ongoing,device
 Z-0589-2027,20261209,20261102,Class II,Devices,"Beaver-Visitec International, Inc.",Ophthalmic blades may contain an open seal  compromising sterility assurance.,Ongoing,device
+D-0225-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0213-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0216-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0218-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0208-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0202-2027,20261216,20261119,Class II,Drugs,Granules Pharmaceuticals Inc.,"CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.",Ongoing,drug
+D-0221-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0207-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0199-2027,20261216,20261113,Class II,Drugs,NxStage Medical,Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.,Ongoing,drug
+D-0217-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0222-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0220-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0198-2027,20261216,20261113,Class II,Drugs,NxStage Medical,Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.,Ongoing,drug
+D-0211-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0219-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0215-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0212-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0230-2027,20261209,20261106,Class III,Drugs,Bionpharma Inc.,Presence of Foreign Tablets/Capsules identified as valproic acid capsule,Ongoing,drug
+D-0206-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0210-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0209-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0203-2027,20261216,20261119,Class II,Drugs,Granules Pharmaceuticals Inc.,"CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.",Ongoing,drug
+D-0205-2027,20261216,20261123,Class II,Drugs,Golden State Medical Supply Inc.,Presence of Foreign Substance: aluminum particulate contamination localized on the surface of the tablets.,Ongoing,drug
+D-0204-2027,20261216,20261203,Class II,Drugs,"BioMed Laboratories, LLC.",Stability Data Does Not Support Expiry,Ongoing,drug
+D-0214-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0227-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0223-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0201-2027,20261216,20261112,Class II,Drugs,"Kobayashi America Manufacturing, LLC",cGMP regulations,Ongoing,drug
+D-0224-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+D-0226-2027,20261216,20261110,Class II,Drugs,"EPM Packaging, Inc.",CGMP Deviations,Ongoing,drug
+H-0264-2027,20261216,20261027,Class II,Food,"Joonsung Trading, Inc.",Undeclared Wheat. Contains statement does not declare soy.,Completed,food
+H-0273-2027,20261216,20261119,Class I,Food,"FRESHPOINT CENTRAL FLORIDA, INC.",Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes),Ongoing,food
+H-0272-2027,20261216,20261119,Class I,Food,"FRESHPOINT CENTRAL FLORIDA, INC.",Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes),Ongoing,food
+H-0293-2027,20261216,20261022,Class II,Food,"Craft Kitchen, LLC",Ready to Eat spicy chicken sandwiches may contain raw/ uncooked chicken.,Ongoing,food
+H-0289-2027,20261216,20261102,Class III,Food,"Neurogum, Inc.",Calcium stearate and sucralose are not listed in the ingredients statement.,Ongoing,food
+H-0285-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0268-2027,20261216,20261027,Class III,Food,"Joonsung Trading, Inc.",Undeclared Wheat.,Completed,food
+H-0266-2027,20261216,20261027,Class II,Food,"Joonsung Trading, Inc.",Undeclared Wheat and the Contains statement does not declare Soy.,Completed,food
+H-0274-2027,20261216,20261119,Class I,Food,"FRESHPOINT CENTRAL FLORIDA, INC.",Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes),Ongoing,food
+H-0284-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0276-2027,20261216,20260219,Class I,Food,USA LESS Inc.,Presence of undeclared drug ingredient Tadalafil.,Ongoing,food
+H-0288-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0287-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0309-2027,20261209,20261030,Class II,Food,YEHUDA DISTRIBUTION LLC,Undeclared wheat.,Ongoing,food
+H-0263-2027,20261216,20261027,Class II,Food,"Joonsung Trading, Inc.",Undeclared wheat and soy.,Completed,food
+H-0269-2027,20261216,20261027,Class III,Food,"Joonsung Trading, Inc.",Undeclared wheat,Completed,food
+H-0278-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0307-2027,20261209,20261030,Class II,Food,YEHUDA DISTRIBUTION LLC,Undeclared wheat and sesame.,Ongoing,food
+H-0281-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0294-2027,20261216,20261022,Class II,Food,"Craft Kitchen, LLC",Ready to Eat spicy chicken sandwiches may contain raw/ uncooked chicken.,Ongoing,food
+H-0279-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0282-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0291-2027,20261216,20261027,Class II,Food,United Trading Inc.,"Product contains undeclared nonpermitted color additive Carmoisine (CI 14720, formerly certifiable as Ext D&C Red 10) also known as Acid Red 14",Ongoing,food
+H-0306-2027,20261209,20261110,Class II,Food,LARBI INC HERB TO BODY,contaminated with Salmonella,Ongoing,food
+H-0271-2027,20261216,20261111,Class II,Food,"Naia, Inc.","Undeclared allergens (tree nuts, milk, and egg). Pistachio Bar Gelato bars were packaged in wrappers labeled as Chocolate Banana Bar Sorbetto.",Ongoing,food
+H-0286-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0290-2027,20261216,20261127,Class II,Food,Abdallah Incorporated,Undeclared allergen (walnuts).,Ongoing,food
+H-0280-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0292-2027,20261216,20261112,Class II,Food,VESELKA LORIMER COMMISSARY LLC,Contains undeclared beef and celery,Ongoing,food
+H-0267-2027,20261216,20261027,Class III,Food,"Joonsung Trading, Inc.",Undeclared wheat.,Completed,food
+H-0275-2027,20261216,20261119,Class I,Food,"FRESHPOINT CENTRAL FLORIDA, INC.",Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes),Ongoing,food
+H-0270-2027,20261216,20261027,Class III,Food,"Joonsung Trading, Inc.",Undeclared wheat,Completed,food
+H-0308-2027,20261209,20261030,Class II,Food,YEHUDA DISTRIBUTION LLC,Undeclared wheat.,Ongoing,food
+H-0277-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+H-0265-2027,20261216,20261027,Class II,Food,"Joonsung Trading, Inc.",Undeclared wheat; and Contain statement does not declare Soy.,Completed,food
+H-0283-2027,20261216,20261126,Class II,Food,HUEL INC,wheat cross-contact contamination,Ongoing,food
+Z-0635-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0642-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0596-2027,20261216,20261008,Class II,Devices,PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.,"Philips has become aware of a potential safety issue with the hand switch used with the Zenition 90,  Zenition 70, Zenition 50, Zenition 30, Veradius, Veradius Neo, Veradius Unity, BV Pulsera and BV Endura  systems where there is a possibility of temporary unintended radiation exposure.",Ongoing,device
+Z-0641-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0601-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0645-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0646-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0620-2027,20261216,20261029,Class II,Devices,"Skytron, LLC",The devices do not have FDA clearance or approval to disinfect healthcare facility or medical device surfaces or to reduce healthcare-associated infections.,Ongoing,device
+Z-0595-2027,20261216,20261008,Class II,Devices,PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.,"Philips has become aware of a potential safety issue with the hand switch used with the Zenition 90,  Zenition 70, Zenition 50, Zenition 30, Veradius, Veradius Neo, Veradius Unity, BV Pulsera and BV Endura  systems where there is a possibility of temporary unintended radiation exposure.",Ongoing,device
+Z-0614-2027,20261216,20261105,Class II,Devices,"Beckman Coulter, Inc.","Beckman Coulter has identified an issue that may affect the reporting of Clinical Chemistry test results. When a laboratory selects a reporting unit other than the system regional default unit for a Clinical Chemistry test and multiple tests are ordered under the same Sample ID, or multiple replicates of the same test under the same Sample ID, the software may incorrectly apply the unit conversion factor more than once. This may result in an erroneous reported value.",Ongoing,device
+Z-0604-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0611-2027,20261216,20261103,Class II,Devices,Bolton Medical Inc.,Due to elevated endotoxin levels on the delivery system,Ongoing,device
+Z-0615-2027,20261216,20261105,Class II,Devices,"Beckman Coulter, Inc.","Beckman Coulter has identified an issue that may affect the reporting of Clinical Chemistry test results. When a laboratory selects a reporting unit other than the system regional default unit for a Clinical Chemistry test and multiple tests are ordered under the same Sample ID, or multiple replicates of the same test under the same Sample ID, the software may incorrectly apply the unit conversion factor more than once. This may result in an erroneous reported value.    The issue was discovered on September 15, 2026 by Beckman Coulter. A customer reported obtaining an erroneous result for Total Bilirubin (TBIL) on their DxC 500i analyzer to Beckman Coulter.",Ongoing,device
+Z-0633-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0600-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0639-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0603-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0624-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0594-2027,20261216,20261008,Class II,Devices,PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.,"Philips has become aware of a potential safety issue with the hand switch used with the Zenition 90,  Zenition 70, Zenition 50, Zenition 30, Veradius, Veradius Neo, Veradius Unity, BV Pulsera and BV Endura  systems where there is a possibility of temporary unintended radiation exposure.",Ongoing,device
+Z-0631-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0644-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0597-2027,20261216,20260925,Class II,Devices,"Medical Action Industries, Inc. 306","Due to a potential breach of sterility in the packaging caused by wrinkles in the paper lidding, which may extend to the seal area.",Ongoing,device
+Z-0632-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0634-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0613-2027,20261216,20261103,Class II,Devices,Bolton Medical Inc.,Due to elevated endotoxin levels on the delivery system,Ongoing,device
+Z-0643-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0636-2027,20261216,20261005,Class II,Devices,Boston Scientific Corporation,Devices were potentially manufactured with an out of specification sharp component.,Ongoing,device
+Z-0610-2027,20261216,20261021,Class II,Devices,"Vascutek, Ltd.","Gelatin sealed woven polyester prostheses, designed for systemic vascular repair underwent three ethylene oxide sterilization cycles (validated for two cycles), which may potentially affect the performance of the gelatin sealant- which prevents blood leakage.",Ongoing,device
+Z-0627-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0621-2027,20261216,20261028,Class II,Devices,Waldemar Link GmbH & Co. KG,The device has been delivered with a pre-assembled locking screw that had been inserted from the wrong side into the male taper of a fusion nail component.,Ongoing,device
+Z-0617-2027,20261216,20261022,Class II,Devices,Olympus Corporation of the Americas,There are identified discrepancies between the sterilization parameters listed in the Instructions for Use and the sterilization parameters listed in the Japanese package insert.,Ongoing,device
+Z-0629-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0599-2027,20261216,20261103,Class II,Devices,Boston Scientific Neuromodulation Corporation,Updating Instruction for Use to provide additional guidance in the use of clinician programer feature for implantable pulse generator battery recharge interval and non-rechargeable battery longevity estimates.,Ongoing,device
+Z-0622-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0605-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0598-2027,20261216,20260925,Class II,Devices,"Medical Action Industries, Inc. 306","Due to a potential breach of sterility in the packaging caused by wrinkles in the paper lidding, which may extend to the seal area",Ongoing,device
+Z-0619-2027,20261216,20261029,Class II,Devices,"Skytron, LLC",The devices do not have FDA clearance or approval to disinfect healthcare facility or medical device surfaces or to reduce healthcare-associated infections.,Ongoing,device
+Z-0628-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0638-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0637-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0612-2027,20261216,20261103,Class II,Devices,Bolton Medical Inc.,Due to elevated endotoxin levels on the delivery system,Ongoing,device
+Z-0616-2027,20261216,20261103,Class II,Devices,Instrumentation Laboratory,"The affected lots may produce falsely elevated unfractionated heparin (UFH) result even when QC results are within acceptable limits. Out-of-range QC results may delay the availability of patient results, potentially delaying patient treatment, and may require additional sample collection.",Ongoing,device
+Z-0573-2027,20261216,20260902,Class II,Devices,"Focus Medical, LLC","Focus Medical, LLC has revised the Class 4 laser warning label for the Solaria CO2 Laser  system to ensure the label contains the required laser safety information to maintain  compliance with 21 CFR 1040.10(g)(3), FDA Laser Notice 56, IEC 60825-1 Ed. 3.0, and  IEC 60601-2-22:2019. Also, revised user information (medical laser product calibration schedule and service requirements, laser aperture locations, and label reproductions) and replacement Class 4 warning labels, laser aperture labels, and certification labels for the affected models",Ongoing,device
+Z-0623-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0630-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0625-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0626-2027,20261216,20261105,Class II,Devices,Integra LifeSciences Corp. (NeuroSciences),The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.,Ongoing,device
+Z-0640-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device
+Z-0618-2027,20261216,20261022,Class II,Devices,Olympus Corporation of the Americas,There are identified discrepancies between the sterilization parameters listed in the Instructions for Use and the sterilization parameters listed in the Japanese package insert.,Ongoing,device
+Z-0602-2027,20261216,20261023,Class II,Devices,SEASPINE ORTHOPEDICS CORPORATION,"Spinal fixation system sets may contain tray inserts with silkscreen markings that have delaminated and peeled off causing particulate debris that may adhere to implants and instruments within the set, which may cause a foreign body reaction, localized inflammation, osteolysis, implant loosening, that may necessitate implant removal or other surgical interventions.",Ongoing,device
+Z-0609-2027,20261216,20261106,Class II,Devices,Olympus Corporation of the Americas,Update to Instruction for Use (IFU) to provide greater clarity and specificity for reprocessing of complex device features in alignment with updated reprocessing guidelines.,Ongoing,device
+Z-0647-2027,20261216,20261027,Class II,Devices,"IsoTis OrthoBiologics, Inc.",Plastic particulates may be present in bone putty.,Ongoing,device

@@ -178,10 +178,11 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {m['month']} | {m['recalls']} | {m['all_dated_records']} | {m['median_lag']:g} |")
     if status_classes:
         lines += ["", "Recall status by classification (current window; Ongoing means FDA has not yet "
-                  "terminated the recall, not that products remain on shelves):", "",
-                  "| Classification | Recall records | Ongoing | Ongoing share |", "| --- | ---: | ---: | ---: |"]
+                  "terminated the recall, not that products remain on shelves). Ongoing share uses all records, "
+                  "including records with unknown status:", "",
+                  "| Classification | Recall records | Ongoing | Unknown status | Ongoing share |", "| --- | ---: | ---: | ---: | ---: |"]
         for c in status_classes:
-            lines.append(f"| {c['classification']} | {c['recalls']} | {c['ongoing']} | {c['ongoing_share']:.1%} |")
+            lines.append(f"| {c['classification']} | {c['recalls']} | {c['ongoing']} | {c['unknown_status']} | {c['ongoing_share']:.1%} |")
     if ongoing_intervals:
         lines += ["", "Ongoing share by product type with 95% Wilson intervals (types under 10 recall records skipped; Ongoing means FDA has not "
                   "terminated the recall; recent records are more likely to be open, so this mixes status with recall age):", "",

@@ -610,18 +610,20 @@ def archive_by_report_month(history: list[dict]) -> list[dict]:
 
 def status_by_classification(records: list[dict]) -> list[dict]:
     """Per classification: recalls, how many are still Ongoing and the ongoing
-    share. Missing classification or status is grouped as "Unknown". Ordered
+    share among all records. Count missing status explicitly. Missing classifications
+    are grouped as "Unknown". Ordered
     Class I, II, III, then others alphabetically."""
     tally: dict[str, list[int]] = {}
     for rec in records:
         cls = rec.get("classification") or "Unknown"
-        row = tally.setdefault(cls, [0, 0])
+        row = tally.setdefault(cls, [0, 0, 0])
         row[0] += 1
-        if (rec.get("status") or "").lower() == "ongoing":
-            row[1] += 1
+        status = (rec.get("status") or "").strip().casefold()
+        row[1] += status == "ongoing"
+        row[2] += not status or status == "unknown"
     order = {"Class I": 0, "Class II": 1, "Class III": 2}
-    return [{"classification": c, "recalls": n, "ongoing": o, "ongoing_share": round(o / n, 4)}
-            for c, (n, o) in sorted(tally.items(), key=lambda kv: (order.get(kv[0], 3), kv[0]))]
+    return [{"classification": c, "recalls": n, "ongoing": o, "unknown_status": u, "ongoing_share": round(o / n, 4)}
+            for c, (n, o, u) in sorted(tally.items(), key=lambda kv: (order.get(kv[0], 3), kv[0]))]
 
 
 def firm_month_recurrence(history: list[dict], n: int = 5) -> dict:
