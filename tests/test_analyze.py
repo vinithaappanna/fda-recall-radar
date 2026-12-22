@@ -720,6 +720,8 @@ def test_product_class_i_intervals_skip_small_sort_and_render():
     assert analyze.product_class_i_intervals([]) == []
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), product_intervals=out)
     assert "| Drugs | 10 | 5 | 50.0% | 23.7% to 76.3% |" in md
+    assert "even if their class is unknown" in md
+    assert "not a test of differences between product types" in md
 
 
 def test_ongoing_share_with_interval_skips_small_sorts_and_renders():

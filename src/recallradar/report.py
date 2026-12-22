@@ -191,8 +191,9 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for r in ongoing_intervals:
             lines.append(f"| {r['product_type']} | {r['recalls']} | {r['ongoing']} | {r['unknown_status']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
     if product_intervals:
-        lines += ["", "Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped; "
-                  "overlapping intervals are weak evidence of a real difference):", "",
+        lines += ["", "Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped). "
+                  "The denominator includes all records, even if their class is unknown. The intervals assume independent "
+                  "records; a single event can contribute more than one record. This is not a test of differences between product types:", "",
                   "| Product type | Recall records | Class I | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
         for r in product_intervals:
             lines.append(f"| {r['product_type']} | {r['recalls']} | {r['class_i']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")

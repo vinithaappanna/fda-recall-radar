@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-22 to 2026-12-22 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-22 15:05 UTC.
+Window: 2026-11-22 to 2026-12-22 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-22 20:06 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -99,7 +99,7 @@ Ongoing share by product type with 95% Wilson intervals (types under 10 recall r
 | Drugs | 45 | 45 | 0 | 100.0% | 92.1% to 100.0% |
 | Food | 82 | 70 | 0 | 85.4% | 76.1% to 91.4% |
 
-Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped; overlapping intervals are weak evidence of a real difference):
+Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped). The denominator includes all records, even if their class is unknown. The intervals assume independent records; a single event can contribute more than one record. This is not a test of differences between product types:
 
 | Product type | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
