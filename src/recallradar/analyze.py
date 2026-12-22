@@ -760,15 +760,17 @@ def ongoing_share_with_interval(records: list[dict], min_recalls: int = 10) -> l
     Sorted by share, recalls, name."""
     tally: dict[str, list[int]] = {}
     for rec in records:
-        t = tally.setdefault(rec.get("product_type") or "Unknown", [0, 0])
+        t = tally.setdefault(rec.get("product_type") or "Unknown", [0, 0, 0])
         t[0] += 1
-        t[1] += (rec.get("status") or "").lower() == "ongoing"
+        status = (rec.get("status") or "").strip().casefold()
+        t[1] += status == "ongoing"
+        t[2] += not status or status == "unknown"
     out = []
-    for ptype, (n, k) in tally.items():
+    for ptype, (n, k, unknown) in tally.items():
         if n < min_recalls:
             continue
         lo, hi = wilson_interval(k, n)
-        out.append({"product_type": ptype, "recalls": n, "ongoing": k, "share": round(k / n, 4), "low": lo, "high": hi})
+        out.append({"product_type": ptype, "recalls": n, "ongoing": k, "unknown_status": unknown, "share": round(k / n, 4), "low": lo, "high": hi})
     return sorted(out, key=lambda r: (-r["share"], -r["recalls"], r["product_type"]))
 
 

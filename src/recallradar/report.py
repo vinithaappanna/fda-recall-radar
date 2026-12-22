@@ -185,10 +185,11 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {c['classification']} | {c['recalls']} | {c['ongoing']} | {c['unknown_status']} | {c['ongoing_share']:.1%} |")
     if ongoing_intervals:
         lines += ["", "Ongoing share by product type with 95% Wilson intervals (types under 10 recall records skipped; Ongoing means FDA has not "
-                  "terminated the recall; recent records are more likely to be open, so this mixes status with recall age):", "",
-                  "| Product type | Recall records | Ongoing | Share | 95% interval |", "| --- | ---: | ---: | ---: | --- |"]
+                  "terminated the recall; recent records are more likely to be open, so this mixes status with recall age). The share includes unknown statuses in the denominator. "
+                  "Intervals treat records as independent, but one event can contribute multiple records:", "",
+                  "| Product type | Recall records | Ongoing | Unknown status | Share | 95% interval |", "| --- | ---: | ---: | ---: | ---: | --- |"]
         for r in ongoing_intervals:
-            lines.append(f"| {r['product_type']} | {r['recalls']} | {r['ongoing']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
+            lines.append(f"| {r['product_type']} | {r['recalls']} | {r['ongoing']} | {r['unknown_status']} | {r['share']:.1%} | {r['low']:.1%} to {r['high']:.1%} |")
     if product_intervals:
         lines += ["", "Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped; "
                   "overlapping intervals are weak evidence of a real difference):", "",
