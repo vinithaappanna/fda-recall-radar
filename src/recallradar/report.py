@@ -413,7 +413,7 @@ def plot_daily_counts(records: list[dict], out_path,
         right = dt.datetime.combine(window_end, dt.time(12))
         ax.axvspan(left, right, color="grey", alpha=0.16,
                    label="After earliest endpoint metadata date")
-        ax.legend(loc="upper right", fontsize=8)
+        ax.legend(loc="upper left", fontsize=8)
     fig.autofmt_xdate()
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)
