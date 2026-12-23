@@ -211,11 +211,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for m in init_vs_rep[-8:]:
             lines.append(f"| {m['month']} | {m['initiated']} | {m['reported']} |")
     if open_by_type:
-        lines += ["", "Ongoing recall records by product type (Ongoing status, age since initiation; open means FDA has not terminated "
-                  "the recall, not that product is still on shelves):", "",
-                  "| Product type | Open | Median age (days) | Oldest (days) | Open over 90 days |", "| --- | ---: | ---: | ---: | ---: |"]
+        lines += ["", "Ongoing recall records by product type (age since initiation). Ongoing does not mean product is still on shelves. "
+                  "Missing, invalid or future initiation dates do not enter the age figures.", "",
+                  "| Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
         for r in open_by_type:
-            lines.append(f"| {r['product_type']} | {r['open']} | {r['median_age_days']:g} | {r['oldest_days']} | {r['long_open']} |")
+            values = ["n/a" if r[k] is None else f"{r[k]:g}" for k in ("median_age_days", "oldest_days", "long_open")]
+            lines.append(f"| {r['product_type']} | {r['all_open_records']} | {r['open']} | " + " | ".join(values) + " |")
     if theme_intervals:
         lines += ["", "Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; "
                   "themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):", "",

@@ -674,13 +674,14 @@ def test_open_age_by_product_type_rules_and_render():
     def r(ptype, init, status="Ongoing"):
         return {"product_type": ptype, "recall_initiation_date": init, "status": status}
     recs = [r("Drugs", "20260826"), r("Drugs", "20261026"), r("Drugs", "20250101", "Terminated"),
-            r("Devices", "20261101"), r("Devices", "20270101"), r("Devices", "junk"), r("Devices", "")]
+            r("Devices", "20261101"), r("Devices", "20270101"), r("Devices", "junk"), r("Devices", ""), r("Food", "")]
     out = analyze.open_age_by_product_type(recs, today)
-    assert out[0] == {"product_type": "Drugs", "open": 2, "median_age_days": 61.5, "oldest_days": 92, "long_open": 1}
-    assert out[1] == {"product_type": "Devices", "open": 1, "median_age_days": 25, "oldest_days": 25, "long_open": 0}
+    assert [(r["product_type"], r["all_open_records"], r["open"]) for r in out] == [
+        ("Devices", 4, 1), ("Drugs", 2, 2), ("Food", 1, 0)]
+    assert out[1]["median_age_days"] == 61.5 and out[2]["oldest_days"] is None
     assert analyze.open_age_by_product_type([], today) == []
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 18), open_by_type=out)
-    assert "| Drugs | 2 | 61.5 | 92 | 1 |" in md
+    assert "| Drugs | 2 | 2 | 61.5 | 92 | 1 |" in md
 
 
 def test_initiated_vs_reported_by_month_counts_and_skips_bad_dates():
