@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 from collections import Counter
 
 SEVERITY_RANK = {"Class I": 3, "Class II": 2, "Class III": 1}
@@ -30,6 +31,33 @@ def dedupe_by_recall_number(records: list[dict]) -> list[dict]:
             seen.add(key)
         out.append(rec)
     return out
+
+
+def firm_key(name: str) -> str:
+    """Comparison key for a firm name: ignores case, commas, periods and extra
+    spaces only. Legal suffixes and other words are kept, so "Acme Inc" and
+    "Acme LLC" stay separate."""
+    return " ".join(re.sub(r"[.,]", " ", name.casefold()).split())
+
+
+def canonicalize_firm_names(records: list[dict], reference: list[dict]) -> tuple[list[dict], int]:
+    """Copies of `records` with each firm name replaced by the most common
+    spelling in `reference` that has the same firm_key (ties: first
+    alphabetically). Returns the copies and how many records changed. Missing
+    names are left as they are; inputs are not modified."""
+    spellings: dict[str, Counter] = {}
+    for rec in reference:
+        name = rec.get("recalling_firm") or ""
+        if firm_key(name):
+            spellings.setdefault(firm_key(name), Counter())[name] += 1
+    best = {k: min(c, key=lambda n: (-c[n], n)) for k, c in spellings.items()}
+    out, changed = [], 0
+    for rec in records:
+        name = rec.get("recalling_firm") or ""
+        new = best.get(firm_key(name), name)
+        changed += new != name
+        out.append({**rec, "recalling_firm": new} if new != name else dict(rec))
+    return out, changed
 
 
 def classification_counts(records: list[dict]) -> Counter:

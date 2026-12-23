@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-23 to 2026-12-23 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-23 15:02 UTC.
+Window: 2026-11-23 to 2026-12-23 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-23 20:06 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -148,15 +148,15 @@ Class I share by reason theme with 95% Wilson intervals (themes under 10 recall 
 | Sterility | 40 | 0 | 0.0% | 0.0% to 8.8% |
 | Manufacturing practice (CGMP) | 27 | 0 | 0.0% | 0.0% to 12.5% |
 
-Firms recurring across report months in the archive: 25 of 285 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
+Firms recurring across report months in the archive: 27 of 281 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
 
 | Firm | Report months | Recall records |
 | --- | ---: | ---: |
 | MEDLINE INDUSTRIES, LP | 3 | 59 |
 | AVID MEDICAL, INC. | 3 | 9 |
 | BOSTON SCIENTIFIC CORPORATION | 3 | 9 |
+| BECKMAN COULTER, INC. | 3 | 7 |
 | INTELERAD MEDICAL SYSTEMS INCORPORATED | 3 | 4 |
-| AMERICAN HEALTH PACKAGING | 3 | 3 |
 
 ## Report date by weekday
 
@@ -344,7 +344,7 @@ Share of recall records classed as Class I (most serious) by report month. Recen
 
 ## Firm concentration
 
-134 distinct firms have 323 recall records in the window. The top 5 firms account for 26% of recall records and 12% of Class I records.
+132 distinct firms have 323 recall records in the window. The top 5 firms account for 26% of recall records and 12% of Class I records.
 
 - EPM Packaging, Inc.: 22
 - Cardinal Health 200, LLC: 18
@@ -363,6 +363,8 @@ Longest-open records marked Ongoing, by days since initiation.
 | Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 289 |
 | H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 279 |
 | Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 134 |
+
+_Firm names: 3 recall records in this window used a spelling that differs only in case, commas, periods or spacing from the most common one, and are grouped under that one. Different legal suffixes or subsidiaries are not merged; the archive keeps FDA's original text._
 
 ## Source data notes
 

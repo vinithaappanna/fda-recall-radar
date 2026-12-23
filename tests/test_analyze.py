@@ -916,3 +916,14 @@ def test_open_recall_age_keeps_records_without_a_usable_date():
         ("Class I", 2, 1, 10), ("Class II", 1, 0, None)]
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), today, open_ages=out)
     assert "| Class II | 1 | 0 | n/a | n/a | n/a |" in md
+
+
+def test_canonicalize_firm_names_merges_punctuation_and_case_only():
+    from recallradar import analyze
+
+    def r(name):
+        return {"recalling_firm": name}
+    rows = [r("Acme, Inc."), r("Acme, Inc."), r("ACME Inc"), r("Acme LLC"), r("")]
+    out, changed = analyze.canonicalize_firm_names(rows, rows)
+    assert [x["recalling_firm"] for x in out] == ["Acme, Inc.", "Acme, Inc.", "Acme, Inc.", "Acme LLC", ""]
+    assert changed == 1 and rows[2]["recalling_firm"] == "ACME Inc"

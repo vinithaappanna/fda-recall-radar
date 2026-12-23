@@ -135,6 +135,11 @@ def main() -> None:
         print(f"note: {unkeyed} recall records have no recall_number: reported, not archived")
     print(f"archived {new} new recall records; history now holds {len(history)}")
 
+    # Firm groupings use one spelling per firm; the archive keeps FDA's text.
+    reference = list(history.values()) + [r for r in records if not r.get("recall_number")]
+    records, renamed = analyze.canonicalize_firm_names(records, reference)
+    archived_view, _ = analyze.canonicalize_firm_names(list(history.values()), reference)
+
     summary = analyze.summarize(records)
     spotlight = analyze.most_severe(records)
     lag = analyze.lag_summary(records)
@@ -174,8 +179,9 @@ def main() -> None:
                                init_vs_rep=analyze.initiated_vs_reported_by_month(records),
                                open_by_type=analyze.open_age_by_product_type(records, end),
                                theme_intervals=analyze.theme_class_i_intervals(records),
-                               recurrence=analyze.firm_month_recurrence(list(history.values())),
-                               status_classes=analyze.status_by_classification(records)),
+                               recurrence=analyze.firm_month_recurrence(archived_view),
+                               status_classes=analyze.status_by_classification(records),
+                               firm_names_unified=renamed),
         encoding="utf-8",
     )
     if report.plot_daily_counts(records, REPORTS / "recalls_last_30d.png",

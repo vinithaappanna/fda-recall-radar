@@ -72,6 +72,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     recurrence: dict | None = None,
                     theme_intervals: list[dict] | None = None,
                     open_by_type: list[dict] | None = None,
+                    firm_names_unified: int = 0,
                     init_vs_rep: list[dict] | None = None,
                     class_i_conc: dict | None = None,
                     product_intervals: list[dict] | None = None,
@@ -356,6 +357,10 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for o in oldest_open:
             lines.append(f"| {o['recall_number']} | {o['firm']} | {o['classification']} | "
                          f"{o['initiation_date']} | {o['age_days']} |")
+    if firm_names_unified:
+        lines += ["", f"_Firm names: {firm_names_unified} recall records in this window used a spelling that differs only in "
+                  "case, commas, periods or spacing from the most common one, and are grouped under that one. "
+                  "Different legal suffixes or subsidiaries are not merged; the archive keeps FDA's original text._"]
     if quality_notes and quality_notes.get("records"):
         q = quality_notes
         lines += ["", "## Source data notes", "",
