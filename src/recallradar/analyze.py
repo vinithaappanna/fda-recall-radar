@@ -330,25 +330,28 @@ def open_recall_age(records: list[dict], today: dt.date, long_open_days: int = 9
     per classification: count, median, oldest and how many are open longer than
     `long_open_days` (strictly greater). Records missing an
     initiation date, with an unparseable one, or dated after `today` are
-    skipped. Classes in Class I, II, III order, then others by name."""
+    left out of the age figures but stay in all_open_records. Classes in Class I, II, III order, then others by name."""
     ages: dict[str, list[int]] = {}
+    totals: Counter = Counter()
     for rec in records:
-        if (rec.get("status") or "").lower() != "ongoing":
+        if (rec.get("status") or "").strip().casefold() != "ongoing":
             continue
+        cls = rec.get("classification") or "Unknown"
+        totals[cls] += 1
         try:
             age = (today - parse_report_date(rec.get("recall_initiation_date") or "")).days
         except ValueError:
             continue
         if age >= 0:
-            ages.setdefault(rec.get("classification") or "Unknown", []).append(age)
+            ages.setdefault(cls, []).append(age)
     order = {"Class I": 0, "Class II": 1, "Class III": 2}
     out = []
-    for cls in sorted(ages, key=lambda c: (order.get(c, 3), c)):
-        a = sorted(ages[cls])
+    for cls in sorted(totals, key=lambda c: (order.get(c, 3), c)):
+        a = sorted(ages.get(cls, []))
         mid = len(a) // 2
-        median = a[mid] if len(a) % 2 else (a[mid - 1] + a[mid]) / 2
-        out.append({"classification": cls, "open": len(a), "median_age_days": median, "oldest_days": a[-1],
-                    "long_open": sum(1 for x in a if x > long_open_days)})
+        median = (a[mid] if len(a) % 2 else (a[mid - 1] + a[mid]) / 2) if a else None
+        out.append({"classification": cls, "open": len(a), "all_open_records": totals[cls], "median_age_days": median, "oldest_days": a[-1] if a else None,
+                    "long_open": sum(1 for x in a if x > long_open_days) if a else None})
     return out
 
 
@@ -444,7 +447,7 @@ def oldest_open_recalls(records: list[dict], today: dt.date, n: int = 5) -> list
     worth attention, especially a Class I."""
     out = []
     for rec in records:
-        if (rec.get("status") or "").lower() != "ongoing":
+        if (rec.get("status") or "").strip().casefold() != "ongoing":
             continue
         try:
             started = parse_report_date(rec.get("recall_initiation_date") or "")

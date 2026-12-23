@@ -320,11 +320,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {st} | {n} | {share:.0%} |")
     if open_ages:
         lines += ["", "## Age of ongoing recall records", "",
-                  "Days since initiation for records marked Ongoing.", "",
-                  "| Class | Open | Median age (days) | Oldest (days) | Open > 90 days |",
-                  "| --- | ---: | ---: | ---: | ---: |"]
+                  "Days since initiation for records marked Ongoing. Missing, invalid or future initiation dates "
+                  "do not enter the age figures.", "",
+                  "| Class | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
         for o in open_ages:
-            lines.append(f"| {o['classification']} | {o['open']} | {o['median_age_days']:g} | {o['oldest_days']} | {o.get('long_open', 0)} |")
+            values = ["n/a" if o[k] is None else f"{o[k]:g}" for k in ("median_age_days", "oldest_days", "long_open")]
+            lines.append(f"| {o['classification']} | {o['all_open_records']} | {o['open']} | " + " | ".join(values) + " |")
     if month_themes and month_themes.get("months"):
         cols = month_themes["themes"]
         lines += ["", "## Reason themes by month", "",

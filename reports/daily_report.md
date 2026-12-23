@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-23 to 2026-12-23 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-23 12:04 UTC.
+Window: 2026-11-23 to 2026-12-23 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-23 15:02 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -313,14 +313,14 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 ## Age of ongoing recall records
 
-Days since initiation for records marked Ongoing.
+Days since initiation for records marked Ongoing. Missing, invalid or future initiation dates do not enter the age figures.
 
-| Class | Open | Median age (days) | Oldest (days) | Open > 90 days |
-| --- | ---: | ---: | ---: | ---: |
-| Class I | 58 | 54 | 307 | 4 |
-| Class II | 247 | 57 | 1098 | 21 |
-| Class III | 4 | 49 | 68 | 0 |
-| Not Yet Classified | 2 | 65.5 | 91 | 1 |
+| Class | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Class I | 58 | 58 | 54 | 307 | 4 |
+| Class II | 247 | 247 | 57 | 1098 | 21 |
+| Class III | 4 | 4 | 49 | 68 | 0 |
+| Not Yet Classified | 2 | 2 | 65.5 | 91 | 1 |
 
 ## Reason themes by month
 

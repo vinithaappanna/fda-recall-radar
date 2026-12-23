@@ -322,10 +322,11 @@ def test_open_recall_age_filters_and_orders():
             r("Class III", ""), r("Class III", "garbage"), r("Class III", "20261201"),   # missing/bad/future
             r("Weird", "20261120")]
     out = open_recall_age(recs, today)
-    assert [o["classification"] for o in out] == ["Class I", "Class II", "Weird"]
-    assert out[0] == {"classification": "Class I", "open": 1, "median_age_days": 1, "oldest_days": 1, "long_open": 0}
-    assert out[1] == {"classification": "Class II", "open": 2, "median_age_days": 15.5, "oldest_days": 21, "long_open": 0}
-    assert out[2]["median_age_days"] == 0           # initiated today: age 0 is valid
+    assert [o["classification"] for o in out] == ["Class I", "Class II", "Class III", "Weird"]
+    assert out[0] == {"classification": "Class I", "open": 1, "all_open_records": 1, "median_age_days": 1, "oldest_days": 1, "long_open": 0}
+    assert out[1] == {"classification": "Class II", "open": 2, "all_open_records": 2, "median_age_days": 15.5, "oldest_days": 21, "long_open": 0}
+    assert out[2]["open"] == 0 and out[2]["all_open_records"] == 3 and out[2]["long_open"] is None
+    assert out[3]["median_age_days"] == 0           # initiated today: age 0 is valid
     assert open_recall_age([], today) == []
 
 
@@ -335,9 +336,9 @@ def test_open_ages_section_renders():
     summary = analyze.summarize([{"report_date": "20261110", "classification": "Class I",
                                   "product_type": "Drugs", "recalling_firm": "X"}])
     md = report.render_markdown(summary, [], dt.date(2026, 11, 1), dt.date(2026, 11, 18),
-                                open_ages=[{"classification": "Class II", "open": 2,
+                                open_ages=[{"classification": "Class II", "open": 2, "all_open_records": 2, "long_open": 0,
                                             "median_age_days": 15.0, "oldest_days": 21}])
-    assert "| Class II | 2 | 15 | 21 |" in md
+    assert "| Class II | 2 | 2 | 15 | 21 | 0 |" in md
 
 
 def test_class_one_share_by_month():
@@ -902,3 +903,16 @@ def test_repeat_recallers_does_not_turn_missing_names_into_a_firm():
     rows = [{'recalling_firm': n, 'classification': 'Class I'}
             for n in (None, '', '   ', ' Acme ', 'Acme', 'Acme')]
     assert repeat_recallers(rows) == [{'firm': 'Acme', 'recalls': 3, 'class_i': 3}]
+
+
+def test_open_recall_age_keeps_records_without_a_usable_date():
+    from recallradar import analyze, report
+    today = dt.date(2026, 11, 26)
+    recs = [{"classification": "Class I", "status": " Ongoing ", "recall_initiation_date": "20261116"},
+            {"classification": "Class I", "status": "Ongoing", "recall_initiation_date": ""},
+            {"classification": "Class II", "status": "ongoing", "recall_initiation_date": "junk"}]
+    out = analyze.open_recall_age(recs, today)
+    assert [(r["classification"], r["all_open_records"], r["open"], r["median_age_days"]) for r in out] == [
+        ("Class I", 2, 1, 10), ("Class II", 1, 0, None)]
+    md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), today, open_ages=out)
+    assert "| Class II | 1 | 0 | n/a | n/a | n/a |" in md
