@@ -887,7 +887,15 @@ def multi_record_events(records: list[dict], n: int = 5) -> dict:
     multi = {k: v for k, v in events.items() if v >= 2}
     total = sum(events.values())
     top = sorted(multi.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
-    return {"events": len(events), "multi_events": len(multi),
+    by_class: dict[str, list] = {}
+    for key, count in events.items():
+        row = by_class.setdefault(key[3] or "Unknown", [0, 0])
+        row[0] += count
+        row[1] += 1
+    order = {"Class I": 0, "Class II": 1, "Class III": 2}
+    return {"by_class": [{"classification": c, "records": r, "groups": g}
+                         for c, (r, g) in sorted(by_class.items(), key=lambda kv: (order.get(kv[0], 3), kv[0]))],
+            "events": len(events), "multi_events": len(multi),
             "recalls_in_multi": sum(multi.values()),
             "share_in_multi": round(sum(multi.values()) / total, 4) if total else 0.0,
             "top": [{"firm": k[0], "classification": k[3], "recalls": v, "reason": k[1][:80]} for k, v in top]}

@@ -954,3 +954,14 @@ def test_weekly_coverage_marks_partial_and_empty_weeks():
     md = report.render_markdown(analyze.summarize([]), [], dt.date(2026, 12, 8), dt.date(2026, 12, 23),
                                 dt.date(2026, 12, 16), weekly=weeks)
     assert "| 2026-12-14 | 1 | 1 | runs past the openFDA update date |" in md
+
+
+def test_multi_record_events_counts_records_and_groups_by_class():
+    from recallradar.analyze import multi_record_events
+
+    def r(cls, firm, reason):
+        return {"classification": cls, "recalling_firm": firm, "reason_for_recall": reason, "report_date": "20261216"}
+    out = multi_record_events([r("Class II", "A", "x"), r("Class I", "B", "y"), r("Class I", "B", "Y "),
+                               r("Class I", "C", "z"), r("Class I", "", "z")])
+    assert out["by_class"] == [{"classification": "Class I", "records": 3, "groups": 2},
+                               {"classification": "Class II", "records": 1, "groups": 1}]

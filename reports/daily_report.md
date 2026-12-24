@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-24 to 2026-12-24 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-24 15:05 UTC.
+Window: 2026-11-24 to 2026-12-24 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-24 20:04 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -177,6 +177,15 @@ records in this limited sample appear to arrive in batches (not confirmed as ope
 ## Recalls that look like one event
 
 Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 47 of 156 groups hold two or more recall numbers, covering 66.2% of recall records.
+
+Records and groups by class (records without a firm or reason text are left out):
+
+| Class | Recall records | Groups |
+| --- | ---: | ---: |
+| Class I | 60 | 29 |
+| Class II | 253 | 119 |
+| Class III | 8 | 6 |
+| Not Yet Classified | 2 | 2 |
 
 | Firm | Class | Recall numbers | Reason (start) |
 | --- | --- | ---: | --- |

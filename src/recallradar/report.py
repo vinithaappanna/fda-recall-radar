@@ -243,6 +243,11 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   f"Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): "
                   f"{events['multi_events']} of {events['events']} groups hold two or more recall numbers, "
                   f"covering {events['share_in_multi']:.1%} of recall records.", ""]
+        if events.get("by_class"):
+            lines += ["Records and groups by class (records without a firm or reason text are left out):", "",
+                      "| Class | Recall records | Groups |", "| --- | ---: | ---: |"]
+            lines += [f"| {r['classification']} | {r['records']} | {r['groups']} |" for r in events["by_class"]]
+            lines.append("")
         if events["top"]:
             lines += ["| Firm | Class | Recall numbers | Reason (start) |", "| --- | --- | ---: | --- |"]
             for e in events["top"]:
