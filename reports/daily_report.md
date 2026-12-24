@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-24 to 2026-12-24 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-24 12:04 UTC.
+Window: 2026-11-24 to 2026-12-24 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-24 15:05 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -258,12 +258,15 @@ Class I share uses all retrieved records in that product type, including other o
 
 ## Recall records by week
 
-| Week of | Recall records | Class I |
-| --- | ---: | ---: |
-| 2026-11-23 | 72 | 15 |
-| 2026-11-30 | 93 | 30 |
-| 2026-12-07 | 45 | 10 |
-| 2026-12-14 | 113 | 5 |
+A week with a note is not comparable with a full week. No note does not prove a week is complete.
+
+| Week of | Recall records | Class I | Coverage note |
+| --- | ---: | ---: | --- |
+| 2026-11-23 | 72 | 15 | starts before the window |
+| 2026-11-30 | 93 | 30 |  |
+| 2026-12-07 | 45 | 10 |  |
+| 2026-12-14 | 113 | 5 | runs past the openFDA update date |
+| 2026-12-21 | 0 | 0 | runs past the window end; runs past the openFDA update date |
 
 ## Recall reason themes
 

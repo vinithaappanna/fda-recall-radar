@@ -284,6 +284,35 @@ def weekly_counts(records: list[dict]) -> list[dict]:
     return [weeks[k] for k in sorted(weeks)]
 
 
+def weekly_coverage(weeks: list[dict], window_start: dt.date, window_end: dt.date,
+                    data_through: dt.date | None = None) -> list[dict]:
+    """Every Monday-start week touching the window, with a note on why its
+    count may be low. Weeks with no records appear as zero rows. `weeks` is
+    weekly_counts output; data_through is the earliest openFDA update date.
+    A week with records outside the window is kept and labelled, not dropped."""
+    by_start = {w["week_start"]: w for w in weeks}
+    monday = window_start - dt.timedelta(days=window_start.weekday())
+    mondays = set(by_start)
+    while monday <= window_end:
+        mondays.add(monday)
+        monday += dt.timedelta(days=7)
+    out = []
+    for monday in sorted(mondays):
+        row = by_start.get(monday, {"week_start": monday, "recalls": 0, "class_i": 0})
+        sunday = monday + dt.timedelta(days=6)
+        notes = []
+        if monday < window_start:
+            notes.append("starts before the window")
+        if sunday > window_end:
+            notes.append("runs past the window end")
+        if data_through is not None and sunday > data_through:
+            notes.append("runs past the openFDA update date")
+        if sunday < window_start or monday > window_end:
+            notes = ["outside the window"]
+        out.append({**row, "coverage_note": "; ".join(notes)})
+    return out
+
+
 def unusual_weeks(records: list[dict], min_weeks: int = 6) -> dict:
     """Flag weeks whose recall count is high or low against the typical week.
     Typical is the median of weekly counts; the band is median +/- 2*sqrt(median),

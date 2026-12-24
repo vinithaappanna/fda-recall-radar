@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .analyze import classification_counts, daily_series
+from .analyze import classification_counts, daily_series, weekly_coverage
 
 CLASS_ORDER = ["Class I", "Class II", "Class III"]
 
@@ -290,10 +290,12 @@ def render_markdown(summary: dict, spotlight: list[dict],
             lines.append(f"| {ptype} | {c['Class I']} | {c['Class II']} | {c['Class III']} | "
                          f"{c.get('Other or unclassified', 0)} | {total} | {share} |")
     if weekly:
-        lines += ["", "## Recall records by week", "", "| Week of | Recall records | Class I |",
-                  "| --- | ---: | ---: |"]
-        for w in weekly:
-            lines.append(f"| {w['week_start']} | {w['recalls']} | {w['class_i']} |")
+        lines += ["", "## Recall records by week", "",
+                  "A week with a note is not comparable with a full week. No note does not prove a week is complete.", "",
+                  "| Week of | Recall records | Class I | Coverage note |",
+                  "| --- | ---: | ---: | --- |"]
+        for w in weekly_coverage(weekly, window_start, window_end, data_through):
+            lines.append(f"| {w['week_start']} | {w['recalls']} | {w['class_i']} | {w['coverage_note']} |")
     if themes:
         lines += ["", "## Recall reason themes", "",
                   "Keyword grouping of the free-text reason (illustrative heuristic, not an FDA taxonomy).", "",

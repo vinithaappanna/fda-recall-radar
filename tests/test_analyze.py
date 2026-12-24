@@ -940,3 +940,17 @@ def test_most_severe_collapses_repeated_notices():
     assert [(x["recalling_firm"], x["same_text_records"]) for x in out] == [("A", 3), ("B", 1), ("C", 1), ("C", 1)]
     md = report.render_markdown(analyze.summarize(recs), out, dt.date(2026, 12, 1), dt.date(2026, 12, 24))
     assert "(3 recall records with the same firm, date and reason text)" in md
+
+
+def test_weekly_coverage_marks_partial_and_empty_weeks():
+    from recallradar import analyze, report
+
+    weeks = analyze.weekly_counts([{"report_date": "20261216", "classification": "Class I"}])
+    out = analyze.weekly_coverage(weeks, dt.date(2026, 12, 8), dt.date(2026, 12, 23), dt.date(2026, 12, 16))
+    assert [(w["week_start"].day, w["recalls"], w["coverage_note"]) for w in out] == [
+        (7, 0, "starts before the window"),
+        (14, 1, "runs past the openFDA update date"),
+        (21, 0, "runs past the window end; runs past the openFDA update date")]
+    md = report.render_markdown(analyze.summarize([]), [], dt.date(2026, 12, 8), dt.date(2026, 12, 23),
+                                dt.date(2026, 12, 16), weekly=weeks)
+    assert "| 2026-12-14 | 1 | 1 | runs past the openFDA update date |" in md
