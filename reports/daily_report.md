@@ -1,10 +1,12 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-23 to 2026-12-23 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-23 20:06 UTC.
+Window: 2026-11-24 to 2026-12-24 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-24 12:04 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-16. That date describes this sample, not the completeness of the source.
+
+> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 8 days, drug 8 days, food 8 days). Recent report dates may be underrepresented.
 
 ## Retrieved records by source endpoint
 
@@ -132,9 +134,9 @@ Ongoing recall records by product type (age since initiation). Ongoing does not 
 
 | Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Devices | 196 | 196 | 65 | 1098 | 21 |
-| Food | 70 | 70 | 50.5 | 307 | 4 |
-| Drugs | 45 | 45 | 43 | 91 | 1 |
+| Devices | 196 | 196 | 66 | 1099 | 21 |
+| Food | 70 | 70 | 51.5 | 308 | 4 |
+| Drugs | 45 | 45 | 44 | 92 | 1 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -317,10 +319,10 @@ Days since initiation for records marked Ongoing. Missing, invalid or future ini
 
 | Class | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Class I | 58 | 58 | 54 | 307 | 4 |
-| Class II | 247 | 247 | 57 | 1098 | 21 |
-| Class III | 4 | 4 | 49 | 68 | 0 |
-| Not Yet Classified | 2 | 2 | 65.5 | 91 | 1 |
+| Class I | 58 | 58 | 55 | 308 | 4 |
+| Class II | 247 | 247 | 58 | 1099 | 21 |
+| Class III | 4 | 4 | 50 | 69 | 0 |
+| Not Yet Classified | 2 | 2 | 66.5 | 92 | 1 |
 
 ## Reason themes by month
 
@@ -358,17 +360,17 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1098 |
-| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 307 |
-| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 289 |
-| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 279 |
-| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 134 |
+| Z-0473-2027 | Philips Ultrasound, LLC | Class II | 2023-12-21 | 1099 |
+| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 308 |
+| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 290 |
+| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 280 |
+| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 135 |
 
 _Firm names: 3 recall records in this window used a spelling that differs only in case, commas, periods or spacing from the most common one, and are grouped under that one. Different legal suffixes or subsidiaries are not merged; the archive keeps FDA's original text._
 
 ## Source data notes
 
-Scope: the 323 recall records with a report date in the rolling window 2026-11-23 to 2026-12-23, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 323: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
+Scope: the 323 recall records with a report date in the rolling window 2026-11-24 to 2026-12-24, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 2 of the window records have no recall_number and are not in the archive. Of the 323: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
 _Window total includes 2 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
@@ -386,11 +388,11 @@ Named firms with 3+ recall records in the window. Records without a firm name ar
 
 ## Highest-severity recall records in the window
 
-- **Class I** (20261216): FRESHPOINT CENTRAL FLORIDA, INC. - Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes)
-- **Class I** (20261216): FRESHPOINT CENTRAL FLORIDA, INC. - Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes)
-- **Class I** (20261216): FRESHPOINT CENTRAL FLORIDA, INC. - Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes)
+- **Class I** (20261216): FRESHPOINT CENTRAL FLORIDA, INC. - Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes) (4 recall records with the same firm, date and reason text)
 - **Class I** (20261216): USA LESS Inc. - Presence of undeclared drug ingredient Tadalafil.
-- **Class I** (20261216): FRESHPOINT CENTRAL FLORIDA, INC. - Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes)
+- **Class I** (20261209): Game Changer Products, LLC - Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.
+- **Class I** (20261209): SK Food Group - Product contains biscuits that were recalled by the supplier due to potential Listeria monocytogenes contamination
+- **Class I** (20261209): Pioneer Frozen Foods, LLC - Potential to be contaminated with Listeria monocytogenes
 
 ![Recall records per report date](recalls_last_30d.png)
 

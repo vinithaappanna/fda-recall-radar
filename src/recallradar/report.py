@@ -389,9 +389,11 @@ def render_markdown(summary: dict, spotlight: list[dict],
     lines += ["", "## Highest-severity recall records in the window", ""]
     for rec in spotlight:
         reason = (rec.get("reason_for_recall") or "no reason given")[:220]
+        count = rec.get("same_text_records", 1)
+        repeated = f" ({count} recall records with the same firm, date and reason text)" if count > 1 else ""
         lines.append(
             f"- **{rec.get('classification', '?')}** ({rec.get('report_date', '?')}): "
-            f"{rec.get('recalling_firm', 'Unknown firm')} - {reason}"
+            f"{rec.get('recalling_firm', 'Unknown firm')} - {reason}{repeated}"
         )
     lines += [
         "",

@@ -98,7 +98,10 @@ def daily_series(records: list[dict], start: dt.date, end: dt.date) -> list[tupl
 
 
 def most_severe(records: list[dict], n: int = 5) -> list[dict]:
-    """Most severe records: Class I first, ties broken by newest report date."""
+    """Most severe records: Class I first, ties broken by newest report date.
+    Records with the same class, report date, firm and reason text show once,
+    with `same_text_records` saying how many there are, so one repeated notice
+    does not fill the list."""
     def key(rec: dict):
         try:
             d = parse_report_date(rec.get("report_date", "19000101"))
@@ -106,7 +109,16 @@ def most_severe(records: list[dict], n: int = 5) -> list[dict]:
             d = dt.date(1900, 1, 1)
         return (severity_rank(rec.get("classification", "")), d)
 
-    return sorted(records, key=key, reverse=True)[:n]
+    out: dict[tuple, dict] = {}
+    for rec in sorted(records, key=key, reverse=True):
+        reason = " ".join((rec.get("reason_for_recall") or "").casefold().split())
+        # records without a reason are never treated as the same notice
+        same = (rec.get("classification"), rec.get("report_date"), rec.get("recalling_firm"), reason) if reason else (id(rec),)
+        if same in out:
+            out[same]["same_text_records"] += 1
+        else:
+            out[same] = {**rec, "same_text_records": 1}
+    return list(out.values())[:n]
 
 
 def summarize(records: list[dict]) -> dict:

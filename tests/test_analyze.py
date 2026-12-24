@@ -927,3 +927,16 @@ def test_canonicalize_firm_names_merges_punctuation_and_case_only():
     out, changed = analyze.canonicalize_firm_names(rows, rows)
     assert [x["recalling_firm"] for x in out] == ["Acme, Inc.", "Acme, Inc.", "Acme, Inc.", "Acme LLC", ""]
     assert changed == 1 and rows[2]["recalling_firm"] == "ACME Inc"
+
+
+def test_most_severe_collapses_repeated_notices():
+    from recallradar import analyze, report
+
+    def r(firm, reason):
+        return {"classification": "Class I", "report_date": "20261216", "recalling_firm": firm,
+                "reason_for_recall": reason}
+    recs = [r("A", "Listeria"), r("A", " listeria "), r("A", "Listeria"), r("B", "Salmonella"), r("C", ""), r("C", "")]
+    out = analyze.most_severe(recs)
+    assert [(x["recalling_firm"], x["same_text_records"]) for x in out] == [("A", 3), ("B", 1), ("C", 1), ("C", 1)]
+    md = report.render_markdown(analyze.summarize(recs), out, dt.date(2026, 12, 1), dt.date(2026, 12, 24))
+    assert "(3 recall records with the same firm, date and reason text)" in md
