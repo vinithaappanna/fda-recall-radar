@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-25 to 2026-12-25 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-25 15:04 UTC.
+Window: 2026-11-25 to 2026-12-25 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-25 15:05 UTC.
 
 **323 recall records** across 4 report dates with records. Multiple records can belong to the same recall event.
 
@@ -414,6 +414,23 @@ Named firms with 3+ recall records in the window. Records without a firm name ar
 | Medline Industries, LP | 17 | 7 |
 | Integra LifeSciences Corp. (NeuroSciences) | 14 | 0 |
 | HUEL INC | 12 | 0 |
+
+## Changes FDA made to archived records
+
+3 status or classification changes on 3 recall records, all changes logged since tracking began. A lower bound: only records still inside the fetch window are rechecked. Seen on is the run that noticed the change, not the date FDA made it.
+
+| Field | From | To | Changes |
+| --- | --- | --- | ---: |
+| status | Completed | Terminated | 2 |
+| status | Ongoing | Completed | 1 |
+
+Most recently noticed (up to 5):
+
+| Seen on | Recall number | Product type | Field | From | To |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | H-0247-2027 | Food | status | Ongoing | Completed |
+| 2026-12-04 | H-0199-2027 | Food | status | Completed | Terminated |
+| 2026-12-04 | H-0197-2027 | Food | status | Completed | Terminated |
 
 ## Highest-severity recall records in the window
 

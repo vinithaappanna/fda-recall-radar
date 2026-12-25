@@ -241,3 +241,19 @@ def test_severity_table_accounts_for_records_without_a_standard_classification()
     severity = md.split("## By severity", 1)[1].split("## By product area", 1)[0]
     assert "| Class I | 1 |" in severity and "| Class II | 2 |" in severity
     assert "| Class III | 0 |" in severity and "| Other or unclassified | 3 |" in severity
+
+
+def test_report_lists_logged_fda_changes_with_lower_bound_caveat():
+    import datetime as dt
+    from recallradar import analyze, cli, report
+
+    log = [{"seen_on": "2026-12-04", "recall_number": "H-1", "field": "status", "old": "Completed", "new": "Terminated"},
+           {"seen_on": "2026-12-22", "recall_number": "H-2", "field": "status", "old": "Ongoing", "new": "Completed"}]
+    changes = cli.summarize_changes(log, [{"recall_number": "H-2", "product_type": "Food"}])
+    args = (analyze.summarize([]), [], dt.date(2026, 11, 25), dt.date(2026, 12, 25))
+    md = report.render_markdown(*args, changes=changes)
+    assert "## Changes FDA made to archived records" in md
+    assert "2 status or classification changes on 2 recall records" in md and "lower bound" in md
+    assert "| 2026-12-22 | H-2 | Food | status | Ongoing | Completed |" in md
+    assert md.index("| 2026-12-22 |") < md.index("| 2026-12-04 |")
+    assert "Changes FDA made" not in report.render_markdown(*args)

@@ -58,6 +58,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     concentration: dict | None = None,
                     oldest_open: list[dict] | None = None,
                     class_one_open: dict | None = None,
+                    changes: dict | None = None,
                     lag_by_product: dict | None = None,
                     slowest: list[dict] | None = None,
                     lag_dist: list[dict] | None = None,
@@ -406,6 +407,19 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Firm | Recall records | Class I |", "| --- | ---: | ---: |"]
         for r in repeaters:
             lines.append(f"| {r['firm']} | {r['recalls']} | {r['class_i']} |")
+    if changes and changes.get("changes_logged"):
+        lines += ["", "## Changes FDA made to archived records", "",
+                  f"{changes['changes_logged']} status or classification changes on {changes['recalls_changed']} recall records, "
+                  "all changes logged since tracking began. A lower bound: only records still inside the fetch window are "
+                  "rechecked. Seen on is the run that noticed the change, not the date FDA made it.", "",
+                  "| Field | From | To | Changes |", "| --- | --- | --- | ---: |"]
+        for t in changes["transitions"]:
+            lines.append(f"| {t['field']} | {t['old'] or '(blank)'} | {t['new'] or '(blank)'} | {t['count']} |")
+        lines += ["", "Most recently noticed (up to 5):", "",
+                  "| Seen on | Recall number | Product type | Field | From | To |", "| --- | --- | --- | --- | --- | --- |"]
+        for d in changes["detail"][:5]:
+            lines.append(f"| {d['seen_on']} | {d['recall_number']} | {d['product_type']} | {d['field']} | "
+                         f"{d['old'] or '(blank)'} | {d['new'] or '(blank)'} |")
     lines += ["", "## Highest-severity recall records in the window", ""]
     for rec in spotlight:
         reason = (rec.get("reason_for_recall") or "no reason given")[:220]

@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from recallradar import analyze, api, report
+from recallradar import analyze, api, cli, report
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -140,6 +140,9 @@ def main() -> None:
     records, renamed = analyze.canonicalize_firm_names(records, reference)
     archived_view, _ = analyze.canonicalize_firm_names(list(history.values()), reference)
 
+    change_log = cli.load_archive(DATA / "field_changes.csv")
+    changes = cli.summarize_changes(change_log, list(history.values())) if change_log else None
+
     summary = analyze.summarize(records)
     spotlight = analyze.most_severe(records)
     lag = analyze.lag_summary(records)
@@ -182,6 +185,7 @@ def main() -> None:
                                recurrence=analyze.firm_month_recurrence(archived_view),
                                status_classes=analyze.status_by_classification(records),
                                firm_names_unified=renamed,
+                               changes=changes,
                                class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",
     )
