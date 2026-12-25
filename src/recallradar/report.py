@@ -57,6 +57,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     archive_size: int | None = None,
                     concentration: dict | None = None,
                     oldest_open: list[dict] | None = None,
+                    class_one_open: dict | None = None,
                     lag_by_product: dict | None = None,
                     slowest: list[dict] | None = None,
                     lag_dist: list[dict] | None = None,
@@ -364,6 +365,18 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for o in oldest_open:
             lines.append(f"| {o['recall_number']} | {o['firm']} | {o['classification']} | "
                          f"{o['initiation_date']} | {o['age_days']} |")
+    if class_one_open and class_one_open["rows"]:
+        c = class_one_open
+        lines += ["", "## Ongoing Class I notices, longest open first", "",
+                  f"{c['records']} ongoing Class I records in {c['groups']} groups (same firm, reason text, report date and "
+                  f"product type; not an FDA event id). Showing {len(c['rows'])}. Window records only. Ongoing does not mean "
+                  "product is still on shelves. Not medical advice.", "",
+                  "| Firm | Product type | Records | Days since initiation | Reason (start) |",
+                  "| --- | --- | ---: | ---: | --- |"]
+        for r in c["rows"]:
+            age = "n/a" if r["age_days"] is None else r["age_days"]
+            clean = lambda v: str(v).replace("|", "/")
+            lines.append(f"| {clean(r['firm'])} | {r['product_type']} | {r['records']} | {age} | {clean(r['reason'])} |")
     if firm_names_unified:
         lines += ["", f"_Firm names: {firm_names_unified} recall records in this window used a spelling that differs only in "
                   "case, commas, periods or spacing from the most common one, and are grouped under that one. "

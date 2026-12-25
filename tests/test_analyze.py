@@ -965,3 +965,19 @@ def test_multi_record_events_counts_records_and_groups_by_class():
                                r("Class I", "C", "z"), r("Class I", "", "z")])
     assert out["by_class"] == [{"classification": "Class I", "records": 3, "groups": 2},
                                {"classification": "Class II", "records": 1, "groups": 1}]
+
+
+def test_class_one_open_notices_groups_and_orders():
+    from recallradar import analyze, report
+
+    def r(firm, init, status="Ongoing", cls="Class I", reason="Listeria"):
+        return {"recalling_firm": firm, "recall_initiation_date": init, "status": status, "classification": cls,
+                "reason_for_recall": reason, "report_date": "20261216", "product_type": "Food"}
+    recs = [r("A", "20261210"), r("A", "20261201"), r("B", "20261101"), r("C", ""),
+            r("D", "20260101", status="Terminated"), r("E", "20260101", cls="Class II")]
+    out = analyze.class_one_open_notices(recs, dt.date(2026, 12, 25), n=5)
+    assert (out["records"], out["groups"]) == (4, 3)
+    assert [(x["firm"], x["records"], x["age_days"]) for x in out["rows"]] == [("B", 1, 54), ("A", 2, 24), ("C", 1, None)]
+    md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 25), dt.date(2026, 12, 25),
+                                class_one_open=out)
+    assert "| C | Food | 1 | n/a | Listeria |" in md

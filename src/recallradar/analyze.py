@@ -533,6 +533,34 @@ def oldest_open_recalls(records: list[dict], today: dt.date, n: int = 5) -> list
     return out[:n]
 
 
+def class_one_open_notices(records: list[dict], today: dt.date, n: int = 10) -> dict:
+    """Ongoing Class I records grouped where firm, reason text, report date and
+    product type match (a heuristic, not an FDA event id), longest open first.
+    A group's age runs from its earliest usable initiation date; groups with
+    none come last with age None. Records without a reason stay ungrouped."""
+    groups: dict[tuple, dict] = {}
+    total = 0
+    for rec in records:
+        if rec.get("classification") != "Class I" or (rec.get("status") or "").strip().casefold() != "ongoing":
+            continue
+        total += 1
+        firm = rec.get("recalling_firm") or "Unknown"
+        reason = " ".join((rec.get("reason_for_recall") or "").split())
+        ptype = rec.get("product_type") or "Unknown"
+        key = (firm.casefold(), reason.casefold(), rec.get("report_date"), ptype) if reason else (id(rec),)
+        row = groups.setdefault(key, {"firm": firm, "product_type": ptype, "report_date": rec.get("report_date") or "",
+                                      "records": 0, "age_days": None, "reason": reason[:90]})
+        row["records"] += 1
+        try:
+            age = (today - parse_report_date(rec.get("recall_initiation_date") or "")).days
+        except ValueError:
+            continue
+        if age >= 0 and (row["age_days"] is None or age > row["age_days"]):
+            row["age_days"] = age
+    rows = sorted(groups.values(), key=lambda r: (r["age_days"] is None, -(r["age_days"] or 0), r["firm"], r["reason"]))
+    return {"records": total, "groups": len(rows), "rows": rows[:n]}
+
+
 def lag_by_product_type(records: list[dict]) -> dict[str, dict]:
     """Reporting-lag summary per product type (Drugs, Devices, Food, ...).
     Shows which product areas take longest to reach the enforcement report.

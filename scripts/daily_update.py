@@ -181,7 +181,8 @@ def main() -> None:
                                theme_intervals=analyze.theme_class_i_intervals(records),
                                recurrence=analyze.firm_month_recurrence(archived_view),
                                status_classes=analyze.status_by_classification(records),
-                               firm_names_unified=renamed),
+                               firm_names_unified=renamed,
+                               class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",
     )
     if report.plot_daily_counts(records, REPORTS / "recalls_last_30d.png",
