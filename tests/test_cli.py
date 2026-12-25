@@ -670,3 +670,26 @@ def test_coverage_excludes_invalid_report_dates_and_counts_affected_rows():
     invalid_only = cli.coverage_detail(rows[3:])
     assert invalid_only["first_report_date"] is None and invalid_only["report_dates"] == 0
     assert invalid_only["rows_without_valid_report_date"] == 5
+
+
+def test_classiqueue_exports_ongoing_class_one_groups_as_safe_csv(tmp_path, capsys):
+    import csv as _csv
+    import io as _io
+    from recallradar import cli
+
+    path = tmp_path / "h.csv"
+    fields = ["recall_number", "report_date", "recall_initiation_date", "classification", "product_type",
+              "recalling_firm", "reason_for_recall", "status", "source_endpoint"]
+    base = {"report_date": "20261216", "recall_initiation_date": "20261101", "classification": "Class I",
+            "product_type": "Food", "recalling_firm": "=cmd", "reason_for_recall": "Listeria, possible",
+            "status": "Ongoing", "source_endpoint": "food"}
+    rows = [{**base, "recall_number": "F-1"}, {**base, "recall_number": "F-2"},
+            {**base, "recall_number": "F-3", "status": "Terminated"}, {**base, "recall_number": "F-4", "classification": "Class II"}]
+    with path.open("w", newline="") as fh:
+        w = _csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    assert cli.main(["classiqueue", "--csv"], archive=path) == 0
+    out = list(_csv.DictReader(_io.StringIO(capsys.readouterr().out)))
+    assert len(out) == 1 and out[0]["records"] == "2" and out[0]["firm"] == "'=cmd"
+    assert out[0]["reason_excerpt"] == "Listeria, possible"

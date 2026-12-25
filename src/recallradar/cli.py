@@ -15,6 +15,7 @@
   python scripts/query.py batches --top 5         # how recalls cluster on report dates
   python scripts/query.py idcheck                 # recall-number format vs report year and product type
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
+  python scripts/query.py classiqueue [--csv] [--n N]   # ongoing Class I groups from the archive, longest open first (statuses can be out of date)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
   python scripts/query.py thememonth                # recall records per keyword reason theme per report month
   python scripts/query.py firmmonth                 # distinct firms and records per firm per report month
@@ -37,13 +38,14 @@ Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
 from __future__ import annotations
 
 import argparse
+import io
 import csv
 import json
 from pathlib import Path
 
 import datetime as dt
 
-from .analyze import ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -54,6 +56,22 @@ def load_archive(path) -> list[dict]:
         return []
     with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def _csv_safe(value) -> str:
+    """Text from the source can start with a character a spreadsheet would run as a formula."""
+    text = "" if value is None else str(value)
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
+
+
+def class_one_queue_csv(queue_rows: list[dict]) -> str:
+    buf = io.StringIO()
+    fields = ["firm", "product_type", "report_date", "records", "age_days", "reason"]
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(fields[:-1] + ["reason_excerpt"])   # grouped reasons are cut to 90 characters
+    for r in queue_rows:
+        w.writerow([_csv_safe(r.get(f)) for f in fields])
+    return buf.getvalue()
 
 
 def summarize_changes(changes: list[dict], rows: list[dict]) -> dict:
@@ -644,6 +662,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("changes")
+    cq = sub.add_parser("classiqueue"); cq.add_argument("--n", type=_positive_int, default=25); cq.add_argument("--csv", action="store_true")
     sub.add_parser("initlag")
     sub.add_parser("classmonth")
     sub.add_parser("typemonth")
@@ -861,6 +880,18 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print("need two months (YYYY-MM) that both have recalls in the archive")
             return 1
         print(json.dumps({**result, "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "classiqueue":
+        out = class_one_open_notices(rows, dt.date.today(), args.n)
+        if not out["rows"]:
+            print("no ongoing Class I records in the archive")
+            return 1
+        if args.csv:
+            print(class_one_queue_csv(out["rows"]), end="")
+            return 0
+        print(json.dumps({**out, "note": "records are grouped by matching firm, reason text, report date and product type, not an FDA event id; "
+                          "status is the last one this project saw, and records outside the fetch window are not rechecked, so confirm on FDA's site before acting",
+                          "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "classi":
         result = class_i_recent(rows, args.days)
