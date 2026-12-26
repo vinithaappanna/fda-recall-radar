@@ -41,11 +41,24 @@ def _response_object(resp, product: str) -> dict:
     return payload
 
 
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+ATTEMPTS = 3
+
+
 def _get(http, product, params):
-    try:
-        return http.get(f"{BASE_URL}/{product}/enforcement.json", params=params, timeout=30)
-    except requests.RequestException as exc:
-        raise OpenFDAError(f"openFDA request failed for {product} ({type(exc).__name__})") from exc
+    """GET with a short backoff for connection errors, rate limits and server
+    errors. Other statuses are returned at once; after the last attempt a bad
+    status is returned for the caller to report, and a connection error raises."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            resp = http.get(f"{BASE_URL}/{product}/enforcement.json", params=params, timeout=30)
+        except requests.RequestException as exc:
+            if attempt == ATTEMPTS:
+                raise OpenFDAError(f"openFDA request failed for {product} ({type(exc).__name__})") from exc
+        else:
+            if resp.status_code not in RETRY_STATUSES or attempt == ATTEMPTS:
+                return resp
+        time.sleep(attempt)
 
 
 def fetch_meta(product: str, session=None) -> dict:

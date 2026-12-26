@@ -61,8 +61,9 @@ def test_fetch_paginates_until_short_page():
     assert session.calls[1][1]["skip"] == api.PAGE_SIZE
 
 
-def test_fetch_raises_on_server_error():
-    session = FakeSession([FakeResponse(500, {"error": "boom"})])
+def test_fetch_raises_on_server_error(monkeypatch):
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)   # persistent 500: all attempts fail
+    session = FakeSession([FakeResponse(500, {"error": "boom"})] * api.ATTEMPTS)
     with pytest.raises(api.OpenFDAError):
         api.fetch_enforcement("device", dt.date(2026, 11, 1), dt.date(2026, 11, 15), session=session)
 
@@ -77,8 +78,9 @@ def test_fetch_meta_returns_meta_block():
     assert api.fetch_meta("drug", session=session)["last_updated"] == "2026-11-04"
 
 
-def test_fetch_meta_raises_on_error():
-    session = FakeSession([FakeResponse(500, {})])
+def test_fetch_meta_raises_on_error(monkeypatch):
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)
+    session = FakeSession([FakeResponse(500, {})] * api.ATTEMPTS)
     with pytest.raises(api.OpenFDAError):
         api.fetch_meta("food", session=session)
 
@@ -165,3 +167,48 @@ def test_fetch_does_not_treat_other_404_responses_as_no_recall_records(payload):
     day = dt.date(2026, 11, 19)
     with pytest.raises(api.OpenFDAError, match='unexpected 404'):
         api.fetch_enforcement('device', day, day, session=FakeSession([FakeResponse(404, payload)]))
+
+
+class _Resp:
+    def __init__(self, status):
+        self.status_code = status
+        self.text = "busy"
+
+    def json(self):
+        return {"meta": {"last_updated": "2026-12-16"}}
+
+
+class _Flaky:
+    def __init__(self, outcomes):
+        self.outcomes, self.calls = list(outcomes), 0
+
+    def get(self, *a, **k):
+        self.calls += 1
+        out = self.outcomes.pop(0)
+        if isinstance(out, Exception):
+            raise out
+        return _Resp(out)
+
+
+def test_transient_failures_are_retried_then_succeed(monkeypatch):
+    import requests
+    from recallradar import api
+
+    waits = []
+    monkeypatch.setattr(api.time, "sleep", waits.append)
+    http = _Flaky([requests.ConnectionError(), 503, 200])
+    assert api.fetch_meta("food", session=http) == {"last_updated": "2026-12-16"}
+    assert http.calls == 3 and waits == [1, 2]
+
+
+def test_retries_stop_after_three_and_client_errors_are_not_retried(monkeypatch):
+    import pytest
+    import requests
+    from recallradar import api
+
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)
+    for outcomes, calls in (([429, 429, 429], 3), ([requests.Timeout()] * 3, 3), ([400], 1)):
+        http = _Flaky(outcomes)
+        with pytest.raises(api.OpenFDAError):
+            api.fetch_meta("food", session=http)
+        assert http.calls == calls
