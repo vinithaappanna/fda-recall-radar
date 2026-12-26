@@ -186,6 +186,7 @@ def main() -> None:
                                status_classes=analyze.status_by_classification(records),
                                firm_names_unified=renamed,
                                changes=changes,
+                               distribution=analyze.distribution_wording(records),
                                class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",
     )

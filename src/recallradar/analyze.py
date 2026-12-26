@@ -561,6 +561,31 @@ def class_one_open_notices(records: list[dict], today: dt.date, n: int = 10) -> 
     return {"records": total, "groups": len(rows), "rows": rows[:n]}
 
 
+_NATIONWIDE = re.compile(r"\bnation[\s-]*wide\b", re.IGNORECASE)
+_NOT_NATIONWIDE = re.compile(r"\bnot\s+(?:\w+\s+)?nation[\s-]*wide\b", re.IGNORECASE)
+
+
+def distribution_wording(records: list[dict]) -> list[dict]:
+    """Per classification, how many records' distribution text says
+    "nationwide", says something else, or is blank. A text match only: wording
+    without "nationwide" can still list most states or describe online sales,
+    so it does not mean distribution was limited."""
+    rows: dict[str, dict] = {}
+    for rec in records:
+        cls = rec.get("classification") or "Unknown"
+        row = rows.setdefault(cls, {"classification": cls, "records": 0, "nationwide": 0, "other": 0, "blank": 0})
+        row["records"] += 1
+        text = (rec.get("distribution_pattern") or "").strip()
+        if not text:
+            row["blank"] += 1
+        elif _NATIONWIDE.search(text) and not _NOT_NATIONWIDE.search(text):
+            row["nationwide"] += 1
+        else:
+            row["other"] += 1
+    order = {"Class I": 0, "Class II": 1, "Class III": 2}
+    return sorted(rows.values(), key=lambda r: (order.get(r["classification"], 3), r["classification"]))
+
+
 def lag_by_product_type(records: list[dict]) -> dict[str, dict]:
     """Reporting-lag summary per product type (Drugs, Devices, Food, ...).
     Shows which product areas take longest to reach the enforcement report.

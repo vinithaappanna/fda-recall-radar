@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-26 to 2026-12-26 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-26 12:03 UTC.
+Window: 2026-11-26 to 2026-12-26 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-26 12:04 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -425,6 +425,17 @@ Most recently noticed (up to 5):
 | 2026-12-22 | H-0247-2027 | Food | status | Ongoing | Completed |
 | 2026-12-04 | H-0199-2027 | Food | status | Completed | Terminated |
 | 2026-12-04 | H-0197-2027 | Food | status | Completed | Terminated |
+
+## Distribution wording
+
+Whether each record's distribution text says "nationwide". A text match only: other wording can still list most states or describe online sales, so it does not mean distribution was limited. Check the record itself before deciding a recall cannot reach an area.
+
+| Classification | Recall records | Says nationwide | Other wording | Blank |
+| --- | ---: | ---: | ---: | ---: |
+| Class I | 45 | 20 | 25 | 0 |
+| Class II | 197 | 148 | 49 | 0 |
+| Class III | 8 | 3 | 5 | 0 |
+| Not Yet Classified | 1 | 1 | 0 | 0 |
 
 ## Highest-severity recall records in the window
 

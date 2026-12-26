@@ -59,6 +59,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     oldest_open: list[dict] | None = None,
                     class_one_open: dict | None = None,
                     changes: dict | None = None,
+                    distribution: list[dict] | None = None,
                     lag_by_product: dict | None = None,
                     slowest: list[dict] | None = None,
                     lag_dist: list[dict] | None = None,
@@ -420,6 +421,15 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for d in changes["detail"][:5]:
             lines.append(f"| {d['seen_on']} | {d['recall_number']} | {d['product_type']} | {d['field']} | "
                          f"{d['old'] or '(blank)'} | {d['new'] or '(blank)'} |")
+    if distribution:
+        lines += ["", "## Distribution wording", "",
+                  "Whether each record's distribution text says \"nationwide\". A text match only: other wording can "
+                  "still list most states or describe online sales, so it does not mean distribution was limited. "
+                  "Check the record itself before deciding a recall cannot reach an area.", "",
+                  "| Classification | Recall records | Says nationwide | Other wording | Blank |",
+                  "| --- | ---: | ---: | ---: | ---: |"]
+        for d in distribution:
+            lines.append(f"| {d['classification']} | {d['records']} | {d['nationwide']} | {d['other']} | {d['blank']} |")
     lines += ["", "## Highest-severity recall records in the window", ""]
     for rec in spotlight:
         reason = (rec.get("reason_for_recall") or "no reason given")[:220]

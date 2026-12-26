@@ -981,3 +981,17 @@ def test_class_one_open_notices_groups_and_orders():
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 25), dt.date(2026, 12, 25),
                                 class_one_open=out)
     assert "| C | Food | 1 | n/a | Listeria |" in md
+
+
+def test_distribution_wording_counts_nationwide_other_and_blank():
+    from recallradar.analyze import distribution_wording
+
+    def rec(cls, text):
+        return {"classification": cls, "distribution_pattern": text}
+
+    out = distribution_wording([rec("Class II", "Nationwide"), rec("Class I", "US Nation-wide."),
+                                rec("Class I", "NATION WIDE distribution"), rec("Class I", "Florida and Georgia"),
+                                rec("Class I", "Not distributed nationwide"), rec("Class I", None), rec("Class I", "  ")])
+    assert [r["classification"] for r in out] == ["Class I", "Class II"]
+    assert out[0] == {"classification": "Class I", "records": 6, "nationwide": 2, "other": 2, "blank": 2}
+    assert out[1]["nationwide"] == 1
