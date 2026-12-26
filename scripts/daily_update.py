@@ -187,6 +187,7 @@ def main() -> None:
                                firm_names_unified=renamed,
                                changes=changes,
                                distribution=analyze.distribution_wording(records),
+                               date_change=analyze.latest_date_change(records),
                                class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",
     )

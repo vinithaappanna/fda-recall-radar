@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-26 to 2026-12-26 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-26 15:03 UTC.
+Window: 2026-11-26 to 2026-12-26 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-26 15:04 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -425,6 +425,22 @@ Most recently noticed (up to 5):
 | 2026-12-22 | H-0247-2027 | Food | status | Ongoing | Completed |
 | 2026-12-04 | H-0199-2027 | Food | status | Completed | Terminated |
 | 2026-12-04 | H-0197-2027 | Food | status | Completed | Terminated |
+
+## Latest report date against the one before
+
+Recall records dated 2026-12-16 and 2026-12-09. One week can differ a lot from the next, and records are not recall events, so this is not a trend.
+
+| Product type | Classification | 2026-12-09 | 2026-12-16 | Change |
+| --- | --- | ---: | ---: | ---: |
+| Devices | Class I | 5 | 0 | -5 |
+| Devices | Class II | 24 | 52 | +28 |
+| Drugs | Class I | 1 | 0 | -1 |
+| Drugs | Class II | 1 | 29 | +28 |
+| Drugs | Class III | 1 | 0 | -1 |
+| Drugs | Not Yet Classified | 1 | 0 | -1 |
+| Food | Class I | 4 | 5 | +1 |
+| Food | Class II | 7 | 22 | +15 |
+| Food | Class III | 1 | 5 | +4 |
 
 ## Distribution wording
 

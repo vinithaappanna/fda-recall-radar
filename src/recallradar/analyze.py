@@ -586,6 +586,27 @@ def distribution_wording(records: list[dict]) -> list[dict]:
     return sorted(rows.values(), key=lambda r: (order.get(r["classification"], 3), r["classification"]))
 
 
+def latest_date_change(records: list[dict]) -> dict:
+    """Record counts per (product type, classification) on the latest report
+    date in the sample against the report date before it. Returns {} with
+    fewer than two valid report dates. Counts are records, not recall events."""
+    by_date: dict[dt.date, Counter] = {}
+    for rec in records:
+        try:
+            day = parse_report_date(rec.get("report_date") or "")
+        except ValueError:
+            continue
+        key = (rec.get("product_type") or "Unknown", rec.get("classification") or "Unknown")
+        by_date.setdefault(day, Counter())[key] += 1
+    if len(by_date) < 2:
+        return {}
+    previous, latest = sorted(by_date)[-2:]
+    keys = sorted(set(by_date[latest]) | set(by_date[previous]))
+    return {"latest": latest, "previous": previous,
+            "rows": [{"product_type": p, "classification": c, "latest": by_date[latest][p, c],
+                      "previous": by_date[previous][p, c]} for p, c in keys]}
+
+
 def lag_by_product_type(records: list[dict]) -> dict[str, dict]:
     """Reporting-lag summary per product type (Drugs, Devices, Food, ...).
     Shows which product areas take longest to reach the enforcement report.

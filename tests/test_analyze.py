@@ -995,3 +995,17 @@ def test_distribution_wording_counts_nationwide_other_and_blank():
     assert [r["classification"] for r in out] == ["Class I", "Class II"]
     assert out[0] == {"classification": "Class I", "records": 6, "nationwide": 2, "other": 2, "blank": 2}
     assert out[1]["nationwide"] == 1
+
+
+def test_latest_date_change_compares_the_two_newest_report_dates():
+    from recallradar.analyze import latest_date_change
+
+    def rec(day, cls="Class I", ptype="Food"):
+        return {"report_date": day, "classification": cls, "product_type": ptype}
+
+    out = latest_date_change([rec("20261202"), rec("20261209"), rec("20261216"), rec("20261216"),
+                              rec("20261216", "Class II", "Drugs"), rec("bad")])
+    assert (out["previous"].isoformat(), out["latest"].isoformat()) == ("2026-12-09", "2026-12-16")
+    assert out["rows"] == [{"product_type": "Drugs", "classification": "Class II", "latest": 1, "previous": 0},
+                           {"product_type": "Food", "classification": "Class I", "latest": 2, "previous": 1}]
+    assert latest_date_change([rec("20261216")]) == {}

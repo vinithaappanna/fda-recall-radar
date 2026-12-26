@@ -60,6 +60,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     class_one_open: dict | None = None,
                     changes: dict | None = None,
                     distribution: list[dict] | None = None,
+                    date_change: dict | None = None,
                     lag_by_product: dict | None = None,
                     slowest: list[dict] | None = None,
                     lag_dist: list[dict] | None = None,
@@ -421,6 +422,16 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for d in changes["detail"][:5]:
             lines.append(f"| {d['seen_on']} | {d['recall_number']} | {d['product_type']} | {d['field']} | "
                          f"{d['old'] or '(blank)'} | {d['new'] or '(blank)'} |")
+    if date_change:
+        d = date_change
+        lines += ["", "## Latest report date against the one before", "",
+                  f"Recall records dated {d['latest']} and {d['previous']}. One week can differ a lot from the next, "
+                  "and records are not recall events, so this is not a trend.", "",
+                  f"| Product type | Classification | {d['previous']} | {d['latest']} | Change |",
+                  "| --- | --- | ---: | ---: | ---: |"]
+        for r in d["rows"]:
+            lines.append(f"| {r['product_type']} | {r['classification']} | {r['previous']} | {r['latest']} | "
+                         f"{r['latest'] - r['previous']:+} |")
     if distribution:
         lines += ["", "## Distribution wording", "",
                   "Whether each record's distribution text says \"nationwide\". A text match only: other wording can "
