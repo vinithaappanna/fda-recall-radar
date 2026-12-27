@@ -273,7 +273,7 @@ def test_firmvariants_cli_and_real_archive_runs(tmp_path, capsys):
     assert out["groups_with_variants"] == 1 and "cannot tell" in out["note"]
 
 
-KEYED = {"recall": ["D-1"], "firm": ["acme"], "month": ["2026-10"], "ptype": ["Drugs"], "theme": ["Sterility"],
+KEYED = {"watchlist": ["sterility"], "recall": ["D-1"], "firm": ["acme"], "month": ["2026-10"], "ptype": ["Drugs"], "theme": ["Sterility"],
          "reasonsearch": ["cgmp"], "compare": ["2026-10", "2026-11"]}
 
 
@@ -693,3 +693,18 @@ def test_classiqueue_exports_ongoing_class_one_groups_as_safe_csv(tmp_path, caps
     out = list(_csv.DictReader(_io.StringIO(capsys.readouterr().out)))
     assert len(out) == 1 and out[0]["records"] == "2" and out[0]["firm"] == "'=cmd"
     assert out[0]["reason_excerpt"] == "Listeria, possible"
+
+
+def test_watchlist_matches_whole_words_in_firm_or_reason(tmp_path, capsys):
+    path = archive(tmp_path)
+    rows = cli.load_archive(path)
+    out = cli.watchlist(rows, ["par  health", "milk", "ass", "Sterility", "MILK", " "])
+    assert [(r["term"], r["records"], r["class_i"]) for r in out] == [
+        ("par health", 2, 1), ("milk", 1, 0), ("ass", 0, 0), ("Sterility", 1, 1)]   # "ass" is not "Assurance"
+    assert out[0]["recall_numbers"] == ["D-2", "D-1"] and out[0]["latest_report_date"] == "20261105"
+    assert cli.main(["watchlist", "milk", "=cmd", "--csv"], path) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[1] == "milk,1,0,0,20261103,F-3" and lines[2].startswith("'=cmd,0,")
+    assert cli.main(["watchlist", "nothing here"], path) == 0
+    assert "no match does not mean no recall" in json.loads(capsys.readouterr().out)["note"]
+    assert cli.main(["watchlist", " "], path) == 1

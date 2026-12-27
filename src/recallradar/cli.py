@@ -31,6 +31,7 @@
   python scripts/query.py firmstatus                # status mix for the firms with the most recalls in the archive
   python scripts/query.py typeclass                 # classification mix side by side for every product type
   python scripts/query.py classifirms --n 5          # firms with the most Class I recall records
+  python scripts/query.py watchlist "sterility" "par health" [--csv]   # match your own terms against firm names and reason text
   python scripts/query.py theme Sterility        # illustrative keyword theme
 
 Public openFDA data only. Themes are a keyword heuristic, not an FDA taxonomy.
@@ -41,6 +42,7 @@ import argparse
 import io
 import csv
 import json
+import re
 from pathlib import Path
 
 import datetime as dt
@@ -48,6 +50,30 @@ import datetime as dt
 from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
+
+
+def watchlist(rows: list[dict], terms: list[str]) -> list[dict]:
+    """Per term: archived records whose firm name or recall reason contains it
+    as whole words, ignoring case. For checking your own supplier, device or
+    ingredient list. Terms keep their given order; blanks and repeats are
+    dropped. The archive has no product description, so a product name that
+    appears only there cannot match."""
+    out, seen = [], set()
+    for term in terms:
+        term = " ".join(term.split())
+        if not term or term.lower() in seen:
+            continue
+        seen.add(term.lower())
+        pattern = re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, term.split())) + r"(?!\w)", re.IGNORECASE)
+        hits = [r for r in rows if pattern.search(r.get("recalling_firm") or "")
+                or pattern.search(r.get("reason_for_recall") or "")]
+        hits.sort(key=lambda r: (r.get("report_date") or "", r.get("recall_number") or ""), reverse=True)
+        out.append({"term": term, "records": len(hits),
+                    "class_i": sum(r.get("classification") == "Class I" for r in hits),
+                    "ongoing": sum(r.get("status") == "Ongoing" for r in hits),
+                    "latest_report_date": hits[0].get("report_date") if hits else None,
+                    "recall_numbers": [r.get("recall_number") for r in hits]})
+    return out
 
 
 def load_archive(path) -> list[dict]:
@@ -680,6 +706,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("idcheck")
     sub.add_parser("firmvariants")
     sub.add_parser("reasonsearch").add_argument("keyword")
+    wl = sub.add_parser("watchlist"); wl.add_argument("terms", nargs="+"); wl.add_argument("--csv", action="store_true")
     pb = sub.add_parser("batches"); pb.add_argument("--top", type=_positive_int, default=5)
     tfo = sub.add_parser("themefocus"); tfo.add_argument("--min", type=_positive_int, default=5)
     sub.add_parser("newfirms").add_argument("--days", type=_positive_int, default=30)
@@ -698,6 +725,26 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "substring match on the recall reason text; records are not events, and the "
                           "archive is a limited sample", "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "watchlist":
+        result = watchlist(rows, args.terms)
+        if not result:
+            print("need at least one non-blank term")
+            return 1
+        if args.csv:
+            buffer = io.StringIO()
+            writer = csv.writer(buffer, lineterminator="\n")
+            writer.writerow(["term", "records", "class_i", "ongoing", "latest_report_date", "recall_numbers"])
+            for r in result:
+                # a term starting with =, +, - or @ would run as a formula in a spreadsheet
+                term = "'" + r["term"] if r["term"][0] in "=+-@" else r["term"]
+                writer.writerow([term, r["records"], r["class_i"], r["ongoing"], r["latest_report_date"] or "",
+                                 " ".join(r["recall_numbers"])])
+            print(buffer.getvalue(), end="")
+            return 0
+        print(json.dumps({"watchlist": result, "note": "whole-word match on firm name and reason text only; the archive has no "
+                          "product description and is a limited sample, so no match does not mean no recall. Statuses can be "
+                          "out of date and records are not events", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "firmvariants":
         print(json.dumps({**firm_name_variants(rows), "note": "exact normalization only (case, punctuation, legal suffixes such as Inc or LLC); "
