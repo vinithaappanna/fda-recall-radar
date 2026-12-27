@@ -340,7 +340,7 @@ REASON_THEMES = [
     ("Labeling / undeclared allergen", ("label", "undeclared", "allergen", "misbrand", "packag")),
     ("Potency / dissolution / stability", ("potency", "dissolution", "stability", "out of specification", "oos", "subpotent", "superpotent", "impurit")),
     ("Software / cybersecurity", ("software", "cybersecurity", "vulnerab", "firmware", "ssd", "calibration")),
-    ("Regulatory clearance", ("510(k)", "clearance", "unapproved", "not approved")),
+    ("Regulatory clearance", ("510(k)", "clearance", "unapproved", "not approved", "without an approved", "cleared or approved")),
     ("Device defect / performance", ("defective", "defect", "disconnect", "separation", "nonconform", "do not conform", "difficult", "unexpectedly", "performance", "adhesi", "mechanism", "fail", "kits contain", "swell", "valve", "wrong")),
 ]
 

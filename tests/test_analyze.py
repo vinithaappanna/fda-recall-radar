@@ -1009,3 +1009,20 @@ def test_latest_date_change_compares_the_two_newest_report_dates():
     assert out["rows"] == [{"product_type": "Drugs", "classification": "Class II", "latest": 1, "previous": 0},
                            {"product_type": "Food", "classification": "Class I", "latest": 2, "previous": 1}]
     assert latest_date_change([rec("20261216")]) == {}
+
+
+def test_reason_theme_catches_unapproved_product_wordings():
+    from recallradar.analyze import reason_theme
+    assert reason_theme("Marketed Without an Approved NDA/ANDA") == "Regulatory clearance"
+    assert reason_theme("device that has not been cleared or approved by the FDA") == "Regulatory clearance"
+
+
+def test_report_says_how_many_records_no_theme_matched():
+    import datetime as dt
+    from recallradar import analyze, report
+    recs = [{"report_date": "20261110", "classification": c, "product_type": "Drugs", "recalling_firm": "X",
+             "reason_for_recall": r} for c, r in [("Class I", "something else"), ("Class II", "CGMP deviations"),
+                                                  ("Class II", "another thing"), ("Class II", "Mold found")]]
+    md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 30),
+                                themes=analyze.reason_theme_counts(recs))
+    assert "No keyword matched 2 of 4 records (50%), including 1 Class I." in md

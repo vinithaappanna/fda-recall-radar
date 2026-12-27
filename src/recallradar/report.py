@@ -312,6 +312,12 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Theme | Recall records | Class I |", "| --- | ---: | ---: |"]
         for t in themes:
             lines.append(f"| {t['theme']} | {t['recalls']} | {t['class_i']} |")
+        total = sum(t["recalls"] for t in themes)
+        other = next((t for t in themes if t["theme"] == "Other"), None)
+        if other and total:
+            lines += ["", f"No keyword matched {other['recalls']} of {total} records ({other['recalls'] / total:.0%}), "
+                      f"including {other['class_i']} Class I. They are counted as Other, so a named theme's count "
+                      "can be too low."]
     if themes_product:
         lines += ["", "## Top reason theme by product area", "",
                   "| Product area | Recall records | Top theme | Share of area |", "| --- | ---: | --- | ---: |"]
