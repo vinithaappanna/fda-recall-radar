@@ -67,6 +67,34 @@ def parse_metadata_date(raw) -> dt.date:
     return day
 
 
+def recheck_older(history: dict, window_start: dt.date, seen_on: dt.date) -> tuple[dict, list[dict]]:
+    """Refetch archived recalls reported before the window that are still marked
+    Ongoing, so their status does not freeze once they age out. Returns counts
+    and the logged field changes. A failed endpoint is counted and skipped; it
+    never erases or blanks an archived value."""
+    cutoff = api.fda_date(window_start)
+    older: dict[str, list[str]] = {}
+    for key, row in history.items():
+        if row["status"] == "Ongoing" and row["report_date"] < cutoff and row["source_endpoint"] in api.ENDPOINTS:
+            older.setdefault(row["source_endpoint"], []).append(key)
+    counts = {"asked": sum(map(len, older.values())), "returned": 0, "changed": 0, "failed": 0}
+    changes: list[dict] = []
+    for product, numbers in sorted(older.items()):
+        try:
+            fresh = api.fetch_by_numbers(product, sorted(numbers))
+        except api.OpenFDAError as exc:
+            print(f"warning: could not recheck older {product} recalls: {exc}")
+            counts["failed"] += len(numbers)
+            continue
+        by_number = {rec["recall_number"]: rec for rec in fresh}
+        counts["returned"] += len(by_number)
+        for key, rec in by_number.items():
+            found = analyze.refresh_fields(history[key], rec, ["status", "classification"])
+            counts["changed"] += bool(found)
+            changes += [{"seen_on": seen_on.isoformat(), "recall_number": key, **ch} for ch in found]
+    return counts, changes
+
+
 def main() -> None:
     end = dt.date.today()
     start = end - dt.timedelta(days=WINDOW_DAYS)
@@ -117,6 +145,11 @@ def main() -> None:
                 enriched += 1
             for ch in analyze.refresh_fields(history[key], rec, ["status", "classification"]):
                 status_changes.append({"seen_on": end.isoformat(), "recall_number": key, **ch})
+    # Records older than the window are never in `records`; ask for them by number.
+    rechecked, older_changes = recheck_older(history, start, end)
+    status_changes += older_changes
+    print(f"rechecked {rechecked['asked']} older Ongoing records: {rechecked['returned']} returned, "
+          f"{rechecked['changed']} changed, {rechecked['failed']} not checked after an error")
     if enriched:
         print(f"backfilled recall_initiation_date on {enriched} archived recall records")
     if new or enriched or status_changes or not history_path.exists():
@@ -186,6 +219,7 @@ def main() -> None:
                                status_classes=analyze.status_by_classification(records),
                                firm_names_unified=renamed,
                                changes=changes,
+                               rechecked=rechecked,
                                distribution=analyze.distribution_wording(records),
                                date_change=analyze.latest_date_change(records),
                                class_one_open=analyze.class_one_open_notices(records, end)),

@@ -937,7 +937,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             print(class_one_queue_csv(out["rows"]), end="")
             return 0
         print(json.dumps({**out, "note": "records are grouped by matching firm, reason text, report date and product type, not an FDA event id; "
-                          "status is the last one this project saw, and records outside the fetch window are not rechecked, so confirm on FDA's site before acting",
+                          "status is the last one openFDA returned to this project and can lag, so confirm on FDA's site before acting",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "classi":

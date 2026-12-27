@@ -66,99 +66,99 @@ D-0095-2027,20261104,20260922,Class II,Drugs,"ABC Compounding Co., Inc.",CGMP De
 D-0040-2027,20261021,20260925,Class II,Drugs,Houston Rx LLC,Lack of assurance of sterility.,Ongoing,drug
 D-0065-2027,20261028,20260910,Class II,Drugs,PRITAM INTERNATIONAL PRIVATE LIMITED,CGMP Deviations.,Ongoing,drug
 D-0063-2027,20261028,20260910,Class II,Drugs,PRITAM INTERNATIONAL PRIVATE LIMITED,CGMP Deviations.,Ongoing,drug
-H-0130-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Ongoing,food
-H-0158-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Milk, Soy)",Ongoing,food
-H-0162-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0141-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sesame, Peanuts, Wheat, Soy, Almonds, Walnuts, Yellow#5, Yellow#6, Red#40, Blue#2)",Ongoing,food
-H-0120-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow #5, Yellow #6)",Ongoing,food
-H-0104-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sesame),Ongoing,food
-H-0159-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0155-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Soy),Ongoing,food
+H-0130-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Terminated,food
+H-0158-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Milk, Soy)",Terminated,food
+H-0162-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0141-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sesame, Peanuts, Wheat, Soy, Almonds, Walnuts, Yellow#5, Yellow#6, Red#40, Blue#2)",Terminated,food
+H-0120-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow #5, Yellow #6)",Terminated,food
+H-0104-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sesame),Terminated,food
+H-0159-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0155-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Soy),Terminated,food
 H-0165-2027,20261028,20261002,Class II,Food,Voila Juice Company,Product not processed to achieve 5-log pathogen reduction.,Ongoing,food
-H-0132-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0123-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0119-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Soy),Ongoing,food
-H-0136-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Milk),Ongoing,food
-H-0117-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Egg, Wheat)",Ongoing,food
-H-0129-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Ongoing,food
-H-0106-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Ongoing,food
-H-0160-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0094-2027,20261021,20261002,Class II,Food,Stewart's Shops Corp.,Foreign object: May contain pieces of metal,Ongoing,food
-H-0149-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
-H-0154-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
+H-0132-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0123-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0119-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Soy),Terminated,food
+H-0136-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Milk),Terminated,food
+H-0117-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Egg, Wheat)",Terminated,food
+H-0129-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Terminated,food
+H-0106-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Terminated,food
+H-0160-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0094-2027,20261021,20261002,Class II,Food,Stewart's Shops Corp.,Foreign object: May contain pieces of metal,Terminated,food
+H-0149-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
+H-0154-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
 H-0184-2027,20261104,20260908,Class I,Food,GF Blends Inc,Products are recalled due to potential undeclared wheat gluten,Ongoing,food
-H-0112-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Peanuts, Milk)",Ongoing,food
+H-0112-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Peanuts, Milk)",Terminated,food
 H-0177-2027,20261104,20261007,Class I,Food,EDEN BROTHERS,Salmonella,Ongoing,food
-H-0090-2027,20261021,20260915,Class II,Food,Saratoga Potato Chips LLC,Undeclared soy.,Ongoing,food
+H-0090-2027,20261021,20260915,Class II,Food,Saratoga Potato Chips LLC,Undeclared soy.,Terminated,food
 H-0167-2027,20261028,20261001,Class II,Food,Pacific Coast Producers,Potential contamination with elevated levels of lead.,Ongoing,food
 H-0095-2027,20261021,20261007,Class III,Food,Refresco Beverages US Inc,May contain undeclared aspartame.,Ongoing,food
 H-0174-2027,20261028,20261001,Class I,Food,EAK Distribution LLC,Salmonella.,Ongoing,food
 H-0178-2027,20261104,20260911,Class II,Food,Prosperity Organic Foods Inc,"Product recalled due to yeast, mold, and E. coli.",Ongoing,food
-H-0150-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
+H-0150-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
 H-0091-2027,20261021,20260924,Class II,Food,DARING FOODS INC,defective packaging; packaging can rupture/explode during cooking.,Ongoing,food
 H-0181-2027,20261104,20261009,Class I,Food,Oliva on Main,contains undeclared sesame,Ongoing,food
 H-0179-2027,20261104,20261009,Class I,Food,Oliva on Main,contains undeclared sesame,Ongoing,food
-H-0121-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow #6, Soy)",Ongoing,food
+H-0121-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow #6, Soy)",Terminated,food
 H-0164-2027,20261028,20260903,Class II,Food,Trader Joe's Company,Undeclared wheat. Product outer label incorrect; contains wrong allergen ingredients.,Ongoing,food
 H-0176-2027,20261104,20260929,Class I,Food,"FORTUNA MARKETING, INC",Broccoli seeds potentially contaminated with Salmonella,Ongoing,food
-H-0134-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0133-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Ongoing,food
-H-0116-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
-H-0146-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Milk, Wheat, Sesame, Soy)",Ongoing,food
+H-0134-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0133-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Terminated,food
+H-0116-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
+H-0146-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Milk, Wheat, Sesame, Soy)",Terminated,food
 H-0185-2027,20261104,20260908,Class I,Food,GF Blends Inc,Products are recalled due to potential undeclared wheat gluten,Ongoing,food
 H-0182-2027,20261104,20260902,Class II,Food,"Sunny Sky Products, LLC",Product sterility was potentially compromised.,Ongoing,food
-H-0137-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#5, Blue#1)",Ongoing,food
+H-0137-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#5, Blue#1)",Terminated,food
 H-0183-2027,20261104,20260908,Class I,Food,GF Blends Inc,Products are recalled due to potential undeclared wheat gluten,Ongoing,food
-H-0096-2027,20261028,20260922,Class II,Food,"Gearharts Fine Chocolates, Inc.",Foreign Object - Broken glass was found in a piece of finished product.,Ongoing,food
-H-0093-2027,20261021,20261002,Class II,Food,Stewart's Shops Corp.,Foreign object: May contain pieces of metal,Ongoing,food
-H-0111-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Fish),Ongoing,food
+H-0096-2027,20261028,20260922,Class II,Food,"Gearharts Fine Chocolates, Inc.",Foreign Object - Broken glass was found in a piece of finished product.,Completed,food
+H-0093-2027,20261021,20261002,Class II,Food,Stewart's Shops Corp.,Foreign object: May contain pieces of metal,Terminated,food
+H-0111-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Fish),Terminated,food
 H-0170-2027,20261028,20260924,Class II,Food,EVEXIAS HEALTH SOLUTION,The product is mislabeled and fails to declare fish oil.,Ongoing,food
-H-0124-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#6)",Ongoing,food
-H-0139-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
-H-0105-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sesame),Ongoing,food
-H-0118-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
-H-0125-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6)",Ongoing,food
-H-0138-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#6)",Ongoing,food
-H-0152-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pine Nuts),Ongoing,food
+H-0124-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#6)",Terminated,food
+H-0139-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
+H-0105-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sesame),Terminated,food
+H-0118-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
+H-0125-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6)",Terminated,food
+H-0138-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sulfites, Yellow#6)",Terminated,food
+H-0152-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pine Nuts),Terminated,food
 H-0089-2027,20261021,20260928,Class II,Food,"Holsum De Puerto Rico, Inc.",Undeclared colors (FD&C Blue No. 1 and FD&C Yellow No. 5),Ongoing,food
-H-0151-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Ongoing,food
-H-0153-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pistachios),Ongoing,food
-H-0144-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Walnuts),Ongoing,food
-H-0108-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Ongoing,food
-H-0173-2027,20261028,20260930,Class I,Food,Gardeners Basics,Salmonella,Ongoing,food
+H-0151-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Sulfites),Terminated,food
+H-0153-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pistachios),Terminated,food
+H-0144-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Walnuts),Terminated,food
+H-0108-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Terminated,food
+H-0173-2027,20261028,20260930,Class I,Food,Gardeners Basics,Salmonella,Terminated,food
 H-0169-2027,20261028,20260921,Class II,Food,"Walker Foods, Inc","Undeclared salt, garlic, and onions",Ongoing,food
 H-0180-2027,20261104,20261009,Class I,Food,Oliva on Main,contains undeclared sesame,Ongoing,food
 H-0186-2027,20261104,20260521,Class I,Food,"JXK Enterprises, Inc.","JXK Enterprises, Inc is voluntarily recalling Boner Bears Chocolate, Lot #BB21125, after being notified that FDA laboratory analysis confirmed the presence of sildenafil, an active ingredient in the FDA-approved prescription drug Viagra, which is not declared on the product label.",Ongoing,food
-H-0171-2027,20261028,20260925,Class I,Food,Wild West Seed Inc,Salmonella,Ongoing,food
-H-0092-2027,20261021,20260923,Class I,Food,DEANO'S PASTA,Undeclared Lobster,Ongoing,food
-H-0157-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Peanuts, Almonds, Sulfites, Yellow#6)",Ongoing,food
-H-0103-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",various undeclared allergen ingredients (Sesame),Ongoing,food
-H-0113-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Peanuts),Ongoing,food
-H-0115-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (shrimp),Ongoing,food
-H-0163-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0128-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Ongoing,food
+H-0171-2027,20261028,20260925,Class I,Food,Wild West Seed Inc,Salmonella,Completed,food
+H-0092-2027,20261021,20260923,Class I,Food,DEANO'S PASTA,Undeclared Lobster,Completed,food
+H-0157-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Peanuts, Almonds, Sulfites, Yellow#6)",Terminated,food
+H-0103-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",various undeclared allergen ingredients (Sesame),Terminated,food
+H-0113-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Peanuts),Terminated,food
+H-0115-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (shrimp),Terminated,food
+H-0163-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0128-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Terminated,food
 H-0102-2027,20261028,20260924,Class II,Food,"Sempio Food Services, Inc",elevated level of lead in canned peaches,Ongoing,food
 H-0172-2027,20261028,20260227,Class I,Food,PRIMAL SUPPLEMENTS GROUP LLC,FDA laboratory analysis confirmed that Primal Herbs Volume contains sildenafil not listed on the product label.,Ongoing,food
-H-0145-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pecans),Ongoing,food
+H-0145-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Pecans),Terminated,food
 H-0168-2027,20261028,20261006,Class II,Food,Pacific Health Sciences Llc,Adulterated (elevated levels of alcohol) infant dietary supplement,Ongoing,food
 H-0175-2027,20261104,20260910,Class II,Food,"Pink House Alchemy, LLC",Potential contamination with mold (Aspergillus niger),Ongoing,food
-H-0109-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Ongoing,food
-H-0131-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Ongoing,food
-H-0156-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
-H-0148-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Yellow#6, Sulfites)",Ongoing,food
-H-0122-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow#5, Yellow #6,)",Ongoing,food
-H-0147-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Yellow#6, Sulfites)",Ongoing,food
-H-0140-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Cashew, Almond, Brazil Nut, Hazelnut, Pecan)",Ongoing,food
-H-0143-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Walnuts),Ongoing,food
-H-0161-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Ongoing,food
+H-0109-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Terminated,food
+H-0131-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Red#40, Yellow#5, Yellow#6, Blue#1)",Terminated,food
+H-0156-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
+H-0148-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Yellow#6, Sulfites)",Terminated,food
+H-0122-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Wheat, Yellow#5, Yellow #6,)",Terminated,food
+H-0147-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Yellow#6, Sulfites)",Terminated,food
+H-0140-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Cashew, Almond, Brazil Nut, Hazelnut, Pecan)",Terminated,food
+H-0143-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Walnuts),Terminated,food
+H-0161-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Wheat),Terminated,food
 H-0166-2027,20261028,20261002,Class II,Food,Voila Juice Company,Product not processed to achieve 5-log pathogen reduction.,Ongoing,food
-H-0110-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Hazelnut),Ongoing,food
-H-0126-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared sulfites,Ongoing,food
-H-0114-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (shrimp),Ongoing,food
-H-0142-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sesame, Peanuts, Wheat, Soy, Sulfites)",Ongoing,food
-H-0127-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Red#40),Ongoing,food
-H-0107-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Ongoing,food
-H-0135-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Almond, Cashew)",Ongoing,food
+H-0110-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Hazelnut),Terminated,food
+H-0126-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.",undeclared sulfites,Terminated,food
+H-0114-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (shrimp),Terminated,food
+H-0142-2027,20261028,20260824,Class I,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Sesame, Peanuts, Wheat, Soy, Sulfites)",Terminated,food
+H-0127-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Red#40),Terminated,food
+H-0107-2027,20261028,20260824,Class III,Food,"El Ruisenor De Mexico, Inc.",undeclared allergen ingredient (Almond),Terminated,food
+H-0135-2027,20261028,20260824,Class II,Food,"El Ruisenor De Mexico, Inc.","undeclared allergen ingredient (Almond, Cashew)",Terminated,food
 Z-0285-2027,20261104,20260917,Class II,Devices,"Medtronic, Inc.",Affected leads require additional engineering evaluation due to complaints regarding difficulty in achieving fixation during implantation. Potential harm of tissue trauma due to implant difficulty.,Ongoing,device
 Z-0164-2027,20261021,20260916,Class II,Devices,Howmedica Osteonics Corp.,"Reprocessing instructions provided in LSTPI-B specify a sterilization dry time of 30 minutes for the trays sterilized in blue wrap. When blue wrap is used, the 30-minute dry time may lead to a small amount of residual moisture remaining after sterilization.",Ongoing,device
 Z-0145-2027,20261021,20260428,Class II,Devices,Ferno-Washington Inc,"Firmware issue may result in intermittent loss or degradation of powered functionality when paired with compatible stretcher. The issue may lead to the system not operating in powered mode, or exhibiting reduced powered performance. Issue may result in interruption or delay in patient transport.",Ongoing,device
@@ -402,7 +402,7 @@ H-0191-2027,20261111,20261006,Class I,Food,Krasnyi Oktyabr Inc,Contaminated with
 H-0189-2027,20261111,20260824,Class II,Food,Crystal Temptations,"Product packaging mix-up.  Product containing whey (milk), were distributed in packaging that did not reveal the presence of milk.",Ongoing,food
 H-0193-2027,20261111,20261016,Class I,Food,Lidl US TRADING,Listeria monocytogenes. The firm received positive test result of Listeria monocytogenes in the product.,Ongoing,food
 H-0190-2027,20261111,20260225,Class I,Food,"Lockout Industries, LLC",FDA analysis revealed the presence of undeclared sildenafil.,Ongoing,food
-H-0196-2027,20261111,20261021,Class I,Food,WinCo Foods LLC,Undeclared Sesame,Ongoing,food
+H-0196-2027,20261111,20261021,Class I,Food,WinCo Foods LLC,Undeclared Sesame,Terminated,food
 H-0187-2027,20261111,20261013,Class I,Food,"Pan Pepin, Inc.",Contains undeclared sesame,Ongoing,food
 H-0195-2027,20261111,20261026,Class III,Food,"Ethel's Bakery, LLC","Product mix-up resulting in incorrect product identity, inaccurate ingredient declaration (extra ingredients declared that are not present in the product), and inaccurate Nutrition Facts.",Ongoing,food
 H-0188-2027,20261111,20261014,Class I,Food,House Foods America Corporation,Product label missing ingredient statement and allergen ingredient (wheat),Ongoing,food

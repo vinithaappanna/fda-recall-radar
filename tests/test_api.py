@@ -212,3 +212,30 @@ def test_retries_stop_after_three_and_client_errors_are_not_retried(monkeypatch)
         with pytest.raises(api.OpenFDAError):
             api.fetch_meta("food", session=http)
         assert http.calls == calls
+
+
+def test_fetch_by_numbers_batches_and_drops_unrequested_rows(monkeypatch):
+    from recallradar import api
+
+    queries = []
+
+    class Resp:
+        def __init__(self, status, payload):
+            self.status_code, self._payload = status, payload
+
+        def json(self):
+            return self._payload
+
+    class Session:
+        def get(self, url, params, timeout):
+            queries.append(params["search"])
+            if len(queries) == 2:
+                return Resp(404, {"error": {"code": "NOT_FOUND"}})
+            return Resp(200, {"results": [{"recall_number": "D-0", "status": "Terminated"},
+                                          {"recall_number": "D-999", "status": "Ongoing"},
+                                          {"recall_number": "D-1", "status": 5}]})
+
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)
+    out = api.fetch_by_numbers("drug", [f"D-{i}" for i in range(60)] + ['bad"id'], session=Session())
+    assert [r["recall_number"] for r in out] == ["D-0"]
+    assert len(queries) == 2 and queries[0].count('"D-') == 50 and queries[1].count('"D-') == 10

@@ -81,6 +81,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     class_i_conc: dict | None = None,
                     product_intervals: list[dict] | None = None,
                     ongoing_intervals: list[dict] | None = None,
+                    rechecked: dict | None = None,
                     expected_endpoints: tuple[str, ...] = ()) -> str:
     generated_at = generated_at or dt.datetime.now(dt.timezone.utc)
     if endpoint_updated:
@@ -418,8 +419,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
     if changes and changes.get("changes_logged"):
         lines += ["", "## Changes FDA made to archived records", "",
                   f"{changes['changes_logged']} status or classification changes on {changes['recalls_changed']} recall records, "
-                  "all changes logged since tracking began. A lower bound: only records still inside the fetch window are "
-                  "rechecked. Seen on is the run that noticed the change, not the date FDA made it.", "",
+                  "all changes logged since tracking began. A lower bound: older records are rechecked only while marked "
+                  "Ongoing, and only since that check was added. Seen on is the run that noticed the change, not the date FDA made it.", "",
                   "| Field | From | To | Changes |", "| --- | --- | --- | ---: |"]
         for t in changes["transitions"]:
             lines.append(f"| {t['field']} | {t['old'] or '(blank)'} | {t['new'] or '(blank)'} | {t['count']} |")
@@ -428,6 +429,17 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for d in changes["detail"][:5]:
             lines.append(f"| {d['seen_on']} | {d['recall_number']} | {d['product_type']} | {d['field']} | "
                          f"{d['old'] or '(blank)'} | {d['new'] or '(blank)'} |")
+    if rechecked and rechecked["asked"]:
+        line = (f"This run asked openFDA again about {rechecked['asked']} archived records reported before the window "
+                f"and still marked Ongoing: {rechecked['returned']} were returned and {rechecked['changed']} had a new "
+                "status or classification.")
+        missing = rechecked["asked"] - rechecked["returned"] - rechecked["failed"]
+        if missing:
+            line += f" {missing} were not returned and keep their last seen values."
+        if rechecked["failed"]:
+            line += f" {rechecked['failed']} were not checked because a request failed."
+        lines += ["", "## Older open records rechecked", "", line + " No change can also mean openFDA has not "
+                  "published an update yet; the endpoint dates are at the top."]
     if date_change:
         d = date_change
         lines += ["", "## Latest report date against the one before", "",

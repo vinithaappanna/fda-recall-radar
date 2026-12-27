@@ -53,3 +53,32 @@ def test_metadata_date_must_be_an_exact_calendar_date(invalid):
     assert update.parse_metadata_date('2026-12-09').isoformat() == '2026-12-09'
     with pytest.raises(ValueError):
         update.parse_metadata_date(invalid)
+
+
+def _row(number, report_date, status, endpoint="drug"):
+    return {"recall_number": number, "report_date": report_date, "status": status, "classification": "Class II",
+            "source_endpoint": endpoint}
+
+
+def test_recheck_older_updates_only_old_ongoing_records_and_logs_changes(monkeypatch):
+    import datetime as dt
+
+    history = {r["recall_number"]: r for r in [
+        _row("D-1", "20261001", "Ongoing"), _row("D-2", "20261001", "Ongoing"), _row("D-3", "20261001", "Terminated"),
+        _row("D-4", "20261201", "Ongoing"), _row("F-1", "20261001", "Ongoing", "food")]}
+    asked = {}
+
+    def fake(product, numbers):
+        asked[product] = numbers
+        if product == "food":
+            raise update.api.OpenFDAError("boom")
+        return [{"recall_number": "D-1", "status": "Terminated", "classification": ""}]
+
+    monkeypatch.setattr(update.api, "fetch_by_numbers", fake)
+    counts, changes = update.recheck_older(history, dt.date(2026, 11, 27), dt.date(2026, 12, 27))
+    assert asked == {"drug": ["D-1", "D-2"], "food": ["F-1"]}
+    assert counts == {"asked": 3, "returned": 1, "changed": 1, "failed": 1}
+    assert changes == [{"seen_on": "2026-12-27", "recall_number": "D-1", "field": "status",
+                        "old": "Ongoing", "new": "Terminated"}]
+    assert history["D-1"]["classification"] == "Class II"       # a blank never erases
+    assert history["D-2"]["status"] == history["F-1"]["status"] == "Ongoing"

@@ -142,3 +142,36 @@ def fetch_enforcement(product: str, start: dt.date, end: dt.date,
             break
         time.sleep(0.25)
     return results
+
+
+BATCH_NUMBERS = 50
+
+
+def fetch_by_numbers(product: str, numbers: list[str], session=None) -> list[dict]:
+    """Current enforcement records for the given recall numbers, fetched in
+    batches. Only rows whose recall_number was asked for are returned, so a
+    loose search match cannot update an unrelated record. Numbers openFDA does
+    not return are simply absent. Raises OpenFDAError on any other failure."""
+    if product not in ENDPOINTS:
+        raise ValueError(f"unknown product area {product!r}; expected one of {ENDPOINTS}")
+    http = session or requests.Session()
+    wanted = [n for n in numbers if n and '"' not in n and "\\" not in n]
+    out: list[dict] = []
+    for start in range(0, len(wanted), BATCH_NUMBERS):
+        batch = wanted[start:start + BATCH_NUMBERS]
+        query = "recall_number:(" + " ".join(f'"{n}"' for n in batch) + ")"
+        resp = _get(http, product, {"search": query, "limit": PAGE_SIZE})
+        if resp.status_code == 404:
+            error = _response_object(resp, product).get("error")
+            if isinstance(error, dict) and error.get("code") == "NOT_FOUND":
+                continue
+        if resp.status_code != 200:
+            raise OpenFDAError(f"openFDA returned {resp.status_code} for {product} recall numbers")
+        rows = _response_object(resp, product).get("results")
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise OpenFDAError(f"{product} response did not contain a list of records")
+        asked = set(batch)
+        out.extend(row for row in rows if row.get("recall_number") in asked
+                   and all(row.get(k) is None or isinstance(row[k], str) for k in ("status", "classification")))
+        time.sleep(0.25)
+    return out

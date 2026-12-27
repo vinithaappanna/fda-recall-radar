@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-27 to 2026-12-27 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-27 15:03 UTC.
+Window: 2026-11-27 to 2026-12-27 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-27 20:06 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -413,20 +413,27 @@ Named firms with 3+ recall records in the window. Records without a firm name ar
 
 ## Changes FDA made to archived records
 
-3 status or classification changes on 3 recall records, all changes logged since tracking began. A lower bound: only records still inside the fetch window are rechecked. Seen on is the run that noticed the change, not the date FDA made it.
+72 status or classification changes on 72 recall records, all changes logged since tracking began. A lower bound: older records are rechecked only while marked Ongoing, and only since that check was added. Seen on is the run that noticed the change, not the date FDA made it.
 
 | Field | From | To | Changes |
 | --- | --- | --- | ---: |
+| status | Ongoing | Terminated | 66 |
+| status | Ongoing | Completed | 4 |
 | status | Completed | Terminated | 2 |
-| status | Ongoing | Completed | 1 |
 
 Most recently noticed (up to 5):
 
 | Seen on | Recall number | Product type | Field | From | To |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-22 | H-0247-2027 | Food | status | Ongoing | Completed |
-| 2026-12-04 | H-0199-2027 | Food | status | Completed | Terminated |
-| 2026-12-04 | H-0197-2027 | Food | status | Completed | Terminated |
+| 2026-12-27 | H-0196-2027 | Food | status | Ongoing | Terminated |
+| 2026-12-27 | H-0173-2027 | Food | status | Ongoing | Terminated |
+| 2026-12-27 | H-0171-2027 | Food | status | Ongoing | Completed |
+| 2026-12-27 | H-0163-2027 | Food | status | Ongoing | Terminated |
+| 2026-12-27 | H-0162-2027 | Food | status | Ongoing | Terminated |
+
+## Older open records rechecked
+
+This run asked openFDA again about 577 archived records reported before the window and still marked Ongoing: 577 were returned and 0 had a new status or classification. No change can also mean openFDA has not published an update yet; the endpoint dates are at the top.
 
 ## Latest report date against the one before
 
