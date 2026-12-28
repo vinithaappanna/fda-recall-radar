@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 12:04 UTC.
+Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 15:05 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -421,6 +421,16 @@ Named firms with 3+ recall records in the window. Records without a firm name ar
 | status | Ongoing | Terminated | 66 |
 | status | Ongoing | Completed | 4 |
 | status | Completed | Terminated | 2 |
+
+Records seen moving from Ongoing to Completed or Terminated: 70, from 9 firm name(s) in the archive. When a few firms hold most of them, the count reflects batches of related records more than separate closures. Firm names are as FDA wrote them.
+
+| Firm | Records seen closing |
+| --- | ---: |
+| El Ruisenor De Mexico, Inc. | 61 |
+| Stewart's Shops Corp. | 2 |
+| DEANO'S PASTA | 1 |
+| Gardeners Basics | 1 |
+| Gearharts Fine Chocolates, Inc. | 1 |
 
 Most recently noticed (up to 5):
 

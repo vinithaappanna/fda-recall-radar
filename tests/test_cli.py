@@ -708,3 +708,15 @@ def test_watchlist_matches_whole_words_in_firm_or_reason(tmp_path, capsys):
     assert cli.main(["watchlist", "nothing here"], path) == 0
     assert "no match does not mean no recall" in json.loads(capsys.readouterr().out)["note"]
     assert cli.main(["watchlist", " "], path) == 1
+
+
+def test_summarize_changes_counts_each_closed_record_once_by_firm():
+    rows = [{"recall_number": n, "recalling_firm": f, "product_type": "Drugs"}
+            for n, f in [("A", "Acme"), ("B", "Acme"), ("C", "Beta")]]
+    ch = lambda n, old, new, field="status": {"seen_on": "2026-12-27", "recall_number": n,
+                                              "field": field, "old": old, "new": new}
+    out = cli.summarize_changes([ch("A", "Ongoing", "Completed"), ch("A", "Completed", "Terminated"),
+                                 ch("B", "Ongoing", "Terminated"), ch("C", "Class II", "Class I", "classification"),
+                                 ch("Z", "Ongoing", "Terminated")], rows)
+    assert out["closures"] == {"records": 3, "firms": 1,
+                               "top": [{"firm": "Acme", "records": 2}, {"firm": "not in archive", "records": 1}]}

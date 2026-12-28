@@ -115,7 +115,16 @@ def summarize_changes(changes: list[dict], rows: list[dict]) -> dict:
                        "old": key[1], "new": key[2], "product_type": rec.get("product_type") or "not in archive",
                        "firm": rec.get("recalling_firm") or "not in archive"})
     ordered = sorted(transitions.items(), key=lambda kv: (-kv[1], kv[0]))
-    return {"changes_logged": len(changes), "recalls_changed": len({c.get("recall_number") for c in changes}),
+    closed = sorted({c.get("recall_number") for c in changes
+                     if c.get("field") == "status" and c.get("old") == "Ongoing"
+                     and c.get("new") in ("Completed", "Terminated")})
+    by_firm: dict[str, int] = {}
+    for number in closed:
+        firm = by_recall.get(number, {}).get("recalling_firm") or "not in archive"
+        by_firm[firm] = by_firm.get(firm, 0) + 1
+    closures = {"records": len(closed), "firms": len([f for f in by_firm if f != "not in archive"]),
+                "top": [{"firm": f, "records": k} for f, k in sorted(by_firm.items(), key=lambda kv: (-kv[1], kv[0]))[:5]]}
+    return {"closures": closures, "changes_logged": len(changes), "recalls_changed": len({c.get("recall_number") for c in changes}),
             "transitions": [{"field": f, "old": o, "new": n, "count": k} for (f, o, n), k in ordered],
             "detail": sorted(detail, key=lambda d: (d["seen_on"] or "", d["recall_number"] or ""), reverse=True)[:20],
             "note": "lower bound: only changes the daily update observed, only for recalls inside the 30-day fetch window; "

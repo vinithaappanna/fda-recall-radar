@@ -425,6 +425,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| Field | From | To | Changes |", "| --- | --- | --- | ---: |"]
         for t in changes["transitions"]:
             lines.append(f"| {t['field']} | {t['old'] or '(blank)'} | {t['new'] or '(blank)'} | {t['count']} |")
+        closures = changes.get("closures")
+        if closures and closures["records"]:
+            lines += ["", f"Records seen moving from Ongoing to Completed or Terminated: {closures['records']}, from "
+                      f"{closures['firms']} firm name(s) in the archive. When a few firms hold most of them, the count "
+                      "reflects batches of related records more than separate closures. Firm names are as FDA wrote them.",
+                      "", "| Firm | Records seen closing |", "| --- | ---: |"]
+            lines += [f"| {r['firm'].replace('|', '/')} | {r['records']} |" for r in closures["top"]]
         lines += ["", "Most recently noticed (up to 5):", "",
                   "| Seen on | Recall number | Product type | Field | From | To |", "| --- | --- | --- | --- | --- | --- |"]
         for d in changes["detail"][:5]:
