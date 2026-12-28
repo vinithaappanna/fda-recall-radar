@@ -1026,3 +1026,23 @@ def test_report_says_how_many_records_no_theme_matched():
     md = report.render_markdown(analyze.summarize(recs), [], dt.date(2026, 11, 1), dt.date(2026, 11, 30),
                                 themes=analyze.reason_theme_counts(recs))
     assert "No keyword matched 2 of 4 records (50%), including 1 Class I." in md
+
+
+def test_older_closure_by_class_counts_only_records_before_the_window():
+    import datetime as dt
+
+    from recallradar import analyze, report
+
+    def rec(day, cls, status):
+        return {"report_date": day, "classification": cls, "status": status}
+
+    history = [rec("20261001", "Class II", "Ongoing"), rec("20261001", "Class II", "Terminated"),
+               rec("20261001", "Class I", "Completed"), rec("20261201", "Class I", "Ongoing"),   # inside window
+               rec("bad", "Class I", "Terminated"), rec("20261001", "Class I", "")]
+    out = analyze.older_closure_by_class(history, dt.date(2026, 11, 28))
+    assert [(r["classification"], r["records"], r["closed"], r["share"]) for r in out] == [
+        ("Class I", 1, 1, 1.0), ("Class II", 2, 1, 0.5)]
+    assert out[1]["low"] < 0.5 < out[1]["high"]
+    md = report.render_markdown(analyze.summarize([]), [], dt.date(2026, 11, 28), dt.date(2026, 12, 28),
+                                older_closure=out)
+    assert "| Class II | 2 | 1 | 50% (" in md and "not a time-to-close" in md

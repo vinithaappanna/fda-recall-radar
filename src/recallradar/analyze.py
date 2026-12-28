@@ -754,6 +754,31 @@ def archive_by_report_month(history: list[dict]) -> list[dict]:
              "class_i_share": round(a["class_i"] / a["recalls"], 4)} for m, a in sorted(months.items())]
 
 
+def older_closure_by_class(history: list[dict], before: dt.date) -> list[dict]:
+    """Archived records reported before `before`, per classification: how many
+    are no longer marked Ongoing, with a 95% Wilson interval. Status is the
+    last one seen. Records are not recall events, so many can close together."""
+    cells: dict[str, list[int]] = {}
+    for rec in history:
+        try:
+            reported = parse_report_date(rec.get("report_date"))
+        except ValueError:
+            continue
+        status = (rec.get("status") or "").strip()
+        if reported >= before or not status:
+            continue
+        cell = cells.setdefault(rec.get("classification") or "Unknown", [0, 0])
+        cell[0] += 1
+        cell[1] += status != "Ongoing"
+    out = []
+    for name in sorted(cells, key=lambda c: (-severity_rank(c), c)):
+        total, closed = cells[name]
+        low, high = wilson_interval(closed, total)
+        out.append({"classification": name, "records": total, "closed": closed,
+                    "share": closed / total, "low": low, "high": high})
+    return out
+
+
 def status_by_classification(records: list[dict]) -> list[dict]:
     """Per classification: recalls, how many are still Ongoing and the ongoing
     share among all records. Count missing status explicitly. Missing classifications

@@ -1,12 +1,12 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-27 to 2026-12-27 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-27 20:06 UTC.
+Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 12:04 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-16. That date describes this sample, not the completeness of the source.
 
-> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 11 days, drug 11 days, food 11 days). Recent report dates may be underrepresented.
+> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 12 days, drug 12 days, food 12 days). Recent report dates may be underrepresented.
 
 ## Retrieved records by source endpoint
 
@@ -131,9 +131,9 @@ Ongoing recall records by product type (age since initiation). Ongoing does not 
 
 | Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Devices | 156 | 156 | 66 | 293 | 19 |
-| Food | 49 | 49 | 45 | 311 | 3 |
-| Drugs | 35 | 35 | 47 | 61 | 0 |
+| Devices | 156 | 156 | 67 | 294 | 19 |
+| Food | 49 | 49 | 46 | 312 | 3 |
+| Drugs | 35 | 35 | 48 | 62 | 0 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
@@ -273,6 +273,7 @@ A week with a note is not comparable with a full week. No note does not prove a 
 | 2026-12-07 | 45 | 10 |  |
 | 2026-12-14 | 113 | 5 | runs past the openFDA update date |
 | 2026-12-21 | 0 | 0 | runs past the openFDA update date |
+| 2026-12-28 | 0 | 0 | runs past the window end; runs past the openFDA update date |
 
 ## Recall reason themes
 
@@ -329,10 +330,10 @@ Days since initiation for records marked Ongoing. Missing, invalid or future ini
 
 | Class | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Class I | 44 | 44 | 58 | 311 | 5 |
-| Class II | 191 | 191 | 58 | 293 | 17 |
-| Class III | 4 | 4 | 53 | 72 | 0 |
-| Not Yet Classified | 1 | 1 | 44 | 44 | 0 |
+| Class I | 44 | 44 | 59 | 312 | 5 |
+| Class II | 191 | 191 | 59 | 294 | 17 |
+| Class III | 4 | 4 | 54 | 73 | 0 |
+| Not Yet Classified | 1 | 1 | 45 | 45 | 0 |
 
 ## Reason themes by month
 
@@ -368,11 +369,11 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 311 |
-| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 293 |
-| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 283 |
-| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 138 |
-| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 138 |
+| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 312 |
+| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 294 |
+| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 284 |
+| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 139 |
+| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 139 |
 
 ## Ongoing Class I notices, longest open first
 
@@ -380,22 +381,22 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Firm | Product type | Records | Days since initiation | Reason (start) |
 | --- | --- | ---: | ---: | --- |
-| USA LESS Inc. | Food | 1 | 311 | Presence of undeclared drug ingredient Tadalafil. |
-| Gear Isle | Food | 1 | 283 | FDA analysis has found the product to be tainted with tadalafil. |
-| Ana Salazar Modela Tu Cuerpo | Food | 1 | 122 | Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-din |
-| COMPACT MEDICAL INC. | Devices | 2 | 92 | A hole may develop in the bellows. If this happens, tidal volume can leak from the device  |
-| Merit Medical Systems, Inc. | Devices | 1 | 81 | A quality issue may result in the radiopaque tip separating from catheter tip. |
-| NATURAL FOOD INGREDIENTS INC | Food | 1 | 78 | Organic Date Powder positive for Salmonella |
-| Medline Industries, LP | Devices | 7 | 74 | All beds and their associated pendants, accessories, replacement parts, and bed-containing |
-| Abbott Diabetes Care, Inc. | Devices | 3 | 73 | Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may ex |
-| ONCE UPON A FARM PBC | Food | 8 | 58 | Potential choking hazard due to product formulation. |
-| Datascope Corp. | Devices | 2 | 55 | Potential issue that may cause an Autofill Failure Alarm and may prevent therapy from star |
+| USA LESS Inc. | Food | 1 | 312 | Presence of undeclared drug ingredient Tadalafil. |
+| Gear Isle | Food | 1 | 284 | FDA analysis has found the product to be tainted with tadalafil. |
+| Ana Salazar Modela Tu Cuerpo | Food | 1 | 123 | Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-din |
+| COMPACT MEDICAL INC. | Devices | 2 | 93 | A hole may develop in the bellows. If this happens, tidal volume can leak from the device  |
+| Merit Medical Systems, Inc. | Devices | 1 | 82 | A quality issue may result in the radiopaque tip separating from catheter tip. |
+| NATURAL FOOD INGREDIENTS INC | Food | 1 | 79 | Organic Date Powder positive for Salmonella |
+| Medline Industries, LP | Devices | 7 | 75 | All beds and their associated pendants, accessories, replacement parts, and bed-containing |
+| Abbott Diabetes Care, Inc. | Devices | 3 | 74 | Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may ex |
+| ONCE UPON A FARM PBC | Food | 8 | 59 | Potential choking hazard due to product formulation. |
+| Datascope Corp. | Devices | 2 | 56 | Potential issue that may cause an Autofill Failure Alarm and may prevent therapy from star |
 
 _Firm names: 1 recall records in this window used a spelling that differs only in case, commas, periods or spacing from the most common one, and are grouped under that one. Different legal suffixes or subsidiaries are not merged; the archive keeps FDA's original text._
 
 ## Source data notes
 
-Scope: the 251 recall records with a report date in the rolling window 2026-11-27 to 2026-12-27, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 1 of the window records have no recall_number and are not in the archive. Of the 251: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
+Scope: the 251 recall records with a report date in the rolling window 2026-11-28 to 2026-12-28, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 1 of the window records have no recall_number and are not in the archive. Of the 251: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
 _Window total includes 1 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
@@ -434,6 +435,16 @@ Most recently noticed (up to 5):
 ## Older open records rechecked
 
 This run asked openFDA again about 577 archived records reported before the window and still marked Ongoing: 577 were returned and 0 had a new status or classification. No change can also mean openFDA has not published an update yet; the endpoint dates are at the top.
+
+## Older records no longer marked Ongoing
+
+Archived records reported before the window, by classification, using the last status seen (Completed or Terminated count as no longer Ongoing). Records are not recall events and many can close together, so the intervals are narrower than they should be. This is not a time-to-close measure, and openFDA can lag.
+
+| Classification | Records | No longer Ongoing | Share (95% interval) |
+| --- | ---: | ---: | ---: |
+| Class I | 87 | 12 | 14% (8% to 23%) |
+| Class II | 523 | 30 | 6% (4% to 8%) |
+| Class III | 39 | 30 | 77% (62% to 87%) |
 
 ## Latest report date against the one before
 

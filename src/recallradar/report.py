@@ -82,6 +82,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     product_intervals: list[dict] | None = None,
                     ongoing_intervals: list[dict] | None = None,
                     rechecked: dict | None = None,
+                    older_closure: list[dict] | None = None,
                     expected_endpoints: tuple[str, ...] = ()) -> str:
     generated_at = generated_at or dt.datetime.now(dt.timezone.utc)
     if endpoint_updated:
@@ -440,6 +441,15 @@ def render_markdown(summary: dict, spotlight: list[dict],
             line += f" {rechecked['failed']} were not checked because a request failed."
         lines += ["", "## Older open records rechecked", "", line + " No change can also mean openFDA has not "
                   "published an update yet; the endpoint dates are at the top."]
+    if older_closure:
+        lines += ["", "## Older records no longer marked Ongoing", "",
+                  "Archived records reported before the window, by classification, using the last status seen "
+                  "(Completed or Terminated count as no longer Ongoing). Records are not recall events and many can "
+                  "close together, so the intervals are narrower than they should be. This is not a time-to-close "
+                  "measure, and openFDA can lag.", "",
+                  "| Classification | Records | No longer Ongoing | Share (95% interval) |", "| --- | ---: | ---: | ---: |"]
+        lines += [f"| {r['classification']} | {r['records']} | {r['closed']} | {r['share']:.0%} "
+                  f"({r['low']:.0%} to {r['high']:.0%}) |" for r in older_closure]
     if date_change:
         d = date_change
         lines += ["", "## Latest report date against the one before", "",
