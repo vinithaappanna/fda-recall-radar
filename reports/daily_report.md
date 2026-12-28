@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 15:05 UTC.
+Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 20:06 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -445,6 +445,22 @@ Most recently noticed (up to 5):
 ## Older open records rechecked
 
 This run asked openFDA again about 577 archived records reported before the window and still marked Ongoing: 577 were returned and 0 had a new status or classification. No change can also mean openFDA has not published an update yet; the endpoint dates are at the top.
+
+## Ongoing share by reason theme
+
+All archived records, grouped by a keyword theme of the recall reason, using the last status seen. The largest-firm column shows how much of a theme comes from one firm name; where it is high, the share mostly reflects that firm. openFDA status updates can lag, so a share near 100% does not show that none have closed. Newer records have had less time to close, records are not recall events, and the intervals are narrower than they should be.
+
+| Reason theme | Records | Ongoing | Share (95% interval) | Largest firm's share of records |
+| --- | ---: | ---: | ---: | ---: |
+| Device defect / performance | 165 | 165 | 100% (98% to 100%) | 25% |
+| Manufacturing practice (CGMP) | 113 | 113 | 100% (97% to 100%) | 37% |
+| Sterility | 74 | 74 | 100% (95% to 100%) | 19% |
+| Software / cybersecurity | 57 | 57 | 100% (94% to 100%) | 18% |
+| Potency / dissolution / stability | 26 | 26 | 100% (87% to 100%) | 15% |
+| Regulatory clearance | 19 | 19 | 100% (83% to 100%) | 68% |
+| Other | 175 | 174 | 99% (97% to 100%) | 10% |
+| Contamination / particulate | 115 | 106 | 92% (86% to 96%) | 10% |
+| Labeling / undeclared allergen | 155 | 82 | 53% (45% to 61%) | 39% |
 
 ## Older records no longer marked Ongoing
 

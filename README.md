@@ -60,4 +60,6 @@ learning and portfolio purposes.
 
 **Status refresh.** FDA changes a recall's status (for example Ongoing to Completed) after it is first reported. Each daily update now refreshes `status` and `classification` on archived recalls that appear again in the 30-day fetch window and logs every change in `data/field_changes.csv` (date seen, recall number, field, old, new). Older archived recalls still marked Ongoing are also asked for again by recall number on each run. openFDA itself can lag, and a record it does not return keeps its last seen values, so the archive-wide views describe the last known status, not necessarily FDA's current one. The daily report's own open-recall tables cover the window only.
 
+The report shows the ongoing share for each recall reason theme, with the share held by the theme's largest firm.
+
 The daily report also groups records seen closing by firm name, so one firm closing a batch of related records is not read as many separate closures.

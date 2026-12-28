@@ -949,6 +949,27 @@ def ongoing_share_with_interval(records: list[dict], min_recalls: int = 10) -> l
     return sorted(out, key=lambda r: (-r["share"], -r["recalls"], r["product_type"]))
 
 
+def ongoing_share_by_theme(records: list[dict], min_recalls: int = 10) -> list[dict]:
+    """Ongoing share per keyword reason theme with a 95% Wilson interval, plus
+    the share of the theme's records held by its largest single firm name, so a
+    theme driven by one firm's batch is visible. Themes under min_recalls are
+    skipped. Records are not recall events. Sorted by ongoing share, then size."""
+    groups: dict[str, list[dict]] = {}
+    for rec in records:
+        groups.setdefault(reason_theme(rec.get("reason_for_recall") or ""), []).append(rec)
+    out = []
+    for theme, recs in groups.items():
+        n = len(recs)
+        if n < min_recalls:
+            continue
+        k = sum((r.get("status") or "").strip().casefold() == "ongoing" for r in recs)
+        firms = Counter(firm_key(r.get("recalling_firm") or "") or "unknown" for r in recs)
+        lo, hi = wilson_interval(k, n)
+        out.append({"theme": theme, "records": n, "ongoing": k, "share": round(k / n, 4), "low": lo, "high": hi,
+                    "largest_firm_share": round(max(firms.values()) / n, 4)})
+    return sorted(out, key=lambda r: (-r["share"], -r["records"], r["theme"]))
+
+
 def report_weekday_counts(records: list[dict]) -> list[dict]:
     """Recalls per weekday of report_date (Monday first, all seven days listed,
     unparseable dates skipped). records in this limited sample appear to arrive in batches (not confirmed as openFDA practice), so a concentration

@@ -83,7 +83,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     ongoing_intervals: list[dict] | None = None,
                     rechecked: dict | None = None,
                     older_closure: list[dict] | None = None,
-                    expected_endpoints: tuple[str, ...] = ()) -> str:
+                    expected_endpoints: tuple[str, ...] = (),
+                    theme_ongoing: list[dict] | None = None) -> str:
     generated_at = generated_at or dt.datetime.now(dt.timezone.utc)
     if endpoint_updated:
         parts = ", ".join(f"{ep} {d}" for ep, d in sorted(endpoint_updated.items()))
@@ -448,6 +449,17 @@ def render_markdown(summary: dict, spotlight: list[dict],
             line += f" {rechecked['failed']} were not checked because a request failed."
         lines += ["", "## Older open records rechecked", "", line + " No change can also mean openFDA has not "
                   "published an update yet; the endpoint dates are at the top."]
+    if theme_ongoing:
+        lines += ["", "## Ongoing share by reason theme", "",
+                  "All archived records, grouped by a keyword theme of the recall reason, using the last status seen. "
+                  "The largest-firm column shows how much of a theme comes from one firm name; where it is high, the "
+                  "share mostly reflects that firm. openFDA status updates can lag, so a share near 100% does not show that none have "
+                  "closed. Newer records have had less time to close, records are not recall "
+                  "events, and the intervals are narrower than they should be.", "",
+                  "| Reason theme | Records | Ongoing | Share (95% interval) | Largest firm's share of records |",
+                  "| --- | ---: | ---: | ---: | ---: |"]
+        lines += [f"| {r['theme']} | {r['records']} | {r['ongoing']} | {r['share']:.0%} ({r['low']:.0%} to "
+                  f"{r['high']:.0%}) | {r['largest_firm_share']:.0%} |" for r in theme_ongoing]
     if older_closure:
         lines += ["", "## Older records no longer marked Ongoing", "",
                   "Archived records reported before the window, by classification, using the last status seen "

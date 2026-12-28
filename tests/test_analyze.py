@@ -1046,3 +1046,15 @@ def test_older_closure_by_class_counts_only_records_before_the_window():
     md = report.render_markdown(analyze.summarize([]), [], dt.date(2026, 11, 28), dt.date(2026, 12, 28),
                                 older_closure=out)
     assert "| Class II | 2 | 1 | 50% (" in md and "not a time-to-close" in md
+
+
+def test_ongoing_share_by_theme_reports_largest_firm_share_and_skips_small_themes():
+    def rec(firm, status, reason="Listeria monocytogenes contamination"):
+        return {"recalling_firm": firm, "status": status, "reason_for_recall": reason}
+
+    records = [rec("Acme", "Terminated")] * 8 + [rec("Beta", "Ongoing"), rec("Gamma", "ongoing")]
+    records += [rec("Delta", "Ongoing", "Undeclared milk")] * 2
+    (row,) = analyze.ongoing_share_by_theme(records)
+    assert (row["records"], row["ongoing"], row["share"], row["largest_firm_share"]) == (10, 2, 0.2, 0.8)
+    assert row["low"] < 0.2 < row["high"]
+    assert analyze.ongoing_share_by_theme([]) == []

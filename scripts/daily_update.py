@@ -210,6 +210,7 @@ def main() -> None:
                                events=analyze.multi_record_events(records),
                                archive_months=analyze.archive_by_report_month(list(history.values())),
                                ongoing_intervals=analyze.ongoing_share_with_interval(records),
+                               theme_ongoing=analyze.ongoing_share_by_theme(list(history.values())),
                                product_intervals=analyze.product_class_i_intervals(records),
                                class_i_conc=analyze.class_i_firm_concentration(records),
                                init_vs_rep=analyze.initiated_vs_reported_by_month(records),
