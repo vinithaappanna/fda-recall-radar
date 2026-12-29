@@ -334,14 +334,14 @@ def unusual_weeks(records: list[dict], min_weeks: int = 6) -> dict:
 
 
 REASON_THEMES = [
-    ("Contamination / particulate", ("particulate", "contaminat", "foreign", "glass", "metal", "mold", "microbial", "bacteria", "listeria", "salmonella", "e. coli")),
+    ("Contamination / particulate", ("particulate", "contaminat", "foreign", "glass", "metal", "mold", "microbial", "bacteria", "listeria", "salmonella", "e. coli", "growth of pathogens", "clostridium", "thallium", "level of lead", "levels of lead")),
     ("Sterility", ("steril", "endotoxin", "lack of assurance")),
     ("Manufacturing practice (CGMP)", ("cgmp", "good manufacturing", "manufacturing practice", "processing control", "process control", "not processed")),
     ("Labeling / undeclared allergen", ("label", "undeclared", "allergen", "misbrand", "packag")),
     ("Potency / dissolution / stability", ("potency", "dissolution", "stability", "out of specification", "oos", "subpotent", "superpotent", "impurit")),
     ("Software / cybersecurity", ("software", "cybersecurity", "vulnerab", "firmware", "ssd", "calibration")),
     ("Regulatory clearance", ("510(k)", "clearance", "unapproved", "not approved", "without an approved", "cleared or approved")),
-    ("Device defect / performance", ("defective", "defect", "disconnect", "separation", "nonconform", "do not conform", "difficult", "unexpectedly", "performance", "adhesi", "mechanism", "fail", "kits contain", "swell", "valve", "wrong")),
+    ("Device defect / performance", ("defective", "defect", "disconnect", "separation", "nonconform", "do not conform", "difficult", "unexpectedly", "performance", "adhesi", "mechanism", "fail", "kits contain", "swell", "valve", "wrong", "may leak", "fracture", "may break", "detach")),
 ]
 
 

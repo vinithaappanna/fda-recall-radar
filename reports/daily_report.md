@@ -1,12 +1,12 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-28 to 2026-12-28 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-28 20:06 UTC.
+Window: 2026-11-29 to 2026-12-29 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-29 12:03 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-16. That date describes this sample, not the completeness of the source.
 
-> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 12 days, drug 12 days, food 12 days). Recent report dates may be underrepresented.
+> **Stale upstream data:** openFDA metadata dates are over 7 days old (device 13 days, drug 13 days, food 13 days). Recent report dates may be underrepresented.
 
 ## Retrieved records by source endpoint
 
@@ -131,19 +131,19 @@ Ongoing recall records by product type (age since initiation). Ongoing does not 
 
 | Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Devices | 156 | 156 | 67 | 294 | 19 |
-| Food | 49 | 49 | 46 | 312 | 3 |
-| Drugs | 35 | 35 | 48 | 62 | 0 |
+| Devices | 156 | 156 | 68 | 295 | 19 |
+| Food | 49 | 49 | 47 | 313 | 3 |
+| Drugs | 35 | 35 | 49 | 63 | 0 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
 
 | Theme | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| Device defect / performance | 27 | 11 | 40.7% | 24.5% to 59.3% |
+| Device defect / performance | 29 | 11 | 37.9% | 22.7% to 56.0% |
 | Labeling / undeclared allergen | 36 | 10 | 27.8% | 15.8% to 44.0% |
-| Other | 53 | 12 | 22.6% | 13.5% to 35.5% |
+| Other | 49 | 12 | 24.5% | 14.6% to 38.1% |
 | Software / cybersecurity | 16 | 3 | 18.8% | 6.6% to 43.0% |
-| Contamination / particulate | 48 | 8 | 16.7% | 8.7% to 29.6% |
+| Contamination / particulate | 50 | 8 | 16.0% | 8.3% to 28.5% |
 | Sterility | 37 | 0 | 0.0% | 0.0% to 9.4% |
 | Manufacturing practice (CGMP) | 25 | 0 | 0.0% | 0.0% to 13.3% |
 
@@ -213,12 +213,12 @@ Reporting lag by reason theme (days, slowest median first; themes come from a ke
 | Theme | Recalls with lag | Median lag | p90 |
 | --- | ---: | ---: | ---: |
 | Labeling / undeclared allergen | 36 | 49 | 75 |
-| Device defect / performance | 27 | 49 | 120 |
-| Other | 53 | 43 | 69 |
+| Device defect / performance | 29 | 47 | 120 |
+| Other | 49 | 43 | 74 |
 | Software / cybersecurity | 16 | 41.5 | 77 |
 | Sterility | 37 | 41 | 56 |
 | Manufacturing practice (CGMP) | 25 | 36 | 36 |
-| Contamination / particulate | 48 | 29 | 54 |
+| Contamination / particulate | 50 | 28.5 | 54 |
 
 Recalls reported more than 60 days after initiation, by class (the cut-off is illustrative, not an FDA standard; long lags can also reflect date errors):
 
@@ -283,25 +283,25 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 
 | Theme | Recall records | Class I |
 | --- | ---: | ---: |
-| Other | 53 | 12 |
-| Contamination / particulate | 48 | 8 |
+| Contamination / particulate | 50 | 8 |
+| Other | 49 | 12 |
 | Sterility | 37 | 0 |
 | Labeling / undeclared allergen | 36 | 10 |
-| Device defect / performance | 27 | 11 |
+| Device defect / performance | 29 | 11 |
 | Manufacturing practice (CGMP) | 25 | 0 |
 | Software / cybersecurity | 16 | 3 |
 | Regulatory clearance | 5 | 1 |
 | Potency / dissolution / stability | 4 | 0 |
 
-No keyword matched 53 of 251 records (21%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
+No keyword matched 49 of 251 records (20%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
 
 ## Top reason theme by product area
 
 | Product area | Recall records | Top theme | Share of area |
 | --- | ---: | --- | ---: |
-| Devices | 156 | Other | 23% |
+| Devices | 156 | Sterility | 22% |
 | Drugs | 35 | Manufacturing practice (CGMP) | 71% |
-| Food | 60 | Contamination / particulate | 40% |
+| Food | 60 | Contamination / particulate | 43% |
 
 ## Top recalling firms by product area
 
@@ -330,18 +330,18 @@ Days since initiation for records marked Ongoing. Missing, invalid or future ini
 
 | Class | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Class I | 44 | 44 | 59 | 312 | 5 |
-| Class II | 191 | 191 | 59 | 294 | 17 |
-| Class III | 4 | 4 | 54 | 73 | 0 |
-| Not Yet Classified | 1 | 1 | 45 | 45 | 0 |
+| Class I | 44 | 44 | 60 | 313 | 5 |
+| Class II | 191 | 191 | 60 | 295 | 17 |
+| Class III | 4 | 4 | 55 | 74 | 0 |
+| Not Yet Classified | 1 | 1 | 46 | 46 | 0 |
 
 ## Reason themes by month
 
 Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report month.
 
-| Month | Other | Contamination / particulate | Sterility | Labeling / undeclared allergen | Other themes |
+| Month | Contamination / particulate | Other | Sterility | Labeling / undeclared allergen | Other themes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-12 | 53 | 48 | 37 | 36 | 77 |
+| 2026-12 | 50 | 49 | 37 | 36 | 79 |
 
 ## Class I share by month
 
@@ -369,11 +369,11 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Recall number | Firm | Class | Initiated | Age (days) |
 | --- | --- | --- | --- | ---: |
-| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 312 |
-| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 294 |
-| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 284 |
-| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 139 |
-| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 139 |
+| H-0276-2027 | USA LESS Inc. | Class I | 2026-02-19 | 313 |
+| Z-0547-2027 | LUMIBIRD INC | Class II | 2026-03-09 | 295 |
+| H-0226-2027 | Gear Isle | Class I | 2026-03-19 | 285 |
+| Z-0563-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 140 |
+| Z-0564-2027 | Agilent Technologies Singapore (International) Pte Ltd | Class II | 2026-08-11 | 140 |
 
 ## Ongoing Class I notices, longest open first
 
@@ -381,22 +381,22 @@ Longest-open records marked Ongoing, by days since initiation.
 
 | Firm | Product type | Records | Days since initiation | Reason (start) |
 | --- | --- | ---: | ---: | --- |
-| USA LESS Inc. | Food | 1 | 312 | Presence of undeclared drug ingredient Tadalafil. |
-| Gear Isle | Food | 1 | 284 | FDA analysis has found the product to be tainted with tadalafil. |
-| Ana Salazar Modela Tu Cuerpo | Food | 1 | 123 | Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-din |
-| COMPACT MEDICAL INC. | Devices | 2 | 93 | A hole may develop in the bellows. If this happens, tidal volume can leak from the device  |
-| Merit Medical Systems, Inc. | Devices | 1 | 82 | A quality issue may result in the radiopaque tip separating from catheter tip. |
-| NATURAL FOOD INGREDIENTS INC | Food | 1 | 79 | Organic Date Powder positive for Salmonella |
-| Medline Industries, LP | Devices | 7 | 75 | All beds and their associated pendants, accessories, replacement parts, and bed-containing |
-| Abbott Diabetes Care, Inc. | Devices | 3 | 74 | Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may ex |
-| ONCE UPON A FARM PBC | Food | 8 | 59 | Potential choking hazard due to product formulation. |
-| Datascope Corp. | Devices | 2 | 56 | Potential issue that may cause an Autofill Failure Alarm and may prevent therapy from star |
+| USA LESS Inc. | Food | 1 | 313 | Presence of undeclared drug ingredient Tadalafil. |
+| Gear Isle | Food | 1 | 285 | FDA analysis has found the product to be tainted with tadalafil. |
+| Ana Salazar Modela Tu Cuerpo | Food | 1 | 124 | Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-din |
+| COMPACT MEDICAL INC. | Devices | 2 | 94 | A hole may develop in the bellows. If this happens, tidal volume can leak from the device  |
+| Merit Medical Systems, Inc. | Devices | 1 | 83 | A quality issue may result in the radiopaque tip separating from catheter tip. |
+| NATURAL FOOD INGREDIENTS INC | Food | 1 | 80 | Organic Date Powder positive for Salmonella |
+| Medline Industries, LP | Devices | 7 | 76 | All beds and their associated pendants, accessories, replacement parts, and bed-containing |
+| Abbott Diabetes Care, Inc. | Devices | 3 | 75 | Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may ex |
+| ONCE UPON A FARM PBC | Food | 8 | 60 | Potential choking hazard due to product formulation. |
+| Datascope Corp. | Devices | 2 | 57 | Potential issue that may cause an Autofill Failure Alarm and may prevent therapy from star |
 
 _Firm names: 1 recall records in this window used a spelling that differs only in case, commas, periods or spacing from the most common one, and are grouped under that one. Different legal suffixes or subsidiaries are not merged; the archive keeps FDA's original text._
 
 ## Source data notes
 
-Scope: the 251 recall records with a report date in the rolling window 2026-11-28 to 2026-12-28, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 1 of the window records have no recall_number and are not in the archive. Of the 251: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
+Scope: the 251 recall records with a report date in the rolling window 2026-11-29 to 2026-12-29, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 1 of the window records have no recall_number and are not in the archive. Of the 251: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
 _Window total includes 1 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
@@ -452,14 +452,14 @@ All archived records, grouped by a keyword theme of the recall reason, using the
 
 | Reason theme | Records | Ongoing | Share (95% interval) | Largest firm's share of records |
 | --- | ---: | ---: | ---: | ---: |
-| Device defect / performance | 165 | 165 | 100% (98% to 100%) | 25% |
+| Device defect / performance | 191 | 191 | 100% (98% to 100%) | 21% |
 | Manufacturing practice (CGMP) | 113 | 113 | 100% (97% to 100%) | 37% |
 | Sterility | 74 | 74 | 100% (95% to 100%) | 19% |
 | Software / cybersecurity | 57 | 57 | 100% (94% to 100%) | 18% |
 | Potency / dissolution / stability | 26 | 26 | 100% (87% to 100%) | 15% |
 | Regulatory clearance | 19 | 19 | 100% (83% to 100%) | 68% |
-| Other | 175 | 174 | 99% (97% to 100%) | 10% |
-| Contamination / particulate | 115 | 106 | 92% (86% to 96%) | 10% |
+| Other | 141 | 140 | 99% (96% to 100%) | 7% |
+| Contamination / particulate | 123 | 114 | 93% (87% to 96%) | 10% |
 | Labeling / undeclared allergen | 155 | 82 | 53% (45% to 61%) | 39% |
 
 ## Older records no longer marked Ongoing

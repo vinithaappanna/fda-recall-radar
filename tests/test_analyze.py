@@ -1058,3 +1058,14 @@ def test_ongoing_share_by_theme_reports_largest_firm_share_and_skips_small_theme
     assert (row["records"], row["ongoing"], row["share"], row["largest_firm_share"]) == (10, 2, 0.2, 0.8)
     assert row["low"] < 0.2 < row["high"]
     assert analyze.ongoing_share_by_theme([]) == []
+
+
+def test_reason_theme_matches_leaks_breakage_and_named_contaminants():
+    for reason, theme in [("Affected tubing sets may leak.", "Device defect / performance"),
+                          ("Driver bit may fracture during use", "Device defect / performance"),
+                          ("Radiopaque material may detach from the marker", "Device defect / performance"),
+                          ("Products may contain elevated levels of thallium", "Contamination / particulate"),
+                          ("elevated level of lead in canned peaches", "Contamination / particulate"),
+                          ("temperatures that may allow growth of pathogens", "Contamination / particulate")]:
+        assert analyze.reason_theme(reason) == theme, reason
+    assert analyze.reason_theme("Potential choking hazard due to product formulation.") == "Other"
