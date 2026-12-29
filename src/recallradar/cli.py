@@ -17,6 +17,7 @@
   python scripts/query.py reasonsearch listeria   # keyword search over recall reasons (records, not events)
   python scripts/query.py classiqueue [--csv] [--n N]   # ongoing Class I groups from the archive, longest open first (statuses can be out of date)
   python scripts/query.py changes                  # status/classification changes FDA made after first report (data/field_changes.csv)
+  python scripts/query.py themekeywords             # which keyword put each record in its reason theme, with an example
   python scripts/query.py thememonth                # recall records per keyword reason theme per report month
   python scripts/query.py firmmonth                 # distinct firms and records per firm per report month
   python scripts/query.py statusmonth               # status mix and ongoing share per report month
@@ -47,7 +48,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, unusual_weeks
+from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, theme_keyword_audit, unusual_weeks
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -704,6 +705,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("statusmonth")
     sub.add_parser("firmmonth")
     sub.add_parser("thememonth")
+    sub.add_parser("themekeywords")
     sub.add_parser("typeclass")
     ss = sub.add_parser("slowshare"); ss.add_argument("--days", type=_positive_int, default=60)
     oi = sub.add_parser("ongoingintervals"); oi.add_argument("--min", type=_positive_int, default=10)
@@ -828,6 +830,11 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
                           "note": "lag is days from the recorded initiation date to the report date, both record fields; themes are a keyword "
                                   "heuristic, not an FDA taxonomy; records in a limited sample, not events, and one event can produce many "
                                   "records, so a theme with a long median may be a few events. Records with a negative or missing lag are left out",
+                          "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "themekeywords":
+        print(json.dumps({"matches": theme_keyword_audit(rows),
+                          "note": "the first matching keyword per record; themes are a heuristic, not an FDA taxonomy",
                           "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "thememonth":

@@ -520,7 +520,7 @@ def test_theme_by_month_groups_orders_and_skips_undated(tmp_path, capsys):
 
 
 NO_ARG_COMMANDS = ["topfirms", "unusualweeks", "coverage", "changes", "initlag", "classmonth", "typemonth", "statusmonth",
-                   "firmmonth", "thememonth", "typeclass", "classifirms", "firmstatus", "idcheck", "firmvariants",
+                   "firmmonth", "thememonth", "themekeywords", "typeclass", "classifirms", "firmstatus", "idcheck", "firmvariants",
                    "batches", "themefocus", "newfirms", "classi"]
 
 

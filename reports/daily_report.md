@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-29 to 2026-12-29 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-29 12:03 UTC.
+Window: 2026-11-29 to 2026-12-29 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-29 15:05 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -141,7 +141,7 @@ Class I share by reason theme with 95% Wilson intervals (themes under 10 recall 
 | --- | ---: | ---: | ---: | --- |
 | Device defect / performance | 29 | 11 | 37.9% | 22.7% to 56.0% |
 | Labeling / undeclared allergen | 36 | 10 | 27.8% | 15.8% to 44.0% |
-| Other | 49 | 12 | 24.5% | 14.6% to 38.1% |
+| Other | 50 | 12 | 24.0% | 14.3% to 37.4% |
 | Software / cybersecurity | 16 | 3 | 18.8% | 6.6% to 43.0% |
 | Contamination / particulate | 50 | 8 | 16.0% | 8.3% to 28.5% |
 | Sterility | 37 | 0 | 0.0% | 0.0% to 9.4% |
@@ -214,7 +214,7 @@ Reporting lag by reason theme (days, slowest median first; themes come from a ke
 | --- | ---: | ---: | ---: |
 | Labeling / undeclared allergen | 36 | 49 | 75 |
 | Device defect / performance | 29 | 47 | 120 |
-| Other | 49 | 43 | 74 |
+| Other | 50 | 43.5 | 74 |
 | Software / cybersecurity | 16 | 41.5 | 77 |
 | Sterility | 37 | 41 | 56 |
 | Manufacturing practice (CGMP) | 25 | 36 | 36 |
@@ -284,22 +284,22 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 | Theme | Recall records | Class I |
 | --- | ---: | ---: |
 | Contamination / particulate | 50 | 8 |
-| Other | 49 | 12 |
+| Other | 50 | 12 |
 | Sterility | 37 | 0 |
 | Labeling / undeclared allergen | 36 | 10 |
 | Device defect / performance | 29 | 11 |
 | Manufacturing practice (CGMP) | 25 | 0 |
 | Software / cybersecurity | 16 | 3 |
 | Regulatory clearance | 5 | 1 |
-| Potency / dissolution / stability | 4 | 0 |
+| Potency / dissolution / stability | 3 | 0 |
 
-No keyword matched 49 of 251 records (20%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
+No keyword matched 50 of 251 records (20%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
 
 ## Top reason theme by product area
 
 | Product area | Recall records | Top theme | Share of area |
 | --- | ---: | --- | ---: |
-| Devices | 156 | Sterility | 22% |
+| Devices | 156 | Other | 22% |
 | Drugs | 35 | Manufacturing practice (CGMP) | 71% |
 | Food | 60 | Contamination / particulate | 43% |
 
@@ -341,7 +341,7 @@ Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report mo
 
 | Month | Contamination / particulate | Other | Sterility | Labeling / undeclared allergen | Other themes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-12 | 50 | 49 | 37 | 36 | 79 |
+| 2026-12 | 50 | 50 | 37 | 36 | 78 |
 
 ## Class I share by month
 
@@ -452,13 +452,13 @@ All archived records, grouped by a keyword theme of the recall reason, using the
 
 | Reason theme | Records | Ongoing | Share (95% interval) | Largest firm's share of records |
 | --- | ---: | ---: | ---: | ---: |
-| Device defect / performance | 191 | 191 | 100% (98% to 100%) | 21% |
+| Device defect / performance | 192 | 192 | 100% (98% to 100%) | 21% |
 | Manufacturing practice (CGMP) | 113 | 113 | 100% (97% to 100%) | 37% |
 | Sterility | 74 | 74 | 100% (95% to 100%) | 19% |
 | Software / cybersecurity | 57 | 57 | 100% (94% to 100%) | 18% |
-| Potency / dissolution / stability | 26 | 26 | 100% (87% to 100%) | 15% |
+| Potency / dissolution / stability | 24 | 24 | 100% (86% to 100%) | 17% |
 | Regulatory clearance | 19 | 19 | 100% (83% to 100%) | 68% |
-| Other | 141 | 140 | 99% (96% to 100%) | 7% |
+| Other | 142 | 141 | 99% (96% to 100%) | 7% |
 | Contamination / particulate | 123 | 114 | 93% (87% to 96%) | 10% |
 | Labeling / undeclared allergen | 155 | 82 | 53% (45% to 61%) | 39% |
 

@@ -1069,3 +1069,19 @@ def test_reason_theme_matches_leaks_breakage_and_named_contaminants():
                           ("temperatures that may allow growth of pathogens", "Contamination / particulate")]:
         assert analyze.reason_theme(reason) == theme, reason
     assert analyze.reason_theme("Potential choking hazard due to product formulation.") == "Other"
+
+
+def test_theme_keyword_audit_names_the_first_matching_keyword():
+    rows = [{"reason_for_recall": r} for r in
+            ("Listeria contamination", "Listeria found", "Tubing may leak", "Choking hazard")]
+    out = analyze.theme_keyword_audit(rows)
+    assert [(r["theme"], r["keyword"], r["records"]) for r in out] == [
+        ("Contamination / particulate", "contaminat", 1), ("Contamination / particulate", "listeria", 1),
+        ("Device defect / performance", "may leak", 1), ("Other", "", 1)]
+    assert sum(r["records"] for r in out) == len(rows)
+
+
+def test_short_acronym_keywords_do_not_match_inside_other_words():
+    assert analyze.reason_theme("Loose parts may fall out; device may fracture") == "Device defect / performance"
+    assert analyze.reason_theme("OOS result for assay") == "Potency / dissolution / stability"
+    assert analyze.reason_theme("Unspecified SSDs may have been installed") == "Software / cybersecurity"

@@ -345,15 +345,44 @@ REASON_THEMES = [
 ]
 
 
+# Short acronyms that also sit inside ordinary words ("loose" contains "oos").
+_WHOLE_WORD = {"oos": re.compile(r"\boos\b"), "ssd": re.compile(r"\bssds?\b")}
+
+
+def _has_keyword(word: str, text: str) -> bool:
+    pattern = _WHOLE_WORD.get(word)
+    return bool(pattern.search(text)) if pattern else word in text
+
+
 def reason_theme(reason: str) -> str:
     """Keyword heuristic mapping free-text recall reasons to a coarse theme.
     First matching theme wins; unmatched reasons are 'Other'. Illustrative
     grouping for triage, not an FDA taxonomy."""
     text = (reason or "").lower()
     for name, words in REASON_THEMES:
-        if any(w in text for w in words):
+        if any(_has_keyword(w, text) for w in words):
             return name
     return "Other"
+
+
+def theme_keyword_audit(records: list[dict]) -> list[dict]:
+    """For each theme, which keyword made each record match (the first one in
+    that theme's list, the same order reason_theme uses), with one example
+    reason per keyword. A way to review the heuristic and spot wrong matches.
+    Unmatched records are counted under 'Other' with no keyword. Sorted by
+    theme order, then records."""
+    found: dict[tuple, list] = {}
+    for rec in records:
+        reason = rec.get("reason_for_recall") or ""
+        theme = reason_theme(reason)
+        words = dict(REASON_THEMES).get(theme, ())
+        word = next((w for w in words if _has_keyword(w, reason.lower())), "")
+        cell = found.setdefault((theme, word), [0, reason])
+        cell[0] += 1
+    order = {name: i for i, (name, _w) in enumerate(REASON_THEMES)}
+    return [{"theme": t, "keyword": w, "records": n, "example": example[:160]}
+            for (t, w), (n, example) in sorted(found.items(),
+                                               key=lambda kv: (order.get(kv[0][0], len(order)), -kv[1][0], kv[0][1]))]
 
 
 def reason_theme_counts(records: list[dict]) -> list[dict]:
