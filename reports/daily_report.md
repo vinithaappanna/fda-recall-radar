@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-29 to 2026-12-29 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-29 15:05 UTC.
+Window: 2026-11-29 to 2026-12-29 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-29 20:06 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -474,19 +474,19 @@ Archived records reported before the window, by classification, using the last s
 
 ## Latest report date against the one before
 
-Recall records dated 2026-12-16 and 2026-12-09. One week can differ a lot from the next, and records are not recall events, so this is not a trend.
+Recall records dated 2026-12-16 and 2026-12-09. One week can differ a lot from the next, and records are not recall events, so this is not a trend. The last column shows how many of the latest date's records come from a single firm name, since one firm's batch can make most of a change.
 
-| Product type | Classification | 2026-12-09 | 2026-12-16 | Change |
-| --- | --- | ---: | ---: | ---: |
-| Devices | Class I | 5 | 0 | -5 |
-| Devices | Class II | 24 | 52 | +28 |
-| Drugs | Class I | 1 | 0 | -1 |
-| Drugs | Class II | 1 | 29 | +28 |
-| Drugs | Class III | 1 | 0 | -1 |
-| Drugs | Not Yet Classified | 1 | 0 | -1 |
-| Food | Class I | 4 | 5 | +1 |
-| Food | Class II | 7 | 22 | +15 |
-| Food | Class III | 1 | 5 | +4 |
+| Product type | Classification | 2026-12-09 | 2026-12-16 | Change | Most from one firm on 2026-12-16 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Devices | Class I | 5 | 0 | -5 | 0 |
+| Devices | Class II | 24 | 52 | +28 | 14 |
+| Drugs | Class I | 1 | 0 | -1 | 0 |
+| Drugs | Class II | 1 | 29 | +28 | 22 |
+| Drugs | Class III | 1 | 0 | -1 | 0 |
+| Drugs | Not Yet Classified | 1 | 0 | -1 | 0 |
+| Food | Class I | 4 | 5 | +1 | 4 |
+| Food | Class II | 7 | 22 | +15 | 12 |
+| Food | Class III | 1 | 5 | +4 | 4 |
 
 ## Distribution wording
 

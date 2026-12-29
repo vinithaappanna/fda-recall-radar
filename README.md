@@ -62,4 +62,6 @@ learning and portfolio purposes.
 
 The report shows the ongoing share for each recall reason theme, with the share held by the theme's largest firm.
 
+The latest-date comparison also shows how many records in each row come from a single firm.
+
 The daily report also groups records seen closing by firm name, so one firm closing a batch of related records is not read as many separate closures.

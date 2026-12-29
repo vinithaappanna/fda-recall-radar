@@ -1006,8 +1006,10 @@ def test_latest_date_change_compares_the_two_newest_report_dates():
     out = latest_date_change([rec("20261202"), rec("20261209"), rec("20261216"), rec("20261216"),
                               rec("20261216", "Class II", "Drugs"), rec("bad")])
     assert (out["previous"].isoformat(), out["latest"].isoformat()) == ("2026-12-09", "2026-12-16")
-    assert out["rows"] == [{"product_type": "Drugs", "classification": "Class II", "latest": 1, "previous": 0},
-                           {"product_type": "Food", "classification": "Class I", "latest": 2, "previous": 1}]
+    assert out["rows"] == [{"product_type": "Drugs", "classification": "Class II", "latest": 1, "previous": 0,
+                            "largest_firm_latest": 0},                       # no firm names in these rows
+                           {"product_type": "Food", "classification": "Class I", "latest": 2, "previous": 1,
+                            "largest_firm_latest": 0}]
     assert latest_date_change([rec("20261216")]) == {}
 
 
@@ -1085,3 +1087,12 @@ def test_short_acronym_keywords_do_not_match_inside_other_words():
     assert analyze.reason_theme("Loose parts may fall out; device may fracture") == "Device defect / performance"
     assert analyze.reason_theme("OOS result for assay") == "Potency / dissolution / stability"
     assert analyze.reason_theme("Unspecified SSDs may have been installed") == "Software / cybersecurity"
+
+
+def test_latest_date_change_counts_the_largest_single_firm_on_the_latest_date():
+    def rec(day, firm):
+        return {"report_date": day, "product_type": "Drugs", "classification": "Class II", "recalling_firm": firm}
+
+    records = [rec("20261202", "Acme")] * 5 + [rec("20261209", "Acme Inc")] * 3 + [rec("20261209", "Beta")]
+    (row,) = analyze.latest_date_change(records)["rows"]
+    assert (row["previous"], row["latest"], row["largest_firm_latest"]) == (5, 4, 3)

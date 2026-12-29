@@ -620,6 +620,7 @@ def latest_date_change(records: list[dict]) -> dict:
     date in the sample against the report date before it. Returns {} with
     fewer than two valid report dates. Counts are records, not recall events."""
     by_date: dict[dt.date, Counter] = {}
+    firms: dict[tuple, Counter] = {}
     for rec in records:
         try:
             day = parse_report_date(rec.get("report_date") or "")
@@ -627,13 +628,18 @@ def latest_date_change(records: list[dict]) -> dict:
             continue
         key = (rec.get("product_type") or "Unknown", rec.get("classification") or "Unknown")
         by_date.setdefault(day, Counter())[key] += 1
+        name = firm_key(rec.get("recalling_firm") or "")
+        if name:                                  # blank firm names are not one firm
+            firms.setdefault((day, key), Counter())[name] += 1
     if len(by_date) < 2:
         return {}
     previous, latest = sorted(by_date)[-2:]
     keys = sorted(set(by_date[latest]) | set(by_date[previous]))
     return {"latest": latest, "previous": previous,
             "rows": [{"product_type": p, "classification": c, "latest": by_date[latest][p, c],
-                      "previous": by_date[previous][p, c]} for p, c in keys]}
+                      "previous": by_date[previous][p, c],
+                      "largest_firm_latest": max(firms.get((latest, (p, c)), Counter()).values(), default=0)}
+                     for p, c in keys]}
 
 
 def lag_by_product_type(records: list[dict]) -> dict[str, dict]:

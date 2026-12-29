@@ -473,12 +473,13 @@ def render_markdown(summary: dict, spotlight: list[dict],
         d = date_change
         lines += ["", "## Latest report date against the one before", "",
                   f"Recall records dated {d['latest']} and {d['previous']}. One week can differ a lot from the next, "
-                  "and records are not recall events, so this is not a trend.", "",
-                  f"| Product type | Classification | {d['previous']} | {d['latest']} | Change |",
-                  "| --- | --- | ---: | ---: | ---: |"]
+                  "and records are not recall events, so this is not a trend. The last column shows how many of the latest "
+                  "date's records come from a single firm name, since one firm's batch can make most of a change.", "",
+                  f"| Product type | Classification | {d['previous']} | {d['latest']} | Change | Most from one firm on {d['latest']} |",
+                  "| --- | --- | ---: | ---: | ---: | ---: |"]
         for r in d["rows"]:
             lines.append(f"| {r['product_type']} | {r['classification']} | {r['previous']} | {r['latest']} | "
-                         f"{r['latest'] - r['previous']:+} |")
+                         f"{r['latest'] - r['previous']:+} | {r.get('largest_firm_latest', 0)} |")
     if distribution:
         lines += ["", "## Distribution wording", "",
                   "Whether each record's distribution text says \"nationwide\". A text match only: other wording can "
