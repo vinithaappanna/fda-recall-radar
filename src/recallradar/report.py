@@ -84,7 +84,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     rechecked: dict | None = None,
                     older_closure: list[dict] | None = None,
                     expected_endpoints: tuple[str, ...] = (),
-                    theme_ongoing: list[dict] | None = None) -> str:
+                    theme_ongoing: list[dict] | None = None,
+                    overlap: dict | None = None) -> str:
     generated_at = generated_at or dt.datetime.now(dt.timezone.utc)
     if endpoint_updated:
         parts = ", ".join(f"{ep} {d}" for ep, d in sorted(endpoint_updated.items()))
@@ -454,6 +455,14 @@ def render_markdown(summary: dict, spotlight: list[dict],
             line += f" {rechecked['failed']} were not checked because a request failed."
         lines += ["", "## Older open records rechecked", "", line + " No change can also mean openFDA has not "
                   "published an update yet; the endpoint dates are at the top."]
+    if overlap and overlap["multi"]:
+        lines += ["", "## Reasons that fit more than one theme", "",
+                  f"In the whole archive, {overlap['multi']} of {overlap['matched']} records with a theme "
+                  f"({overlap['multi'] / overlap['matched']:.0%}) also match another theme's keywords. The first theme "
+                  "in the list wins, so theme counts depend on that order. Most common pairs (a record can be in "
+                  "several):", "",
+                  "| Counted as | Also matches | Records |", "| --- | --- | ---: |"]
+        lines += [f"| {r['chosen']} | {r['also']} | {r['records']} |" for r in overlap["pairs"]]
     if theme_ongoing:
         lines += ["", "## Ongoing share by reason theme", "",
                   "All archived records, grouped by a keyword theme of the recall reason, using the last status seen. "

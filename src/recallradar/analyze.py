@@ -385,6 +385,27 @@ def theme_keyword_audit(records: list[dict]) -> list[dict]:
                                                key=lambda kv: (order.get(kv[0][0], len(order)), -kv[1][0], kv[0][1]))]
 
 
+def theme_overlap(records: list[dict]) -> dict:
+    """How often a reason matches keywords from more than one theme. reason_theme
+    keeps the first match, so these records could have been grouped elsewhere and
+    their theme counts depend on list order. Returns the matched and multi-match
+    record counts and the most common (chosen, also matched) pairs."""
+    matched = multi = 0
+    pairs: Counter = Counter()
+    for rec in records:
+        text = (rec.get("reason_for_recall") or "").lower()
+        hits = [name for name, words in REASON_THEMES if any(_has_keyword(w, text) for w in words)]
+        if not hits:
+            continue
+        matched += 1
+        if len(hits) > 1:
+            multi += 1
+            pairs.update((hits[0], other) for other in hits[1:])
+    return {"records": len(records), "matched": matched, "multi": multi,
+            "pairs": [{"chosen": a, "also": b, "records": n}
+                      for (a, b), n in sorted(pairs.items(), key=lambda kv: (-kv[1], kv[0]))[:5]]}
+
+
 def reason_theme_counts(records: list[dict]) -> list[dict]:
     """Per theme: recalls and Class I recalls, largest first (ties by name)."""
     themes: dict[str, dict] = {}

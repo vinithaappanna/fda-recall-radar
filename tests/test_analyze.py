@@ -1096,3 +1096,12 @@ def test_latest_date_change_counts_the_largest_single_firm_on_the_latest_date():
     records = [rec("20261202", "Acme")] * 5 + [rec("20261209", "Acme Inc")] * 3 + [rec("20261209", "Beta")]
     (row,) = analyze.latest_date_change(records)["rows"]
     assert (row["previous"], row["latest"], row["largest_firm_latest"]) == (5, 4, 3)
+
+
+def test_theme_overlap_counts_records_matching_more_than_one_theme():
+    rows = [{"reason_for_recall": r} for r in
+            ("Lack of assurance of sterility; particulate found", "Listeria contamination", "Choking hazard")]
+    out = analyze.theme_overlap(rows)
+    assert (out["records"], out["matched"], out["multi"]) == (3, 2, 1)
+    assert out["pairs"] == [{"chosen": "Contamination / particulate", "also": "Sterility", "records": 1}]
+    assert analyze.theme_overlap([])["multi"] == 0

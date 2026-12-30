@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-11-30 to 2026-12-30 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-30 12:03 UTC.
+Window: 2026-11-30 to 2026-12-30 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-30 15:06 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -444,6 +444,18 @@ Most recently noticed (up to 5):
 ## Older open records rechecked
 
 This run asked openFDA again about 577 archived records reported before the window and still marked Ongoing: 577 were returned and 0 had a new status or classification. No change can also mean openFDA has not published an update yet; the endpoint dates are at the top.
+
+## Reasons that fit more than one theme
+
+In the whole archive, 91 of 757 records with a theme (12%) also match another theme's keywords. The first theme in the list wins, so theme counts depend on that order. Most common pairs (a record can be in several):
+
+| Counted as | Also matches | Records |
+| --- | --- | ---: |
+| Software / cybersecurity | Device defect / performance | 20 |
+| Potency / dissolution / stability | Device defect / performance | 16 |
+| Contamination / particulate | Device defect / performance | 13 |
+| Sterility | Labeling / undeclared allergen | 10 |
+| Sterility | Device defect / performance | 9 |
 
 ## Ongoing share by reason theme
 

@@ -64,4 +64,6 @@ The report shows the ongoing share for each recall reason theme, with the share 
 
 The latest-date comparison also shows how many records in each row come from a single firm.
 
+The report also shows how many reasons fit more than one keyword theme, so the theme counts are not read as exact.
+
 The daily report also groups records seen closing by firm name, so one firm closing a batch of related records is not read as many separate closures.
