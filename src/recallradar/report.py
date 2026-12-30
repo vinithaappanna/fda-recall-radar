@@ -251,9 +251,14 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   f"{events['multi_events']} of {events['events']} groups hold two or more recall numbers, "
                   f"covering {events['share_in_multi']:.1%} of recall records.", ""]
         if events.get("by_class"):
-            lines += ["Records and groups by class (records without a firm or reason text are left out):", "",
-                      "| Class | Recall records | Groups |", "| --- | ---: | ---: |"]
-            lines += [f"| {r['classification']} | {r['records']} | {r['groups']} |" for r in events["by_class"]]
+            all_records = sum(r["records"] for r in events["by_class"]) or 1
+            all_groups = sum(r["groups"] for r in events["by_class"]) or 1
+            lines += ["Records and groups by class (records without a firm or reason text are left out). The two "
+                      "shares differ when one class comes in larger batches:", "",
+                      "| Class | Recall records | Share of records | Groups | Share of groups |",
+                      "| --- | ---: | ---: | ---: | ---: |"]
+            lines += [f"| {r['classification']} | {r['records']} | {r['records'] / all_records:.1%} | {r['groups']} | "
+                      f"{r['groups'] / all_groups:.1%} |" for r in events["by_class"]]
             lines.append("")
         if events["top"]:
             lines += ["| Firm | Class | Recall numbers | Reason (start) |", "| --- | --- | ---: | --- |"]

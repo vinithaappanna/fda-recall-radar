@@ -257,3 +257,15 @@ def test_report_lists_logged_fda_changes_with_lower_bound_caveat():
     assert "| 2026-12-22 | H-2 | Food | status | Ongoing | Completed |" in md
     assert md.index("| 2026-12-22 |") < md.index("| 2026-12-04 |")
     assert "Changes FDA made" not in report.render_markdown(*args)
+
+
+def test_event_table_shows_class_share_of_records_and_of_groups():
+    from recallradar import analyze, report
+
+    def rec(cls, reason):
+        return {"recalling_firm": "Acme", "reason_for_recall": reason, "report_date": "20261216", "classification": cls}
+
+    events = analyze.multi_record_events([rec("Class I", "a")] * 3 + [rec("Class II", "b")])
+    summary = {"total": 4, "days_with_recalls": 1, "by_classification": {}, "by_product_type": {}, "top_firms": []}
+    md = report.render_markdown(summary, [], dt.date(2026, 12, 1), dt.date(2026, 12, 30), events=events)
+    assert "| Class I | 3 | 75.0% | 1 | 50.0% |" in md and "| Class II | 1 | 25.0% | 1 | 50.0% |" in md
