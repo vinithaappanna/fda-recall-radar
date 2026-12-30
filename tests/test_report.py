@@ -269,3 +269,19 @@ def test_event_table_shows_class_share_of_records_and_of_groups():
     summary = {"total": 4, "days_with_recalls": 1, "by_classification": {}, "by_product_type": {}, "top_firms": []}
     md = report.render_markdown(summary, [], dt.date(2026, 12, 1), dt.date(2026, 12, 30), events=events)
     assert "| Class I | 3 | 75.0% | 1 | 50.0% |" in md and "| Class II | 1 | 25.0% | 1 | 50.0% |" in md
+
+
+def test_lag_chart_stacks_classes_and_removes_a_stale_file(tmp_path, monkeypatch):
+    def rec(cls, initiated):
+        return {"classification": cls, "recall_initiation_date": initiated, "report_date": "20261201"}
+    records = [rec("Class I", "20261121"), rec("Class II", "20261122"), rec("Not Yet Classified", "20261001"),
+               rec("Class II", "")]
+    seen = []
+    monkeypatch.setattr(report.plt, "close", seen.append)
+    out = tmp_path / "lag.png"
+    assert report.plot_lag_by_bucket(records, out) and out.stat().st_size > 0
+    ax = seen[0].axes[0]
+    assert sum(p.get_height() for p in ax.patches) == 3
+    assert [t.get_text() for t in ax.get_legend().get_texts()] == ["Class I", "Class II", "Other or unclassified"]
+    assert [t.get_text() for t in ax.texts] == ["2", "0", "0", "1", "0"]
+    assert not report.plot_lag_by_bucket([], out) and not out.exists()

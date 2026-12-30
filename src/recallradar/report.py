@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import datetime as dt
+from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .analyze import classification_counts, daily_series, weekly_coverage
+from .analyze import classification_counts, daily_series, lag_distribution, weekly_coverage
 
 CLASS_ORDER = ["Class I", "Class II", "Class III"]
 
@@ -157,6 +158,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                 lines.append(f"| {cls} | {row['count']} | {row['median']} | {row['p90']} |")
     if lag_dist and any(b["recalls"] for b in lag_dist):
         lines += ["", "Lag distribution (records with both dates):", "",
+                  "![Lag by classification](lag_distribution.png)", "",
                   "| Lag | Recall records | Share |", "| --- | ---: | ---: |"]
         for b in lag_dist:
             lines.append(f"| {b['bucket']} | {b['recalls']} | {b['share']:.1%} |")
@@ -572,6 +574,38 @@ def plot_classification_share(records: list[dict], out_path) -> bool:
     ax.set_xlabel("Recall records")
     ax.margins(x=0.18)
     ax.invert_yaxis()  # Class I (most severe) on top
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=120)
+    plt.close(fig)
+    return True
+
+
+def plot_lag_by_bucket(records: list[dict], out_path) -> bool:
+    """Stacked bars of recall records per initiation-to-report lag bucket,
+    split by classification. Same date rules as lag_distribution. With no
+    usable lag it removes a chart left by an earlier run."""
+    colors = {"Class I": "#c92a2a", "Class II": "#f08c00", "Class III": "#adb5bd", "Other or unclassified": "#495057"}
+    groups = {name: lag_distribution([r for r in records if (r.get("classification") if r.get("classification")
+                                      in CLASS_ORDER else "Other or unclassified") == name]) for name in colors}
+    labels = [b["bucket"] for b in lag_distribution([])]
+    totals = [sum(groups[name][i]["recalls"] for name in groups) for i in range(len(labels))]
+    if not sum(totals):
+        Path(out_path).unlink(missing_ok=True)
+        return False
+    fig, ax = plt.subplots(figsize=(8, 4))
+    base = [0] * len(labels)
+    for name, color in colors.items():
+        values = [b["recalls"] for b in groups[name]]
+        if sum(values):
+            ax.bar(labels, values, bottom=base, color=color, label=name)
+            base = [x + y for x, y in zip(base, values)]
+    for i, total in enumerate(totals):
+        ax.annotate(str(total), xy=(i, total), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
+    ax.set_title("Recall records by lag from initiation to enforcement report", fontsize=11)
+    ax.set_xlabel("Days from recall initiation to report date (records with both dates, window only)")
+    ax.set_ylabel("Recall records")
+    ax.set_ylim(0, max(totals) * 1.12)
+    ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)
     plt.close(fig)

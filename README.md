@@ -4,6 +4,10 @@
 
 ![FDA recalls per day](reports/recalls_last_30d.png)
 
+![Reporting lag by classification](reports/lag_distribution.png)
+
+Lag is the days from recall initiation to the enforcement report, for records in the window with both dates. Records are not distinct recall events.
+
 A self-updating data project that tracks U.S. FDA enforcement reports (recalls)
 across drugs, food and medical devices. Every day it pulls the last 30 days of
 reports from the [openFDA](https://open.fda.gov/) API, archives new recalls into
