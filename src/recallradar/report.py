@@ -223,7 +223,8 @@ def render_markdown(summary: dict, spotlight: list[dict],
         for m in init_vs_rep[-8:]:
             lines.append(f"| {m['month']} | {m['initiated']} | {m['reported']} |")
     if open_by_type:
-        lines += ["", "Ongoing recall records by product type (age since initiation). Ongoing does not mean product is still on shelves. "
+        lines += ["", "![Age of ongoing recall records](open_age.png)", "",
+                  "Ongoing recall records by product type (age since initiation). Ongoing does not mean product is still on shelves. "
                   "Missing, invalid or future initiation dates do not enter the age figures.", "",
                   "| Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |",
                   "| --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -621,6 +622,32 @@ def plot_lag_by_bucket(records: list[dict], out_path) -> bool:
     ax.set_xlabel("Days from recall initiation to report date (records with both dates, window only)")
     ax.set_ylabel("Recall records")
     ax.set_ylim(0, max(totals) * 1.12)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=120)
+    plt.close(fig)
+    return True
+
+
+def plot_open_age(data: dict, out_path) -> bool:
+    """Stacked bars of Ongoing recall records per age bucket, split by product
+    type. With nothing to draw it removes a chart left by an earlier run."""
+    groups = (data or {}).get("groups") or {}
+    if not groups:
+        Path(out_path).unlink(missing_ok=True)
+        return False
+    labels = data["buckets"]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    base = [0] * len(labels)
+    for name, counts in sorted(groups.items(), key=lambda item: (-sum(item[1]), item[0])):
+        ax.bar(labels, counts, bottom=base, label=name)
+        base = [a + b for a, b in zip(base, counts)]
+    for i, total in enumerate(base):
+        ax.annotate(str(total), xy=(i, total), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
+    ax.set_ylim(0, max(base) * 1.12)
+    ax.set_title("Ongoing recall records by age since initiation (window records)", fontsize=11)
+    ax.set_ylabel("Recall records")
+    ax.set_xlabel("Ongoing = FDA has not terminated the recall, not that product is still on shelves", fontsize=8)
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(out_path, dpi=120)

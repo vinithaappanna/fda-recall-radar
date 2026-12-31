@@ -991,6 +991,30 @@ def open_age_by_product_type(records: list[dict], today: dt.date, long_open_days
     return sorted(out, key=lambda r: (-r["all_open_records"], r["product_type"]))
 
 
+OPEN_AGE_BUCKETS = (("0-30 days", 0, 30), ("31-60 days", 31, 60), ("61-90 days", 61, 90),
+                    ("91-180 days", 91, 180), ("over 180 days", 181, None))
+
+
+def open_age_buckets(records: list[dict], today: dt.date) -> dict:
+    """Ongoing recall records per age bucket (days since initiation) for each
+    product type, with the number left out for a missing, bad or future date."""
+    groups: dict[str, list[int]] = {}
+    skipped = 0
+    for rec in records:
+        if (rec.get("status") or "").strip().casefold() != "ongoing":
+            continue
+        try:
+            age = (today - parse_report_date(rec.get("recall_initiation_date") or "")).days
+        except ValueError:
+            age = -1
+        if age < 0:
+            skipped += 1
+            continue
+        counts = groups.setdefault(rec.get("product_type") or "Unknown", [0] * len(OPEN_AGE_BUCKETS))
+        counts[next(i for i, (_, _lo, hi) in enumerate(OPEN_AGE_BUCKETS) if hi is None or age <= hi)] += 1
+    return {"buckets": [b[0] for b in OPEN_AGE_BUCKETS], "groups": groups, "skipped": skipped}
+
+
 def initiated_vs_reported_by_month(records: list[dict], min_month_recalls: int = 1) -> list[dict]:
     """Recalls per month by initiation date next to the same recalls by report
     date. Initiation can precede the report by weeks or months, so the two

@@ -6,6 +6,8 @@
 
 ![Reporting lag by classification](reports/lag_distribution.png)
 
+![Age of ongoing recall records](reports/open_age.png)
+
 [Class I records that say nationwide or name New Jersey](reports/class_i_reaching_nj.csv) is a follow-up list from the current window. It is a text match, so a record left off may still have reached the state.
 
 Lag is the days from recall initiation to the enforcement report, for records in the window with both dates. Records are not distinct recall events.

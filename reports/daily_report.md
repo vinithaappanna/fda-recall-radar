@@ -1,6 +1,6 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-12-01 to 2026-12-31 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-31 15:06 UTC.
+Window: 2026-12-01 to 2026-12-31 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2026-12-31 20:05 UTC.
 
 **251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
@@ -128,6 +128,8 @@ Recall records by initiation month vs report month (window records with both dat
 | 2026-10 | 110 | 0 |
 | 2026-11 | 118 | 0 |
 | 2026-12 | 1 | 251 |
+
+![Age of ongoing recall records](open_age.png)
 
 Ongoing recall records by product type (age since initiation). Ongoing does not mean product is still on shelves. Missing, invalid or future initiation dates do not enter the age figures.
 

@@ -285,3 +285,23 @@ def test_lag_chart_stacks_classes_and_removes_a_stale_file(tmp_path, monkeypatch
     assert [t.get_text() for t in ax.get_legend().get_texts()] == ["Class I", "Class II", "Other or unclassified"]
     assert [t.get_text() for t in ax.texts] == ["2", "0", "0", "1", "0"]
     assert not report.plot_lag_by_bucket([], out) and not out.exists()
+
+
+def test_open_age_buckets_and_chart(tmp_path, monkeypatch):
+    import datetime as dt
+
+    from recallradar import analyze
+
+    today = dt.date(2026, 12, 31)
+    def rec(days, ptype="Food", status="Ongoing"):
+        return {"status": status, "product_type": ptype,
+                "recall_initiation_date": (today - dt.timedelta(days=days)).strftime("%Y%m%d")}
+    data = analyze.open_age_buckets([rec(30), rec(31), rec(180, "Drugs"), rec(181, "Drugs"),
+                                     rec(10, status="Terminated"), rec(-1), {"status": "Ongoing"}], today)
+    assert data["groups"] == {"Food": [1, 1, 0, 0, 0], "Drugs": [0, 0, 0, 1, 1]} and data["skipped"] == 2
+    seen = []
+    monkeypatch.setattr(report.plt, "close", seen.append)
+    out = tmp_path / "a.png"
+    assert report.plot_open_age(data, out) and out.stat().st_size > 0
+    assert [t.get_text() for t in seen[0].axes[0].texts] == ["1", "1", "0", "1", "1"]
+    assert not report.plot_open_age({"groups": {}}, out) and not out.exists()
