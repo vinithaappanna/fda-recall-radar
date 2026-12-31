@@ -224,6 +224,7 @@ def main() -> None:
                                rechecked=rechecked,
                                older_closure=analyze.older_closure_by_class(list(history.values()), start),
                                distribution=analyze.distribution_wording(records),
+                               state=analyze.state_mentions(records),
                                date_change=analyze.latest_date_change(records),
                                class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",

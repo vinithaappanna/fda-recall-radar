@@ -1105,3 +1105,17 @@ def test_theme_overlap_counts_records_matching_more_than_one_theme():
     assert (out["records"], out["matched"], out["multi"]) == (3, 2, 1)
     assert out["pairs"] == [{"chosen": "Contamination / particulate", "also": "Sterility", "records": 1}]
     assert analyze.theme_overlap([])["multi"] == 0
+
+
+def test_state_mentions_splits_nationwide_named_neither_blank():
+    def rec(number, text, cls="Class I"):
+        return {"recall_number": number, "classification": cls, "recalling_firm": "Firm " + number,
+                "distribution_pattern": text, "product_type": "Food"}
+    out = analyze.state_mentions([
+        rec("1", "NY, NJ, PA"), rec("2", "new jersey only"), rec("3", "Nationwide including NJ"),
+        rec("4", "ENJOY stores in Ohio, nj"), rec("5", ""), rec("6", "Not nationwide: NJ.", "Class II"),
+    ])
+    first, second = out["rows"]
+    assert (first["records"], first["nationwide"], first["named"], first["neither"], first["blank"]) == (5, 1, 2, 1, 1)
+    assert second["named"] == 1
+    assert [r["recall_number"] for r in out["class_one"]] == ["1", "2"]

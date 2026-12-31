@@ -636,6 +636,40 @@ def distribution_wording(records: list[dict]) -> list[dict]:
     return sorted(rows.values(), key=lambda r: (order.get(r["classification"], 3), r["classification"]))
 
 
+def state_mentions(records: list[dict], code: str = "NJ", name: str = "New Jersey") -> dict:
+    """Per classification, how many records' distribution text says
+    "nationwide", names the state without saying that, does neither, or is
+    blank. The two-letter code must appear in capitals as its own word; the
+    state name matches in any case. A text match only: "neither" does not show
+    the product stayed out of the state, and a named state does not show how
+    much went there. Also lists the Class I records that name it."""
+    pattern = re.compile(rf"(?<![A-Za-z]){re.escape(code)}(?![A-Za-z])|(?i:\b{re.escape(name)}\b)")
+    rows: dict[str, dict] = {}
+    class_one = []
+    for rec in records:
+        cls = rec.get("classification") or "Unknown"
+        row = rows.setdefault(cls, {"classification": cls, "records": 0, "nationwide": 0, "named": 0,
+                                    "neither": 0, "blank": 0})
+        row["records"] += 1
+        text = (rec.get("distribution_pattern") or "").strip()
+        if not text:
+            row["blank"] += 1
+        elif _NATIONWIDE.search(text) and not _NOT_NATIONWIDE.search(text):
+            row["nationwide"] += 1
+        elif pattern.search(text):
+            row["named"] += 1
+            if cls == "Class I":
+                class_one.append({"recall_number": rec.get("recall_number") or "no number",
+                                  "firm": rec.get("recalling_firm") or "Unknown",
+                                  "product_type": rec.get("product_type") or "Unknown"})
+        else:
+            row["neither"] += 1
+    order = {"Class I": 0, "Class II": 1, "Class III": 2}
+    return {"code": code, "name": name,
+            "rows": sorted(rows.values(), key=lambda r: (order.get(r["classification"], 3), r["classification"])),
+            "class_one": sorted(class_one, key=lambda r: (r["firm"], r["recall_number"]))}
+
+
 def latest_date_change(records: list[dict]) -> dict:
     """Record counts per (product type, classification) on the latest report
     date in the sample against the report date before it. Returns {} with

@@ -61,6 +61,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     class_one_open: dict | None = None,
                     changes: dict | None = None,
                     distribution: list[dict] | None = None,
+                    state: dict | None = None,
                     date_change: dict | None = None,
                     lag_by_product: dict | None = None,
                     slowest: list[dict] | None = None,
@@ -505,6 +506,21 @@ def render_markdown(summary: dict, spotlight: list[dict],
                   "| --- | ---: | ---: | ---: | ---: |"]
         for d in distribution:
             lines.append(f"| {d['classification']} | {d['records']} | {d['nationwide']} | {d['other']} | {d['blank']} |")
+    if state and state.get("rows"):
+        name = state["name"]
+        lines += ["", f"## Distribution text that names {name}", "",
+                  f"A text match on each record's distribution wording. \"Names {name}\" counts records that list it "
+                  "without saying \"nationwide\". \"Neither\" does not show a product stayed out of the state. Check "
+                  "the FDA record before acting on it. Counts are records, not recall events.", "",
+                  f"| Classification | Recall records | Says nationwide | Names {name} | Neither | Blank |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        lines += [f"| {r['classification']} | {r['records']} | {r['nationwide']} | {r['named']} | {r['neither']} | "
+                  f"{r['blank']} |" for r in state["rows"]]
+        if found := state["class_one"]:
+            shown = found[:10]
+            lines += ["", f"Class I records that name {name} ({len(shown)} of {len(found)} shown, by firm):", "",
+                      "| Recall number | Firm | Product type |", "| --- | --- | --- |"]
+            lines += [f"| {r['recall_number']} | {r['firm'].replace('|', '/')} | {r['product_type']} |" for r in shown]
     lines += ["", "## Highest-severity recall records in the window", ""]
     for rec in spotlight:
         reason = (rec.get("reason_for_recall") or "no reason given")[:220]
