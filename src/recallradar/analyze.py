@@ -670,6 +670,34 @@ def state_mentions(records: list[dict], code: str = "NJ", name: str = "New Jerse
             "class_one": sorted(class_one, key=lambda r: (r["firm"], r["recall_number"]))}
 
 
+def state_reach_class_one(records: list[dict], code: str = "NJ", name: str = "New Jersey") -> list[dict]:
+    """One row per Class I record whose distribution text says "nationwide" or
+    names the state, for a follow-up list, newest report first. The same text
+    match as state_mentions, so a record left off may still have reached the
+    state. Values that a spreadsheet could read as a formula are prefixed with
+    an apostrophe."""
+    def safe(value) -> str:
+        text = " ".join(str(value or "").split())
+        return "'" + text if text.startswith(("=", "+", "-", "@")) else text
+
+    out = []
+    for rec in records:
+        if rec.get("classification") != "Class I":
+            continue
+        counts = state_mentions([rec], code, name)["rows"][0]
+        if not (counts["nationwide"] or counts["named"]):
+            continue
+        out.append({"recall_number": safe(rec.get("recall_number")), "report_date": safe(rec.get("report_date")),
+                    "recall_initiation_date": safe(rec.get("recall_initiation_date")),
+                    "status": safe(rec.get("status")), "product_type": safe(rec.get("product_type")),
+                    "recalling_firm": safe(rec.get("recalling_firm")),
+                    "match": "nationwide" if counts["nationwide"] else f"names {code}",
+                    "reason_for_recall": safe(rec.get("reason_for_recall"))})
+    out.sort(key=lambda r: (r["recalling_firm"], r["recall_number"]))
+    out.sort(key=lambda r: r["report_date"], reverse=True)
+    return out
+
+
 def latest_date_change(records: list[dict]) -> dict:
     """Record counts per (product type, classification) on the latest report
     date in the sample against the report date before it. Returns {} with

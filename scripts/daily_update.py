@@ -57,6 +57,16 @@ def write_history(path: Path, history: dict) -> None:
             temp.unlink(missing_ok=True)
 
 
+def write_follow_up(path: Path, rows: list[dict]) -> None:
+    """Rewrite the Class I follow-up list; with no rows, keep just the header."""
+    fields = ["recall_number", "report_date", "recall_initiation_date", "status", "product_type",
+              "recalling_firm", "match", "reason_for_recall"]
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def parse_metadata_date(raw) -> dt.date:
     """Require an exact ISO calendar date before using it as a cutoff."""
     if not isinstance(raw, str):
@@ -229,6 +239,7 @@ def main() -> None:
                                class_one_open=analyze.class_one_open_notices(records, end)),
         encoding="utf-8",
     )
+    write_follow_up(REPORTS / "class_i_reaching_nj.csv", analyze.state_reach_class_one(records))
     if report.plot_daily_counts(records, REPORTS / "recalls_last_30d.png",
                                 start, end, data_through):
         print("wrote chart")

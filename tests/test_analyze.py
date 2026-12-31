@@ -1119,3 +1119,15 @@ def test_state_mentions_splits_nationwide_named_neither_blank():
     assert (first["records"], first["nationwide"], first["named"], first["neither"], first["blank"]) == (5, 1, 2, 1, 1)
     assert second["named"] == 1
     assert [r["recall_number"] for r in out["class_one"]] == ["1", "2"]
+
+
+def test_state_reach_class_one_keeps_nationwide_and_named_and_guards_formulas():
+    def rec(number, text, cls="Class I", date="20261201", firm="Firm"):
+        return {"recall_number": number, "classification": cls, "report_date": date, "recalling_firm": firm,
+                "distribution_pattern": text, "reason_for_recall": "line one\nline two"}
+    out = analyze.state_reach_class_one([
+        rec("1", "Nationwide"), rec("2", "NJ, NY", date="20261208", firm="=cmd()"), rec("3", "Ohio only"),
+        rec("4", "NJ", "Class II"), rec("5", ""),
+    ])
+    assert [(r["recall_number"], r["match"]) for r in out] == [("2", "names NJ"), ("1", "nationwide")]
+    assert out[0]["recalling_firm"] == "'=cmd()" and out[0]["reason_for_recall"] == "line one line two"
