@@ -2,6 +2,7 @@
 
   python scripts/query.py recall D-0082-2027
   python scripts/query.py firm "par health"      # substring match, case-insensitive
+  python scripts/query.py years               # records per report year held, with first and last report dates
   python scripts/query.py month 2026-11          # one report month at a glance
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
   python scripts/query.py classi --days 30       # latest Class I recalls (relative to the archive's newest date)
@@ -688,6 +689,27 @@ def _positive_int(text: str) -> int:
     return value
 
 
+def year_summary(rows: list[dict]) -> list[dict]:
+    """Per report-date calendar year in the archive: records, Class I records,
+    last known Ongoing records, distinct firm names, and the first and last
+    report dates held, so a partly covered year is visible."""
+    years: dict[str, list[dict]] = {}
+    for row in rows:
+        raw = (row.get("report_date") or "").strip()
+        try:
+            day = dt.datetime.strptime(raw, "%Y%m%d").date()
+        except ValueError:
+            continue
+        years.setdefault(str(day.year), []).append({**row, "_day": day})
+    return [{"year": year, "records": len(group),
+             "class_i": sum(r.get("classification") == "Class I" for r in group),
+             "ongoing": sum((r.get("status") or "").strip() == "Ongoing" for r in group),
+             "firm_names": len({(r.get("recalling_firm") or "").strip().casefold() for r in group} - {""}),
+             "first_report_date": min(r["_day"] for r in group).isoformat(),
+             "last_report_date": max(r["_day"] for r in group).isoformat()}
+            for year, group in sorted(years.items())]
+
+
 def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -697,6 +719,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     tf = sub.add_parser("topfirms"); tf.add_argument("--n", type=_positive_int, default=5)
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
+    sub.add_parser("years", help="records per report-date calendar year held in the archive")
     sub.add_parser("changes")
     cq = sub.add_parser("classiqueue"); cq.add_argument("--n", type=_positive_int, default=25); cq.add_argument("--csv", action="store_true")
     sub.add_parser("initlag")
@@ -912,6 +935,15 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "records in a limited sample; one recall event can produce many records, so a "
                           "high count shows archive volume and no judgment about the firm", "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "years":
+        result = year_summary(rows)
+        if not result:
+            print("no dated recalls in the archive")
+            return 1
+        print(json.dumps({"years": result, "note": "only records this project retrieved, so a year is not a full FDA year and "
+                          "years must not be compared without looking at their first and last report dates. Records are not "
+                          "recall events; status is the last one seen", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "coverage":
         print(json.dumps(coverage_detail(rows), indent=2))

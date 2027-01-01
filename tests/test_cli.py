@@ -720,3 +720,20 @@ def test_summarize_changes_counts_each_closed_record_once_by_firm():
                                  ch("Z", "Ongoing", "Terminated")], rows)
     assert out["closures"] == {"records": 3, "firms": 1,
                                "top": [{"firm": "Acme", "records": 2}, {"firm": "not in archive", "records": 1}]}
+
+
+def test_year_summary_splits_years_and_shows_date_range(tmp_path, capsys):
+    import json
+
+    from recallradar import cli
+
+    def row(date, cls="Class II", status="Ongoing", firm="Acme"):
+        return {"report_date": date, "classification": cls, "status": status, "recalling_firm": firm}
+    out = cli.year_summary([row("20261209", "Class I"), row("20261216", status="Terminated", firm="ACME "),
+                            row("20270106", firm="Other"), row(""), row("bad")])
+    assert out == [
+        {"year": "2026", "records": 2, "class_i": 1, "ongoing": 1, "firm_names": 1,
+         "first_report_date": "2026-12-09", "last_report_date": "2026-12-16"},
+        {"year": "2027", "records": 1, "class_i": 0, "ongoing": 1, "firm_names": 1,
+         "first_report_date": "2027-01-06", "last_report_date": "2027-01-06"}]
+    assert cli.main(["years"], archive=tmp_path / "none.csv") == 1
