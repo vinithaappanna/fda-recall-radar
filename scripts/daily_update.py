@@ -133,6 +133,8 @@ def main() -> None:
         for rec in api.fetch_enforcement(product, start, end):
             rec = dict(rec)
             rec["source_endpoint"] = product
+            if analyze.unnumbered(rec.get("recall_number")):
+                rec["recall_number"] = ""      # counted in the window, never archived under a shared key
             records.append(rec)
     records = analyze.dedupe_by_recall_number(records)
     print(f"fetched {len(records)} recall records after ID deduplication for {start}..{end}")

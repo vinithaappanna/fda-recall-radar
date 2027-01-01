@@ -3,6 +3,7 @@
   python scripts/query.py recall D-0082-2027
   python scripts/query.py firm "par health"      # substring match, case-insensitive
   python scripts/query.py since 2026-12-09 [--csv]   # records reported on or after a date, Class I first
+  python scripts/query.py integrity           # duplicate ids, bad dates, unknown classes (exit 2 if any)
   python scripts/query.py years               # records per report year held, with first and last report dates
   python scripts/query.py month 2026-11          # one report month at a glance
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
@@ -50,7 +51,7 @@ from pathlib import Path
 
 import datetime as dt
 
-from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, theme_keyword_audit, unusual_weeks
+from .analyze import class_one_open_notices, ongoing_share_with_interval, product_class_i_intervals, lag_by_type_ranked, slow_record_clusters, slow_reported_share_by_class, lag_by_reason_theme, parse_report_date, firm_theme_focus, new_firms, reason_theme, theme_keyword_audit, unusual_weeks, unnumbered
 
 DEFAULT_ARCHIVE = Path(__file__).resolve().parents[2] / "data" / "recalls_history.csv"
 
@@ -709,6 +710,39 @@ def reported_since(rows: list[dict], since: dt.date) -> list[dict]:
             for day, r in found]
 
 
+def archive_integrity(rows: list[dict]) -> dict:
+    """Checks a reviewer would run before trusting counts from the archive: repeated
+    recall numbers, unreadable report or initiation dates, an initiation date after
+    the report date, and classifications other than Class I, II, III or Not Yet Classified. Each check
+    lists up to 10 recall numbers."""
+    def day(value):
+        try:
+            return dt.datetime.strptime((value or "").strip(), "%Y%m%d").date()
+        except ValueError:
+            return None
+    found: dict[str, list[str]] = {"missing_recall_number": [], "duplicate_recall_number": [], "bad_report_date": [],
+                                   "bad_initiation_date": [], "initiated_after_report": [], "unknown_classification": []}
+    seen: set[str] = set()
+    for r in rows:
+        number = (r.get("recall_number") or "").strip()
+        if unnumbered(number):
+            found["missing_recall_number"].append("(blank)")
+        elif number in seen:
+            found["duplicate_recall_number"].append(number)
+        seen.add(number)
+        reported, initiated = day(r.get("report_date")), day(r.get("recall_initiation_date"))
+        if reported is None:
+            found["bad_report_date"].append(number)
+        if initiated is None:
+            found["bad_initiation_date"].append(number)
+        if reported and initiated and initiated > reported:
+            found["initiated_after_report"].append(number)
+        if r.get("classification") not in ("Class I", "Class II", "Class III", "Not Yet Classified"):
+            found["unknown_classification"].append(number)
+    return {"rows": len(rows), "passed": bool(rows) and not any(found.values()),
+            "checks": {name: {"count": len(numbers), "examples": numbers[:10]} for name, numbers in found.items()}}
+
+
 def year_summary(rows: list[dict]) -> list[dict]:
     """Per report-date calendar year in the archive: records, Class I records,
     last known Ongoing records, distinct firm names, and the first and last
@@ -742,6 +776,7 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("years", help="records per report-date calendar year held in the archive")
     sn = sub.add_parser("since", help="records reported on or after a date, Class I first")
     sn.add_argument("date", type=dt.date.fromisoformat); sn.add_argument("--csv", action="store_true")
+    sub.add_parser("integrity", help="data checks on the archive; exit 2 if any fails")
     sub.add_parser("changes")
     cq = sub.add_parser("classiqueue"); cq.add_argument("--n", type=_positive_int, default=25); cq.add_argument("--csv", action="store_true")
     sub.add_parser("initlag")
@@ -972,6 +1007,10 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
                           "note": "filtered on report date among records this project retrieved, so an empty or short list "
                           "does not mean no recall. Status is the last one seen", "coverage": archive_coverage(rows)}, indent=2))
         return 0
+    if args.cmd == "integrity":
+        result = archive_integrity(rows)
+        print(json.dumps({**result, "note": "shape checks on the retrieved records; passing does not show the values match FDA's"}, indent=2))
+        return 0 if result["passed"] else 2
     if args.cmd == "years":
         result = year_summary(rows)
         if not result:

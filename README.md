@@ -43,6 +43,7 @@ reports/            generated daily report and chart
 pip install -r requirements.txt
 python scripts/daily_update.py   # fetch, archive, regenerate report
 python scripts/query.py since 2026-12-09 --csv   # weekly review list: Class I first; not a complete recall feed
+python scripts/query.py integrity  # data checks on the archive, exit 2 if any fails
 python scripts/query.py years      # records per report year held; partial years show their date range
 python scripts/query.py month 2026-11      # one report month at a glance
 python scripts/query.py watchlist "sterility" "par health"   # your own terms against firm names and reasons (--csv); no match does not mean no recall

@@ -19,13 +19,20 @@ def severity_rank(classification: str) -> int:
     return SEVERITY_RANK.get(classification, 0)
 
 
+def unnumbered(number: str | None) -> bool:
+    """True when a record has no usable recall number. openFDA sends "N/A" for
+    records that have not been given one, and several of those are different
+    recalls, so they must not share a key."""
+    return (number or "").strip().upper() in ("", "N/A")
+
+
 def dedupe_by_recall_number(records: list[dict]) -> list[dict]:
     """Keep the first record per recall_number; records without one are kept."""
     seen: set[str] = set()
     out: list[dict] = []
     for rec in records:
         key = rec.get("recall_number")
-        if key:
+        if not unnumbered(key):
             if key in seen:
                 continue
             seen.add(key)

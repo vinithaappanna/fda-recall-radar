@@ -1,8 +1,8 @@
 # FDA Recall Radar - daily report
 
-Window: 2026-12-02 to 2027-01-01 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2027-01-01 15:02 UTC.
+Window: 2026-12-02 to 2027-01-01 (by report date). openFDA last_updated by endpoint: device 2026-12-16, drug 2026-12-16, food 2026-12-16. Generated 2027-01-01 20:03 UTC.
 
-**251 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
+**252 recall records** across 3 report dates with records. Multiple records can belong to the same recall event.
 
 Latest report date with a retrieved record: 2026-12-16. That date describes this sample, not the completeness of the source.
 
@@ -16,7 +16,7 @@ Counts after record deduplication. A zero means no records in this sample for th
 | --- | ---: | ---: | --- |
 | device | 156 | 3 | 2026-12-16 |
 | drug | 35 | 3 | 2026-12-16 |
-| food | 60 | 3 | 2026-12-16 |
+| food | 61 | 3 | 2026-12-16 |
 
 ## By severity
 
@@ -25,19 +25,19 @@ Counts after record deduplication. A zero means no records in this sample for th
 | Class I | 45 |
 | Class II | 197 |
 | Class III | 8 |
-| Other or unclassified | 1 |
+| Other or unclassified | 2 |
 
 ## By product area
 
 | Product type | Recall records |
 | --- | ---: |
 | Devices | 156 |
-| Food | 60 |
+| Food | 61 |
 | Drugs | 35 |
 
 ## Reporting lag
 
-Days from recall initiation to the enforcement report, over the 251 recall records in the window with both dates: median **41**, p90 68, longest 300.
+Days from recall initiation to the enforcement report, over the 252 recall records in the window with both dates: median **41.0**, p90 68, longest 300.
 
 | Classification | Recall records | Median lag | p90 |
 | --- | ---: | ---: | ---: |
@@ -52,9 +52,9 @@ Lag distribution (records with both dates):
 | Lag | Recall records | Share |
 | --- | ---: | ---: |
 | 0-14 days | 1 | 0.4% |
-| 15-30 days | 55 | 21.9% |
-| 31-60 days | 166 | 66.1% |
-| 61-90 days | 19 | 7.6% |
+| 15-30 days | 56 | 22.2% |
+| 31-60 days | 166 | 65.9% |
+| 61-90 days | 19 | 7.5% |
 | over 90 days | 10 | 4.0% |
 
 Firms with the highest Class I share (3+ recall records in the window; small counts are noisy):
@@ -67,7 +67,7 @@ Firms with the highest Class I share (3+ recall records in the window; small cou
 | Abbott Diabetes Care, Inc. | 3 | 3 | 100.0% |
 | Pulmodyne Inc. | 3 | 3 | 100.0% |
 
-Report-date concentration: 251 dated records in the sample across 3 report dates. The busiest date, 2026-12-16, accounts for 113/251 (45.0%). Records are not distinct recall events, and this does not establish openFDA's publication schedule.
+Report-date concentration: 252 dated records in the sample across 3 report dates. The busiest date, 2026-12-16, accounts for 113/252 (44.8%). Records are not distinct recall events, and this does not establish openFDA's publication schedule.
 
 12 calendar days between the first and last report dates have no retrieved records. This does not establish days without events.
 
@@ -82,7 +82,7 @@ Median lag by report month (months with 10+ usable lags; timing can reflect coll
 
 | Report month | Records with usable lag | All dated records | Median lag (days) |
 | --- | ---: | ---: | ---: |
-| 2026-12 | 251 | 251 | 41 |
+| 2026-12 | 252 | 252 | 41 |
 
 Recall status by classification (current window; Ongoing means FDA has not yet terminated the recall, not that products remain on shelves). Ongoing share uses all records, including records with unknown status:
 
@@ -91,7 +91,7 @@ Recall status by classification (current window; Ongoing means FDA has not yet t
 | Class I | 45 | 44 | 0 | 97.8% |
 | Class II | 197 | 191 | 0 | 97.0% |
 | Class III | 8 | 4 | 0 | 50.0% |
-| Not Yet Classified | 1 | 1 | 0 | 100.0% |
+| Not Yet Classified | 2 | 2 | 0 | 100.0% |
 
 Ongoing share by product type with 95% Wilson intervals (types under 10 recall records skipped; Ongoing means FDA has not terminated the recall; recent records are more likely to be open, so this mixes status with recall age). The share includes unknown statuses in the denominator. Intervals treat records as independent, but one event can contribute multiple records:
 
@@ -99,13 +99,13 @@ Ongoing share by product type with 95% Wilson intervals (types under 10 recall r
 | --- | ---: | ---: | ---: | ---: | --- |
 | Devices | 156 | 156 | 0 | 100.0% | 97.6% to 100.0% |
 | Drugs | 35 | 35 | 0 | 100.0% | 90.1% to 100.0% |
-| Food | 60 | 49 | 0 | 81.7% | 70.1% to 89.4% |
+| Food | 61 | 50 | 0 | 82.0% | 70.5% to 89.6% |
 
 Class I share by product type with 95% Wilson intervals (types under 10 recall records skipped). The denominator includes all records, even if their class is unknown. The intervals assume independent records; a single event can contribute more than one record. This is not a test of differences between product types:
 
 | Product type | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| Food | 60 | 20 | 33.3% | 22.7% to 45.9% |
+| Food | 61 | 20 | 32.8% | 22.3% to 45.3% |
 | Devices | 156 | 24 | 15.4% | 10.6% to 21.9% |
 | Drugs | 35 | 1 | 2.9% | 0.5% to 14.5% |
 
@@ -126,8 +126,8 @@ Recall records by initiation month vs report month (window records with both dat
 | 2026-08 | 5 | 0 |
 | 2026-09 | 14 | 0 |
 | 2026-10 | 110 | 0 |
-| 2026-11 | 118 | 0 |
-| 2026-12 | 1 | 251 |
+| 2026-11 | 119 | 0 |
+| 2026-12 | 1 | 252 |
 
 ![Age of ongoing recall records](open_age.png)
 
@@ -136,7 +136,7 @@ Ongoing recall records by product type (age since initiation). Ongoing does not 
 | Product type | All ongoing records | Records with usable age | Median age (days) | Oldest (days) | Records over 90 days |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Devices | 156 | 156 | 71 | 298 | 19 |
-| Food | 49 | 49 | 50 | 316 | 3 |
+| Food | 50 | 50 | 49.5 | 316 | 3 |
 | Drugs | 35 | 35 | 52 | 66 | 0 |
 
 Class I share by reason theme with 95% Wilson intervals (themes under 10 recall records skipped; themes come from a keyword heuristic, not an FDA taxonomy; heavily overlapping intervals are weak evidence of a real difference):
@@ -144,14 +144,14 @@ Class I share by reason theme with 95% Wilson intervals (themes under 10 recall 
 | Theme | Recall records | Class I | Share | 95% interval |
 | --- | ---: | ---: | ---: | --- |
 | Device defect / performance | 29 | 11 | 37.9% | 22.7% to 56.0% |
-| Labeling / undeclared allergen | 36 | 10 | 27.8% | 15.8% to 44.0% |
+| Labeling / undeclared allergen | 37 | 10 | 27.0% | 15.4% to 43.0% |
 | Other | 50 | 12 | 24.0% | 14.3% to 37.4% |
 | Software / cybersecurity | 16 | 3 | 18.8% | 6.6% to 43.0% |
 | Contamination / particulate | 50 | 8 | 16.0% | 8.3% to 28.5% |
 | Sterility | 37 | 0 | 0.0% | 0.0% to 9.4% |
 | Manufacturing practice (CGMP) | 25 | 0 | 0.0% | 0.0% to 13.3% |
 
-Firms recurring across report months in the archive: 27 of 281 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
+Firms recurring across report months in the archive: 27 of 280 firms appear in two or more report months (exact name match after trimming, archive period only, so a lower bound):
 
 | Firm | Report months | Recall records |
 | --- | ---: | ---: |
@@ -169,7 +169,7 @@ records in this limited sample appear to arrive in batches (not confirmed as ope
 | --- | ---: | ---: | ---: |
 | Monday | 0 | 0 | 0.0% |
 | Tuesday | 0 | 0 | 0.0% |
-| Wednesday | 251 | 3 | 100.0% |
+| Wednesday | 252 | 3 | 100.0% |
 | Thursday | 0 | 0 | 0.0% |
 | Friday | 0 | 0 | 0.0% |
 | Saturday | 0 | 0 | 0.0% |
@@ -177,16 +177,16 @@ records in this limited sample appear to arrive in batches (not confirmed as ope
 
 ## Recalls that look like one event
 
-Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 39 of 118 groups hold two or more recall numbers, covering 68.5% of recall records.
+Grouping on exact firm, reason text, report date and class (a heuristic, not an FDA event id): 39 of 119 groups hold two or more recall numbers, covering 68.2% of recall records.
 
 Records and groups by class (records without a firm or reason text are left out). The two shares differ when one class comes in larger batches:
 
 | Class | Recall records | Share of records | Groups | Share of groups |
 | --- | ---: | ---: | ---: | ---: |
-| Class I | 45 | 17.9% | 18 | 15.3% |
-| Class II | 197 | 78.5% | 93 | 78.8% |
-| Class III | 8 | 3.2% | 6 | 5.1% |
-| Not Yet Classified | 1 | 0.4% | 1 | 0.8% |
+| Class I | 45 | 17.9% | 18 | 15.1% |
+| Class II | 197 | 78.2% | 93 | 78.2% |
+| Class III | 8 | 3.2% | 6 | 5.0% |
+| Not Yet Classified | 2 | 0.8% | 2 | 1.7% |
 
 | Firm | Class | Recall numbers | Reason (start) |
 | --- | --- | ---: | --- |
@@ -202,7 +202,7 @@ Archive coverage by report month (whole archive; early months are partial becaus
 | --- | ---: | ---: | ---: |
 | 2026-10 | 266 | 29 | 10.9% |
 | 2026-11 | 383 | 58 | 15.1% |
-| 2026-12 | 250 | 45 | 18.0% |
+| 2026-12 | 249 | 45 | 18.1% |
 
 Lag by product type (days, slowest first):
 
@@ -210,13 +210,13 @@ Lag by product type (days, slowest first):
 | --- | ---: | ---: | ---: |
 | Devices | 156 | 48 | 74 |
 | Drugs | 35 | 36 | 36 |
-| Food | 60 | 33 | 53 |
+| Food | 61 | 33 | 50 |
 
 Reporting lag by reason theme (days, slowest median first; themes come from a keyword heuristic, not an FDA taxonomy, and long lags can reflect date errors):
 
 | Theme | Recalls with lag | Median lag | p90 |
 | --- | ---: | ---: | ---: |
-| Labeling / undeclared allergen | 36 | 49 | 75 |
+| Labeling / undeclared allergen | 37 | 49 | 75 |
 | Device defect / performance | 29 | 47 | 120 |
 | Other | 50 | 43.5 | 74 |
 | Software / cybersecurity | 16 | 41.5 | 77 |
@@ -231,7 +231,7 @@ Recalls reported more than 60 days after initiation, by class (the cut-off is il
 | Class I | 45 | 6 | 13.3% |
 | Class II | 197 | 23 | 11.7% |
 | Class III | 8 | 0 | 0.0% |
-| Not Yet Classified | 1 | 0 | 0.0% |
+| Not Yet Classified | 2 | 0 | 0.0% |
 
 Slowest to reach the enforcement report (dates as published by openFDA; very long lags may be old recalls newly classified or source date errors):
 
@@ -264,7 +264,7 @@ Class I share uses all retrieved records in that product type, including other o
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Devices | 24 | 131 | 1 | 0 | 156 | 15% |
 | Drugs | 1 | 32 | 1 | 1 | 35 | 3% |
-| Food | 20 | 34 | 6 | 0 | 60 | 33% |
+| Food | 20 | 34 | 6 | 1 | 61 | 33% |
 
 ## Recall records by week
 
@@ -273,7 +273,7 @@ A week with a note is not comparable with a full week. No note does not prove a 
 | Week of | Recall records | Class I | Coverage note |
 | --- | ---: | ---: | --- |
 | 2026-11-30 | 93 | 30 | starts before the window |
-| 2026-12-07 | 45 | 10 |  |
+| 2026-12-07 | 46 | 10 |  |
 | 2026-12-14 | 113 | 5 | runs past the openFDA update date |
 | 2026-12-21 | 0 | 0 | runs past the openFDA update date |
 | 2026-12-28 | 0 | 0 | runs past the window end; runs past the openFDA update date |
@@ -288,15 +288,15 @@ Keyword grouping of the free-text reason (illustrative heuristic, not an FDA tax
 | --- | ---: | ---: |
 | Contamination / particulate | 50 | 8 |
 | Other | 50 | 12 |
+| Labeling / undeclared allergen | 37 | 10 |
 | Sterility | 37 | 0 |
-| Labeling / undeclared allergen | 36 | 10 |
 | Device defect / performance | 29 | 11 |
 | Manufacturing practice (CGMP) | 25 | 0 |
 | Software / cybersecurity | 16 | 3 |
 | Regulatory clearance | 5 | 1 |
 | Potency / dissolution / stability | 3 | 0 |
 
-No keyword matched 50 of 251 records (20%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
+No keyword matched 50 of 252 records (20%), including 12 Class I. They are counted as Other, so a named theme's count can be too low.
 
 ## Top reason theme by product area
 
@@ -304,7 +304,7 @@ No keyword matched 50 of 251 records (20%), including 12 Class I. They are count
 | --- | ---: | --- | ---: |
 | Devices | 156 | Other | 22% |
 | Drugs | 35 | Manufacturing practice (CGMP) | 71% |
-| Food | 60 | Contamination / particulate | 43% |
+| Food | 61 | Contamination / particulate | 43% |
 
 ## Top recalling firms by product area
 
@@ -324,7 +324,7 @@ No keyword matched 50 of 251 records (20%), including 12 Class I. They are count
 
 | Status | Recall records | Share |
 | --- | ---: | ---: |
-| Ongoing | 240 | 96% |
+| Ongoing | 241 | 96% |
 | Completed | 11 | 4% |
 
 ## Age of ongoing recall records
@@ -336,15 +336,15 @@ Days since initiation for records marked Ongoing. Missing, invalid or future ini
 | Class I | 44 | 44 | 63 | 316 | 5 |
 | Class II | 191 | 191 | 63 | 298 | 17 |
 | Class III | 4 | 4 | 58 | 77 | 0 |
-| Not Yet Classified | 1 | 1 | 49 | 49 | 0 |
+| Not Yet Classified | 2 | 2 | 43.5 | 49 | 0 |
 
 ## Reason themes by month
 
 Top reason themes overall (keyword heuristic, not an FDA taxonomy), by report month.
 
-| Month | Contamination / particulate | Other | Sterility | Labeling / undeclared allergen | Other themes |
+| Month | Contamination / particulate | Other | Labeling / undeclared allergen | Sterility | Other themes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-12 | 50 | 50 | 37 | 36 | 78 |
+| 2026-12 | 50 | 50 | 37 | 37 | 78 |
 
 ## Class I share by month
 
@@ -352,13 +352,13 @@ Share of recall records classed as Class I (most serious) by report month. Recen
 
 | Month | Recall records | Class I | Share |
 | --- | ---: | ---: | ---: |
-| 2026-12 | 251 | 45 | 18% |
+| 2026-12 | 252 | 45 | 18% |
 
 ![Top recalling firms](top_firms.png)
 
 ## Firm concentration
 
-100 distinct firms have 251 recall records in the window. The top 5 firms account for 30% of recall records and 16% of Class I records.
+101 distinct firms have 252 recall records in the window. The top 5 firms account for 30% of recall records and 16% of Class I records.
 
 - EPM Packaging, Inc.: 22
 - Medline Industries, LP: 17
@@ -399,9 +399,9 @@ _Firm names: 1 recall records in this window used a spelling that differs only i
 
 ## Source data notes
 
-Scope: the 251 recall records with a report date in the rolling window 2026-12-02 to 2027-01-01, not the whole archive (899 records keyed by recall_number; the archive keeps records after they leave the window); 1 of the window records have no recall_number and are not in the archive. Of the 251: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
+Scope: the 252 recall records with a report date in the rolling window 2026-12-02 to 2027-01-01, not the whole archive (898 records keyed by recall_number; the archive keeps records after they leave the window); 3 of the window records have no recall_number and are not in the archive. Of the 252: 0 lack an initiation date, 0 have an unparseable date, 0 are reported before their initiation date, 0 lack a classification. Reporting lag requires both dates and a report date on or after initiation. Open-record age requires Ongoing status and an initiation date no later than the window end. Missing classification alone does not exclude a record from either calculation.
 
-_Window total includes 1 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
+_Window total includes 3 recall records with no recall_number; they are reported here but cannot be keyed into the archive._
 
 ## Repeat recallers
 
@@ -451,13 +451,13 @@ This run asked openFDA again about 577 archived records reported before the wind
 
 ## Reasons that fit more than one theme
 
-In the whole archive, 91 of 757 records with a theme (12%) also match another theme's keywords. The first theme in the list wins, so theme counts depend on that order. Most common pairs (a record can be in several):
+In the whole archive, 90 of 756 records with a theme (12%) also match another theme's keywords. The first theme in the list wins, so theme counts depend on that order. Most common pairs (a record can be in several):
 
 | Counted as | Also matches | Records |
 | --- | --- | ---: |
 | Software / cybersecurity | Device defect / performance | 20 |
 | Potency / dissolution / stability | Device defect / performance | 16 |
-| Contamination / particulate | Device defect / performance | 13 |
+| Contamination / particulate | Device defect / performance | 12 |
 | Sterility | Labeling / undeclared allergen | 10 |
 | Sterility | Device defect / performance | 9 |
 
@@ -474,7 +474,7 @@ All archived records, grouped by a keyword theme of the recall reason, using the
 | Potency / dissolution / stability | 24 | 24 | 100% (86% to 100%) | 17% |
 | Regulatory clearance | 19 | 19 | 100% (83% to 100%) | 68% |
 | Other | 142 | 141 | 99% (96% to 100%) | 7% |
-| Contamination / particulate | 123 | 114 | 93% (87% to 96%) | 10% |
+| Contamination / particulate | 122 | 113 | 93% (87% to 96%) | 10% |
 | Labeling / undeclared allergen | 155 | 82 | 53% (45% to 61%) | 39% |
 
 ## Older records no longer marked Ongoing
@@ -502,6 +502,7 @@ Recall records dated 2026-12-16 and 2026-12-09. One week can differ a lot from t
 | Food | Class I | 4 | 5 | +1 | 4 |
 | Food | Class II | 7 | 22 | +15 | 12 |
 | Food | Class III | 1 | 5 | +4 | 4 |
+| Food | Not Yet Classified | 1 | 0 | -1 | 0 |
 
 ## Distribution wording
 
@@ -512,7 +513,7 @@ Whether each record's distribution text says "nationwide". A text match only: ot
 | Class I | 45 | 20 | 25 | 0 |
 | Class II | 197 | 148 | 49 | 0 |
 | Class III | 8 | 3 | 5 | 0 |
-| Not Yet Classified | 1 | 1 | 0 | 0 |
+| Not Yet Classified | 2 | 2 | 0 | 0 |
 
 ## Distribution text that names New Jersey
 
@@ -523,7 +524,7 @@ A text match on each record's distribution wording. "Names New Jersey" counts re
 | Class I | 45 | 20 | 12 | 13 | 0 |
 | Class II | 197 | 148 | 3 | 46 | 0 |
 | Class III | 8 | 3 | 0 | 5 | 0 |
-| Not Yet Classified | 1 | 1 | 0 | 0 | 0 |
+| Not Yet Classified | 2 | 2 | 0 | 0 | 0 |
 
 Class I records that name New Jersey (10 of 12 shown, by firm):
 

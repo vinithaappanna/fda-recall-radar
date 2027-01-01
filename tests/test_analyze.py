@@ -1131,3 +1131,12 @@ def test_state_reach_class_one_keeps_nationwide_and_named_and_guards_formulas():
     ])
     assert [(r["recall_number"], r["match"]) for r in out] == [("2", "names NJ"), ("1", "nationwide")]
     assert out[0]["recalling_firm"] == "'=cmd()" and out[0]["reason_for_recall"] == "line one line two"
+
+
+def test_dedupe_keeps_every_record_without_a_recall_number():
+    from recallradar import analyze
+
+    records = [{"recall_number": "N/A", "recalling_firm": "a"}, {"recall_number": "N/A", "recalling_firm": "b"},
+               {"recall_number": ""}, {"recall_number": "D-1"}, {"recall_number": "D-1"}]
+    assert len(analyze.dedupe_by_recall_number(records)) == 4
+    assert analyze.unnumbered(" n/a ") and analyze.unnumbered(None) and not analyze.unnumbered("D-1")

@@ -750,3 +750,19 @@ def test_reported_since_orders_class_one_first_and_includes_the_start_date():
                               row("C", "20261216", "Class II"), row("D", "20261209", "Class I"),
                               row("E", "bad", "Class I")], dt.date(2026, 12, 9))
     assert [r["recall_number"] for r in out] == ["D", "C", "A"]
+
+
+def test_archive_integrity_counts_each_problem():
+    from recallradar import cli
+
+    def row(number, report="20261209", initiated="20261101", cls="Class I"):
+        return {"recall_number": number, "report_date": report, "recall_initiation_date": initiated,
+                "classification": cls}
+    assert cli.archive_integrity([row("A"), row("B", cls="Class III")])["passed"]
+    out = cli.archive_integrity([row("A"), row("A"), row(""), row("C", report="x"), row("D", initiated=""),
+                                 row("E", initiated="20261210"), row("F", cls="Class IV"), row("n/a", cls="Not Yet Classified")])
+    assert not out["passed"]
+    assert {k: v["count"] for k, v in out["checks"].items()} == {
+        "missing_recall_number": 2, "duplicate_recall_number": 1, "bad_report_date": 1, "bad_initiation_date": 1,
+        "initiated_after_report": 1, "unknown_classification": 1}
+    assert not cli.archive_integrity([])["passed"]
