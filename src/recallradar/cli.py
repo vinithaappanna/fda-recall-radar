@@ -2,6 +2,7 @@
 
   python scripts/query.py recall D-0082-2027
   python scripts/query.py firm "par health"      # substring match, case-insensitive
+  python scripts/query.py since 2026-12-09 [--csv]   # records reported on or after a date, Class I first
   python scripts/query.py years               # records per report year held, with first and last report dates
   python scripts/query.py month 2026-11          # one report month at a glance
   python scripts/query.py ptype Drugs            # class, status and top themes for one product type
@@ -689,6 +690,25 @@ def _positive_int(text: str) -> int:
     return value
 
 
+def reported_since(rows: list[dict], since: dt.date) -> list[dict]:
+    """Archive records with a report date on or after `since`, Class I first and
+    newest first within a class. Rows without a valid report date are left out."""
+    found = []
+    for r in rows:
+        try:
+            day = dt.datetime.strptime((r.get("report_date") or "").strip(), "%Y%m%d").date()
+        except ValueError:
+            continue
+        if day >= since:
+            found.append((day, r))
+    rank = {"Class I": 0, "Class II": 1, "Class III": 2}
+    found.sort(key=lambda p: (rank.get(p[1].get("classification"), 3), -p[0].toordinal(), p[1].get("recall_number") or ""))
+    return [{"recall_number": r.get("recall_number"), "report_date": day.isoformat(),
+             "classification": r.get("classification"), "product_type": r.get("product_type"),
+             "firm": r.get("recalling_firm"), "status": r.get("status"), "reason": r.get("reason_for_recall")}
+            for day, r in found]
+
+
 def year_summary(rows: list[dict]) -> list[dict]:
     """Per report-date calendar year in the archive: records, Class I records,
     last known Ongoing records, distinct firm names, and the first and last
@@ -720,6 +740,8 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
     sub.add_parser("unusualweeks")
     sub.add_parser("coverage")
     sub.add_parser("years", help="records per report-date calendar year held in the archive")
+    sn = sub.add_parser("since", help="records reported on or after a date, Class I first")
+    sn.add_argument("date", type=dt.date.fromisoformat); sn.add_argument("--csv", action="store_true")
     sub.add_parser("changes")
     cq = sub.add_parser("classiqueue"); cq.add_argument("--n", type=_positive_int, default=25); cq.add_argument("--csv", action="store_true")
     sub.add_parser("initlag")
@@ -935,6 +957,20 @@ def main(argv: list[str] | None = None, archive: Path | None = None) -> int:
             return 1
         print(json.dumps({**result, "note": "records in a limited sample; one recall event can produce many records, so a "
                           "high count shows archive volume and no judgment about the firm", "coverage": archive_coverage(rows)}, indent=2))
+        return 0
+    if args.cmd == "since":
+        result = reported_since(rows, args.date)
+        if args.csv:
+            buffer = io.StringIO()
+            writer = csv.writer(buffer, lineterminator="\n")
+            fields = ["recall_number", "report_date", "classification", "product_type", "firm", "status", "reason"]
+            writer.writerow(fields)
+            writer.writerows([_csv_safe(r[f]) for f in fields] for r in result)
+            print(buffer.getvalue(), end="")
+            return 0
+        print(json.dumps({"since": args.date.isoformat(), "records": len(result), "recalls": result,
+                          "note": "filtered on report date among records this project retrieved, so an empty or short list "
+                          "does not mean no recall. Status is the last one seen", "coverage": archive_coverage(rows)}, indent=2))
         return 0
     if args.cmd == "years":
         result = year_summary(rows)

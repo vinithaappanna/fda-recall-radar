@@ -737,3 +737,16 @@ def test_year_summary_splits_years_and_shows_date_range(tmp_path, capsys):
         {"year": "2027", "records": 1, "class_i": 0, "ongoing": 1, "firm_names": 1,
          "first_report_date": "2027-01-06", "last_report_date": "2027-01-06"}]
     assert cli.main(["years"], archive=tmp_path / "none.csv") == 1
+
+
+def test_reported_since_orders_class_one_first_and_includes_the_start_date():
+    import datetime as dt
+
+    from recallradar import cli
+
+    def row(number, date, cls):
+        return {"recall_number": number, "report_date": date, "classification": cls, "recalling_firm": "=X"}
+    out = cli.reported_since([row("A", "20261209", "Class II"), row("B", "20261208", "Class I"),
+                              row("C", "20261216", "Class II"), row("D", "20261209", "Class I"),
+                              row("E", "bad", "Class I")], dt.date(2026, 12, 9))
+    assert [r["recall_number"] for r in out] == ["D", "C", "A"]
