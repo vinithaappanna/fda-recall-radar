@@ -305,3 +305,18 @@ def test_open_age_buckets_and_chart(tmp_path, monkeypatch):
     assert report.plot_open_age(data, out) and out.stat().st_size > 0
     assert [t.get_text() for t in seen[0].axes[0].texts] == ["1", "1", "0", "1", "1"]
     assert not report.plot_open_age({"groups": {}}, out) and not out.exists()
+
+
+def test_unnumbered_records_are_listed():
+    import datetime as dt
+
+    from recallradar import analyze, report
+
+    rec = {"recall_number": "", "recalling_firm": "A|B Co", "product_type": "Food", "classification": "Class II",
+           "report_date": "20261230", "reason_for_recall": "x" * 200}
+    day = dt.date(2026, 12, 31)
+    text = report.render_markdown(analyze.summarize([rec]), analyze.most_severe([rec]), day, day,
+                                  unarchived=1, unnumbered_records=[rec])
+    assert "## Records without a recall number" in text
+    assert f"| A/B Co | Food | Class II | 20261230 | {'x' * 90} |" in text
+    assert "without a recall number" not in report.render_markdown(analyze.summarize([]), [], day, day)

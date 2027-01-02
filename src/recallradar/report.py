@@ -47,6 +47,7 @@ def render_markdown(summary: dict, spotlight: list[dict],
                     severity_by_product: dict | None = None,
                     statuses: list[tuple] | None = None,
                     unarchived: int = 0,
+                    unnumbered_records: list[dict] | None = None,
                     weekly: list[dict] | None = None,
                     themes: list[dict] | None = None,
                     themes_product: dict | None = None,
@@ -421,6 +422,14 @@ def render_markdown(summary: dict, spotlight: list[dict],
     if unarchived:
         lines += ["", f"_Window total includes {unarchived} recall records with no recall_number; "
                       "they are reported here but cannot be keyed into the archive._"]
+    if unnumbered_records:
+        cell = lambda v: str(v or "").replace("|", "/").replace("\n", " ")[:90]
+        lines += ["", "## Records without a recall number", "",
+                  "Not in the archive, so lookups and change tracking do not cover them.", "",
+                  "| Firm | Product type | Classification | Report date | Reason (cut to 90 characters) |",
+                  "| --- | --- | --- | --- | --- |"]
+        lines += [f"| {cell(r.get('recalling_firm'))} | {cell(r.get('product_type'))} | {cell(r.get('classification'))} | "
+                  f"{cell(r.get('report_date'))} | {cell(r.get('reason_for_recall'))} |" for r in unnumbered_records]
     if repeaters:
         lines += ["", "## Repeat recallers", "",
                   "Named firms with 3+ recall records in the window. Records without a firm name are excluded. "

@@ -199,6 +199,7 @@ def main() -> None:
                                severity_by_product=analyze.severity_by_product(records),
                                statuses=analyze.status_breakdown(records),
                                unarchived=unkeyed,
+                               unnumbered_records=[r for r in records if not r.get("recall_number")],
                                weekly=analyze.weekly_counts(records),
                                themes=analyze.reason_theme_counts(records),
                                themes_product=analyze.themes_by_product(records),
